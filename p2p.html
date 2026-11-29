@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -106,8 +105,8 @@ input::placeholder{color:#697587}
 .footer{text-align:center;color:#697587;font-size:10px;margin-top:30px;line-height:1.9}
 @media(max-width:380px){.page-heading h1{font-size:28px}.balance{font-size:34px}.card{padding:18px 14px}.manage-pin-btn{padding:10px 9px}}
 @media(min-width:700px){.wrapper{padding-top:35px}}
+@media(min-width:600px){.modal{align-items:center;padding:20px}.modal-box{border-radius:24px}}
 </style>
-
 </head>
 
 <body>
@@ -175,7 +174,6 @@ input::placeholder{color:#697587}
 </div>
 
 <button class="transfer-btn" id="continueBtn" onclick="continueTransfer()">CONTINUE TRANSFER →</button>
-
 </section>
 
 <div class="security-box">
@@ -190,7 +188,7 @@ input::placeholder{color:#697587}
 <div class="manage-pin-icon">🔐</div>
 <div class="manage-pin-content">
 <strong>Transaction PIN Settings</strong>
-<p>Create, change or recover your 4-digit transfer PIN.</p>
+<p>Create or change your 4-digit transfer PIN securely.</p>
 </div>
 <button class="manage-pin-btn" onclick="openPinManager()">MANAGE PIN</button>
 </div>
@@ -226,39 +224,67 @@ input::placeholder{color:#697587}
 </div>
 </div>
 
-<!-- PIN MANAGER MODAL -->
+<!-- BRJ SECURE PIN MANAGER -->
 
 <div class="modal" id="pinManagerModal">
 <div class="modal-box">
+
 <div class="modal-head">
 <h2>🔐 Secure PIN Manager</h2>
 <button class="close-btn" onclick="closePinManager()">✕</button>
 </div>
 
-<p class="modal-text">
-Verify your current BRJ EMPIRE login password to create a new PIN or recover your forgotten PIN. Email OTP is not required.
+<p class="modal-text" id="pinManagerDescription">
+Checking your transaction PIN status...
 </p>
 
-<div class="form-group">
-<label>LOGIN PASSWORD</label>
-<input type="password" id="pinLoginPassword" placeholder="Enter your current login password" autocomplete="current-password">
+<div class="form-group" id="currentPinGroup" style="display:none">
+<label>CURRENT 4-DIGIT PIN</label>
+<input
+type="password"
+id="currentTransactionPin"
+class="pin-input"
+maxlength="4"
+inputmode="numeric"
+placeholder="••••"
+autocomplete="off">
 </div>
 
 <div class="form-group">
-<label>NEW 4-DIGIT TRANSACTION PIN</label>
-<input type="password" id="newTransactionPin" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="new-password">
+<label id="newPinLabel">NEW 4-DIGIT TRANSACTION PIN</label>
+<input
+type="password"
+id="newTransactionPin"
+class="pin-input"
+maxlength="4"
+inputmode="numeric"
+placeholder="••••"
+autocomplete="new-password">
 </div>
 
 <div class="form-group">
 <label>CONFIRM NEW TRANSACTION PIN</label>
-<input type="password" id="confirmNewPin" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="new-password">
+<input
+type="password"
+id="confirmNewPin"
+class="pin-input"
+maxlength="4"
+inputmode="numeric"
+placeholder="••••"
+autocomplete="new-password">
 </div>
 
-<button class="modal-btn" id="savePinBtn" onclick="saveNewPin()">VERIFY PASSWORD & SAVE PIN →</button>
+<button
+class="modal-btn"
+id="savePinBtn"
+onclick="saveNewPin()">
+CREATE TRANSACTION PIN →
+</button>
 
 <p class="modal-text" style="margin-top:15px;margin-bottom:0">
-Your login password is checked through Supabase Authentication. It is not saved in your database.
+Your transaction PIN is securely stored as a BCrypt hash. Never share your PIN with anyone.
 </p>
+
 </div>
 </div>
 
@@ -287,18 +313,29 @@ Your login password is checked through Supabase Authentication. It is not saved 
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script src="supabase.js"></script>
 
 <script>
+
+/* =================================
+   BRJ EMPIRE P2P SYSTEM
+================================= */
+
 let currentUser=null;
 let currentBalance=0;
 let receiverUser=null;
 let verifiedReceiverId="";
 let transferBusy=false;
 let pinBusy=false;
+let pinExists=false;
+let pinManagerMode="create";
 
 const db=window.brjSupabase||window.supabaseClient;
+
+
+/* =================================
+   NOTIFICATIONS & COMMON FUNCTIONS
+================================= */
 
 function showToast(message){
 const toast=document.getElementById("toast");
@@ -309,8 +346,11 @@ window.toastTimer=setTimeout(()=>toast.classList.remove("show"),3500);
 }
 
 function readableError(error){
+
 const message=error?.message||"Something went wrong.";
+
 if(message.includes("Incorrect transaction PIN"))return "Incorrect transaction PIN.";
+if(message.includes("Incorrect current PIN"))return "Incorrect current PIN.";
 if(message.includes("Minimum transfer"))return "Minimum transfer amount is ₹50.";
 if(message.includes("Insufficient wallet balance"))return "Insufficient wallet balance.";
 if(message.includes("Receiver Member ID not found"))return "Receiver Member ID not found.";
@@ -318,13 +358,21 @@ if(message.includes("transaction PIN first"))return "Please create your transact
 if(message.includes("cannot transfer to yourself"))return "You cannot transfer to yourself.";
 if(message.includes("wallet not found"))return "Wallet not available.";
 if(message.toLowerCase().includes("locked"))return "Too many attempts. Please try again later.";
+
 return message;
 }
 
-function goDashboard(){location.href="dashboard.html";}
+function goDashboard(){
+location.href="dashboard.html";
+}
 
-function closeModal(id){document.getElementById(id).classList.remove("show");}
-function openModal(id){document.getElementById(id).classList.add("show");}
+function closeModal(id){
+document.getElementById(id).classList.remove("show");
+}
+
+function openModal(id){
+document.getElementById(id).classList.add("show");
+}
 
 function backdropClose(event,id){
 if(event.target.id===id)closeModal(id);
@@ -334,323 +382,800 @@ function setAmount(amount){
 document.getElementById("transferAmount").value=amount;
 }
 
-function invalidateReceiverIfNeeded(){
-receiverUser=null;
-verifiedReceiverId="";
-document.getElementById("receiverInfo").classList.remove("show");
-}
+
+/* =================================
+   ACCOUNT INITIALIZATION
+================================= */
 
 async function loadP2P(){
+
 if(!db){
 showToast("Database connection unavailable.");
 return;
 }
+
 try{
+
 const {data,error}=await db.auth.getSession();
+
 if(error||!data.session){
 location.href="index.html";
 return;
 }
+
 currentUser=data.session.user;
+
 await loadWallet();
 await loadHistory();
+
 }catch(error){
+
 console.error(error);
 showToast("Unable to load account.");
-}
+
 }
 
+}
+
+
+/* =================================
+   WALLET BALANCE
+================================= */
+
 async function loadWallet(){
+
 if(!currentUser||!db)return;
+
 const balanceElement=document.getElementById("walletBalance");
+
 balanceElement.textContent="Loading...";
+
 try{
+
 const {data,error}=await db.from("wallets")
 .select("available_balance,currency")
 .eq("user_id",currentUser.id)
 .maybeSingle();
+
 if(error)throw error;
+
 if(!data){
+
 balanceElement.textContent="0.00";
 showToast("Wallet record not available.");
 return;
+
 }
+
 currentBalance=Number(data.available_balance);
-if(!Number.isFinite(currentBalance))throw new Error("Invalid wallet balance.");
-balanceElement.textContent=currentBalance.toFixed(2);
-}catch(error){
-console.error("Wallet error:",error);
-balanceElement.textContent="Unavailable";
-showToast("Wallet could not be loaded. Check wallet permissions.");
+
+if(!Number.isFinite(currentBalance)){
+throw new Error("Invalid wallet balance.");
 }
+
+balanceElement.textContent=currentBalance.toFixed(2);
+
+}catch(error){
+
+console.error("Wallet error:",error);
+
+balanceElement.textContent="Unavailable";
+
+showToast("Wallet could not be loaded. Check wallet permissions.");
+
+}
+
+}
+
+
+/* =================================
+   RECEIVER VERIFICATION
+================================= */
+
+function invalidateReceiverIfNeeded(){
+
+receiverUser=null;
+verifiedReceiverId="";
+
+document.getElementById("receiverInfo").classList.remove("show");
+
 }
 
 async function verifyReceiver(){
+
 if(!currentUser){
 showToast("Please login first.");
 return;
 }
+
 const id=document.getElementById("receiverId").value.trim();
+
 if(!/^[0-9]+$/.test(id)){
+
 invalidateReceiverIfNeeded();
+
 showToast("Enter a valid numeric Member ID.");
+
 return;
+
 }
+
 const memberId=Number(id);
+
 if(!Number.isSafeInteger(memberId)||memberId<=0){
+
 showToast("Invalid Member ID.");
 return;
+
 }
+
 const button=document.getElementById("verifyBtn");
+
 button.disabled=true;
 button.textContent="VERIFYING...";
+
 invalidateReceiverIfNeeded();
+
 try{
-const {data,error}=await db.rpc("brj_verify_receiver",{p_member_id:memberId});
+
+const {data,error}=await db.rpc("brj_verify_receiver",{
+p_member_id:memberId
+});
+
 if(error)throw error;
-if(!data||!data.success)throw new Error(data?.message||"Verification failed.");
+
+if(!data||!data.success){
+throw new Error(data?.message||"Verification failed.");
+}
+
 receiverUser=data;
+
 verifiedReceiverId=String(data.member_id);
-document.getElementById("receiverName").textContent=data.receiver_name+" · ID "+data.member_id;
+
+document.getElementById("receiverName").textContent=
+data.receiver_name+" · ID "+data.member_id;
+
 document.getElementById("receiverInfo").classList.add("show");
+
 showToast("Receiver verified successfully ✓");
+
 }catch(error){
+
 console.error("Receiver verification:",error);
+
 invalidateReceiverIfNeeded();
+
 showToast(readableError(error));
+
 }finally{
+
 button.disabled=false;
 button.textContent="VERIFY RECEIVER →";
+
 }
+
 }
+
+
+/* =================================
+   CONTINUE TRANSFER
+================================= */
 
 function continueTransfer(){
+
 if(!receiverUser||!verifiedReceiverId){
+
 showToast("Please verify receiver first.");
 return;
-}
-if(document.getElementById("receiverId").value.trim()!==verifiedReceiverId){
-invalidateReceiverIfNeeded();
-showToast("Please verify receiver again.");
-return;
-}
-const amount=Number(document.getElementById("transferAmount").value);
-if(!Number.isFinite(amount)||amount<50){
-showToast("Minimum transfer amount is ₹50.");
-return;
-}
-if(!Number.isSafeInteger(Math.round(amount*100))){
-showToast("Invalid transfer amount.");
-return;
-}
-if(amount>currentBalance){
-showToast("Insufficient wallet balance.");
-return;
-}
-document.getElementById("transactionPin").value="";
-openModal("pinModal");
+
 }
 
-async function submitTransfer(){
-if(transferBusy)return;
-if(!receiverUser||!verifiedReceiverId){
-closeModal("pinModal");
+if(document.getElementById("receiverId").value.trim()!==verifiedReceiverId){
+
+invalidateReceiverIfNeeded();
+
 showToast("Please verify receiver again.");
+
 return;
+
 }
-const pin=document.getElementById("transactionPin").value;
-if(!/^[0-9]{4}$/.test(pin)){
-showToast("Enter a valid 4-digit PIN.");
-return;
-}
+
 const amount=Number(document.getElementById("transferAmount").value);
+
 if(!Number.isFinite(amount)||amount<50){
+
 showToast("Minimum transfer amount is ₹50.");
 return;
+
 }
+
+if(!Number.isSafeInteger(Math.round(amount*100))){
+
+showToast("Invalid transfer amount.");
+return;
+
+}
+
+if(amount>currentBalance){
+
+showToast("Insufficient wallet balance.");
+return;
+
+}
+
+document.getElementById("transactionPin").value="";
+
+openModal("pinModal");
+
+}
+
+
+/* =================================
+   SECURE P2P TRANSFER
+================================= */
+
+async function submitTransfer(){
+
+if(transferBusy)return;
+
+if(!receiverUser||!verifiedReceiverId){
+
+closeModal("pinModal");
+
+showToast("Please verify receiver again.");
+
+return;
+
+}
+
+const pin=document.getElementById("transactionPin").value;
+
+if(!/^[0-9]{4}$/.test(pin)){
+
+showToast("Enter a valid 4-digit PIN.");
+return;
+
+}
+
+const amount=Number(document.getElementById("transferAmount").value);
+
+if(!Number.isFinite(amount)||amount<50){
+
+showToast("Minimum transfer amount is ₹50.");
+return;
+
+}
+
 const confirmBtn=document.getElementById("confirmBtn");
+
 transferBusy=true;
+
 confirmBtn.disabled=true;
 confirmBtn.textContent="PROCESSING SECURELY...";
+
 try{
+
 const {data,error}=await db.rpc("brj_p2p_transfer",{
+
 p_receiver_member_id:Number(verifiedReceiverId),
+
 p_amount:amount,
+
 p_pin:pin
+
 });
+
 if(error)throw error;
-if(!data||!data.success)throw new Error(data?.message||"Transfer failed.");
+
+if(!data||!data.success){
+
+throw new Error(data?.message||"Transfer failed.");
+
+}
+
 closeModal("pinModal");
-document.getElementById("receiptAmount").textContent="₹"+Number(data.amount).toFixed(2);
-document.getElementById("receiptReceiver").textContent=data.receiver_member_id;
-document.getElementById("receiptTransaction").textContent=data.transfer_id;
-document.getElementById("receiptDate").textContent=new Date().toLocaleString("en-IN");
+
+document.getElementById("receiptAmount").textContent=
+"₹"+Number(data.amount).toFixed(2);
+
+document.getElementById("receiptReceiver").textContent=
+data.receiver_member_id;
+
+document.getElementById("receiptTransaction").textContent=
+data.transfer_id;
+
+document.getElementById("receiptDate").textContent=
+new Date().toLocaleString("en-IN");
+
 openModal("receiptModal");
+
 document.getElementById("transactionPin").value="";
 document.getElementById("transferAmount").value="";
 document.getElementById("receiverId").value="";
+
 invalidateReceiverIfNeeded();
+
 await loadWallet();
 await loadHistory();
+
 }catch(error){
+
 console.error("Transfer error:",error);
+
 showToast(readableError(error));
+
 document.getElementById("transactionPin").value="";
+
 }finally{
+
 transferBusy=false;
+
 confirmBtn.disabled=false;
+
 confirmBtn.textContent="CONFIRM TRANSFER →";
+
 }
+
 }
 
-function closeReceipt(){closeModal("receiptModal");}
+function closeReceipt(){
+closeModal("receiptModal");
+}
 
-/* PIN MANAGEMENT */
 
-function openPinManager(){
+/* =================================
+   BRJ EMPIRE SECURE PIN MANAGER
+================================= */
+
+
+/* CHECK SERVER-SIDE PIN STATUS */
+
+async function checkPinStatus(){
+
+if(!currentUser||!db){
+
+throw new Error("Please login again.");
+
+}
+
+const {data,error}=await db.rpc("brj_pin_status");
+
+if(error)throw error;
+
+if(!data||data.success!==true){
+
+throw new Error("Unable to verify PIN status.");
+
+}
+
+pinExists=data.pin_exists===true;
+
+return pinExists;
+
+}
+
+
+/* OPEN PIN MANAGER */
+
+async function openPinManager(){
+
 if(!currentUser){
+
 showToast("Please login first.");
+
 return;
+
 }
-document.getElementById("pinLoginPassword").value="";
+
+const description=
+document.getElementById("pinManagerDescription");
+
+const currentGroup=
+document.getElementById("currentPinGroup");
+
+const button=
+document.getElementById("savePinBtn");
+
+document.getElementById("currentTransactionPin").value="";
 document.getElementById("newTransactionPin").value="";
 document.getElementById("confirmNewPin").value="";
+
+description.textContent="Checking your existing PIN...";
+
+currentGroup.style.display="none";
+
+button.disabled=true;
+button.textContent="CHECKING PIN STATUS...";
+
 openModal("pinManagerModal");
+
+try{
+
+const exists=await checkPinStatus();
+
+if(exists){
+
+pinManagerMode="change";
+
+currentGroup.style.display="block";
+
+description.textContent=
+"Your transaction PIN already exists. Verify your current PIN to create a new one.";
+
+button.textContent="CHANGE TRANSACTION PIN →";
+
+}else{
+
+pinManagerMode="create";
+
+currentGroup.style.display="none";
+
+description.textContent=
+"Create your first 4-digit transaction PIN and confirm it to secure your transfers.";
+
+button.textContent="CREATE TRANSACTION PIN →";
+
 }
+
+}catch(error){
+
+console.error("PIN status error:",error);
+
+description.textContent=
+"Unable to verify PIN status. Please try again.";
+
+showToast(error.message||"PIN status check failed.");
+
+}finally{
+
+button.disabled=false;
+
+}
+
+}
+
+
+/* CLOSE PIN MANAGER */
 
 function closePinManager(){
+
 closeModal("pinManagerModal");
-document.getElementById("pinLoginPassword").value="";
+
+document.getElementById("currentTransactionPin").value="";
 document.getElementById("newTransactionPin").value="";
 document.getElementById("confirmNewPin").value="";
+
 }
+
+
+/* FORGOT / CREATE / CHANGE PIN */
 
 function forgotPin(){
+
 closeModal("pinModal");
+
 openPinManager();
+
 }
+
+
+/* CREATE OR CHANGE PIN */
 
 async function saveNewPin(){
+
 if(pinBusy)return;
+
 if(!currentUser||!db){
+
 showToast("Please login again.");
+
 return;
+
 }
 
-const password=document.getElementById("pinLoginPassword").value;
-const pin=document.getElementById("newTransactionPin").value;
-const confirmPin=document.getElementById("confirmNewPin").value;
+const oldPin=
+document.getElementById("currentTransactionPin").value;
 
-if(!password){
-showToast("Enter your current login password.");
+const newPin=
+document.getElementById("newTransactionPin").value;
+
+const confirmPin=
+document.getElementById("confirmNewPin").value;
+
+
+if(pinManagerMode==="change"){
+
+if(!/^[0-9]{4}$/.test(oldPin)){
+
+showToast("Enter your current 4-digit PIN.");
+
 return;
+
 }
-if(!/^[0-9]{4}$/.test(pin)){
+
+}
+
+if(!/^[0-9]{4}$/.test(newPin)){
+
 showToast("New PIN must contain exactly 4 digits.");
+
 return;
+
 }
-if(pin!==confirmPin){
+
+if(newPin!==confirmPin){
+
 showToast("New PIN and confirmation do not match.");
+
 return;
+
+}
+
+if(pinManagerMode==="change"&&oldPin===newPin){
+
+showToast("New PIN must be different from current PIN.");
+
+return;
+
 }
 
 const button=document.getElementById("savePinBtn");
+
 pinBusy=true;
+
 button.disabled=true;
-button.textContent="VERIFYING & SAVING...";
+
+button.textContent="PROCESSING SECURELY...";
 
 try{
-const {data,error}=await db.functions.invoke("brj-pin-manager",{
-body:{password:password,pin:pin}
-});
 
-if(error){
-let detail=error.message||"PIN service unavailable.";
-if(error.context&&typeof error.context.json==="function"){
-try{
-const responseBody=await error.context.json();
-if(responseBody.message)detail=responseBody.message;
-}catch(_){}
-}
-throw new Error(detail);
+/* RECHECK ACTUAL SERVER-SIDE PIN STATUS */
+
+const exists=await checkPinStatus();
+
+let data;
+let error;
+
+
+/* FIRST TIME PIN CREATION */
+
+if(!exists){
+
+if(pinManagerMode==="change"){
+
+throw new Error(
+"PIN status changed. Please reopen PIN Manager."
+);
+
 }
 
-if(!data||!data.success){
-throw new Error(data?.message||"PIN update failed.");
+({data,error}=await db.rpc(
+"set_transaction_pin",
+{
+p_pin:newPin
+}
+));
+
+}else{
+
+/* EXISTING PIN CHANGE */
+
+if(pinManagerMode==="create"){
+
+throw new Error(
+"PIN already exists. Please reopen PIN Manager."
+);
+
+}
+
+({data,error}=await db.rpc(
+"change_transaction_pin",
+{
+p_old_pin:oldPin,
+p_new_pin:newPin
+}
+));
+
+}
+
+if(error)throw error;
+
+if(!data||data.success!==true){
+
+throw new Error(
+data?.message||"PIN operation failed."
+);
+
 }
 
 closePinManager();
-showToast("Transaction PIN updated successfully ✓");
+
+showToast(
+exists
+? "Transaction PIN changed successfully ✓"
+: "Transaction PIN created successfully ✓"
+);
+
+/* REFRESH PIN STATUS FROM SERVER */
+
+await checkPinStatus();
 
 }catch(error){
-console.error("PIN manager error:",error);
-showToast(error.message||"PIN update failed. Please try again.");
-}finally{
-pinBusy=false;
-button.disabled=false;
-button.textContent="VERIFY PASSWORD & SAVE PIN →";
-}
+
+console.error("PIN Manager Error:",error);
+
+let message=error.message||"PIN operation failed.";
+
+if(message.includes("Incorrect current PIN")){
+
+message="Incorrect current PIN.";
+
 }
 
-/* HISTORY */
+if(message.includes("already exists")){
+
+message="PIN already exists. Reopen PIN Manager.";
+
+}
+
+if(message.includes("New PIN must contain")){
+
+message="New PIN must contain exactly 4 digits.";
+
+}
+
+showToast(message);
+
+}finally{
+
+pinBusy=false;
+
+button.disabled=false;
+
+button.textContent=
+pinManagerMode==="change"
+? "CHANGE TRANSACTION PIN →"
+: "CREATE TRANSACTION PIN →";
+
+}
+
+}
+
+
+/* =================================
+   TRANSACTION HISTORY
+================================= */
 
 async function loadHistory(){
+
 if(!currentUser||!db)return;
+
 const list=document.getElementById("historyList");
+
 try{
+
 const {data,error}=await db.from("transactions")
+
 .select("id,transaction_type,amount,status,reference_number,description,created_at")
+
 .eq("user_id",currentUser.id)
+
 .in("transaction_type",["p2p_debit","p2p_credit"])
+
 .order("created_at",{ascending:false})
+
 .limit(20);
+
 if(error)throw error;
+
 if(!data||data.length===0){
-list.innerHTML='<div class="history-empty"><div>📂</div><h3>No transfers available</h3><p>Your P2P transaction history will appear here.</p></div>';
+
+list.innerHTML=
+'<div class="history-empty"><div>📂</div><h3>No transfers available</h3><p>Your P2P transaction history will appear here.</p></div>';
+
 return;
-}
-list.innerHTML="";
-data.forEach(item=>{
-const isSent=item.transaction_type==="p2p_debit";
-const amount=Number(item.amount);
-const date=new Date(item.created_at).toLocaleString("en-IN",{
-day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"
-});
-const row=document.createElement("div");
-row.className="history-item";
-const left=document.createElement("div");
-const title=document.createElement("strong");
-title.textContent=isSent?"↗ P2P Transfer Sent":"↙ P2P Transfer Received";
-const details=document.createElement("small");
-details.textContent=(item.description||"P2P Transfer")+" · "+date;
-const status=document.createElement("small");
-status.textContent="Status: "+(item.status||"Unknown");
-left.append(title,details,status);
-const right=document.createElement("b");
-right.className=isSent?"sent":"received";
-right.textContent=(isSent?"−":"+")+"₹"+amount.toFixed(2);
-row.append(left,right);
-list.appendChild(row);
-});
-}catch(error){
-console.error("History error:",error);
-list.innerHTML='<div class="history-empty"><div>⚠️</div><h3>History unavailable</h3><p>Transaction history permissions need to be checked.</p></div>';
-}
+
 }
 
-/* INPUT VALIDATION */
+list.innerHTML="";
+
+data.forEach(item=>{
+
+const isSent=item.transaction_type==="p2p_debit";
+
+const amount=Number(item.amount);
+
+const date=new Date(item.created_at).toLocaleString("en-IN",{
+
+day:"2-digit",
+month:"short",
+year:"numeric",
+hour:"2-digit",
+minute:"2-digit"
+
+});
+
+const row=document.createElement("div");
+
+row.className="history-item";
+
+const left=document.createElement("div");
+
+const title=document.createElement("strong");
+
+title.textContent=isSent
+? "↗ P2P Transfer Sent"
+: "↙ P2P Transfer Received";
+
+const details=document.createElement("small");
+
+details.textContent=
+(item.description||"P2P Transfer")+" · "+date;
+
+const status=document.createElement("small");
+
+status.textContent=
+"Status: "+(item.status||"Unknown");
+
+left.append(title,details,status);
+
+const right=document.createElement("b");
+
+right.className=isSent?"sent":"received";
+
+right.textContent=
+(isSent?"−":"+")+"₹"+amount.toFixed(2);
+
+row.append(left,right);
+
+list.appendChild(row);
+
+});
+
+}catch(error){
+
+console.error("History error:",error);
+
+list.innerHTML=
+'<div class="history-empty"><div>⚠️</div><h3>History unavailable</h3><p>Transaction history permissions need to be checked.</p></div>';
+
+}
+
+}
+
+
+/* =================================
+   INPUT VALIDATION
+================================= */
 
 document.getElementById("receiverId").addEventListener("input",()=>{
+
 invalidateReceiverIfNeeded();
+
 });
 
-["transactionPin","newTransactionPin","confirmNewPin"].forEach(id=>{
+[
+"transactionPin",
+"currentTransactionPin",
+"newTransactionPin",
+"confirmNewPin"
+].forEach(id=>{
+
 document.getElementById(id).addEventListener("input",function(){
+
 this.value=this.value.replace(/\D/g,"").slice(0,4);
+
 });
+
 });
+
+
+/* =================================
+   START P2P APPLICATION
+================================= */
 
 loadP2P();
+
 </script>
 
 </body>
