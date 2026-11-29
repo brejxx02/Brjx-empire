@@ -2,1997 +2,502 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080a10">
 <title>BRJ EMPIRE | Premium</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-}
-
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 :root{
-    --bg:#080a10;
-    --card:#111722;
-    --gold:#e6bb58;
-    --gold2:#ffe29a;
-    --text:#f4f5f7;
-    --muted:#8792a4;
-    --border:#242e3c;
-    --green:#56d59b;
+--bg:#080a10;
+--card:#111722;
+--gold:#e6bb58;
+--gold2:#ffe29a;
+--text:#f4f5f7;
+--muted:#8792a4;
+--border:#242e3c;
+--green:#56d59b;
 }
-
-body{
-    background:var(--bg);
-    color:var(--text);
-    min-height:100vh;
-}
-
-button,a{
-    -webkit-tap-highlight-color:transparent;
-}
-
+body{background:var(--bg);color:var(--text);min-height:100vh}
+button,a{-webkit-tap-highlight-color:transparent}
 button{cursor:pointer}
-
-header{
-    position:sticky;
-    top:0;
-    z-index:50;
-    background:rgba(8,10,16,.94);
-    backdrop-filter:blur(18px);
-    border-bottom:1px solid #242b37;
-}
-
-.header-inner{
-    max-width:1100px;
-    height:68px;
-    margin:auto;
-    padding:0 18px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-}
-
-.brand{
-    font-size:20px;
-    font-weight:900;
-    letter-spacing:2px;
-}
-
-.brand span{color:var(--gold)}
-
-.header-actions{
-    display:flex;
-    gap:10px;
-}
-
-.icon-btn{
-    width:41px;
-    height:41px;
-    border:1px solid #303746;
-    background:#151b26;
-    color:#fff;
-    border-radius:13px;
-    font-size:17px;
-    position:relative;
-}
-
-.dot{
-    position:absolute;
-    top:8px;
-    right:8px;
-    width:7px;
-    height:7px;
-    border-radius:50%;
-    background:#e6bb58;
-}
-
-.wrapper{
-    max-width:1100px;
-    margin:auto;
-    padding:20px 15px 120px;
-}
-
-.hero{
-    position:relative;
-    overflow:hidden;
-    border-radius:24px;
-    padding:26px 22px;
-    background:
-      radial-gradient(circle at 100% 0%,rgba(230,187,88,.18),transparent 40%),
-      linear-gradient(135deg,#242116,#141a25 55%,#101620);
-    border:1px solid #58482b;
-    box-shadow:0 12px 35px rgba(0,0,0,.22);
-}
-
-.hero-label{
-    color:var(--gold);
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:2px;
-}
-
-.hero h1{
-    font-size:27px;
-    margin-top:15px;
-    overflow-wrap:anywhere;
-}
-
-.hero p{
-    color:#a4afbf;
-    font-size:12px;
-    margin-top:9px;
-}
-
-.hero-bottom{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    margin-top:22px;
-}
-
-.member-status{
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
-    padding:9px 12px;
-    border-radius:30px;
-    background:#15291f;
-    color:#67dca2;
-    border:1px solid #28513c;
-    font-size:10px;
-}
-
-.member-id{
-    font-size:10px;
-    color:#8994a5;
-}
-
+header{position:sticky;top:0;z-index:50;background:rgba(8,10,16,.95);backdrop-filter:blur(18px);border-bottom:1px solid #242b37}
+.header-inner{max-width:1100px;height:68px;margin:auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:19px;font-weight:900;letter-spacing:2px}
+.brand span,.sidebar-brand span{color:var(--gold)}
+.header-actions{display:flex;gap:9px}
+.icon-btn{width:41px;height:41px;border:1px solid #303746;background:#151b26;color:#fff;border-radius:13px;font-size:18px}
+.menu-toggle{color:var(--gold);border-color:#5a492b}
+.wrapper{max-width:1100px;margin:auto;padding:20px 15px 120px}
+.hero{border:1px solid #58482b;border-radius:24px;padding:26px 22px;background:radial-gradient(circle at 100% 0%,rgba(230,187,88,.18),transparent 40%),linear-gradient(135deg,#242116,#141a25 55%,#101620)}
+.hero-label{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px}
+.hero h1{font-size:27px;margin-top:15px;overflow-wrap:anywhere}
+.hero p{color:#a4afbf;font-size:12px;margin-top:9px}
+.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.member-status{padding:9px 12px;border-radius:30px;background:#15291f;color:#67dca2;border:1px solid #28513c;font-size:10px}
+.member-id{font-size:11px;color:#a4afbf}
 .section{margin-top:26px}
-
-.section-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:14px;
-}
-
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .section-head h2{font-size:17px}
-
-.section-head span{
-    font-size:10px;
-    color:var(--muted);
-}
-
-/* WALLET */
-
-.wallet{
-    border:1px solid #5a492b;
-    border-radius:21px;
-    padding:22px;
-    background:
-      radial-gradient(circle at 100% 0%,rgba(230,187,88,.12),transparent 45%),
-      linear-gradient(135deg,#242116,#171d27);
-}
-
-.wallet-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.wallet-top small{
-    color:#b4b2a7;
-    font-size:12px;
-}
-
-.wallet-icon{
-    width:39px;
-    height:39px;
-    display:grid;
-    place-items:center;
-    border-radius:13px;
-    background:#302819;
-    font-size:19px;
-}
-
-.balance{
-    font-size:33px;
-    font-weight:850;
-    color:var(--gold2);
-    margin-top:18px;
-}
-
-.balance-note{
-    color:#8994a6;
-    font-size:11px;
-    margin-top:8px;
-}
-
-.wallet-actions{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:11px;
-    margin-top:21px;
-}
-
-.btn-gold,.btn-dark{
-    border-radius:12px;
-    padding:14px 10px;
-    font-size:12px;
-    font-weight:800;
-}
-
-.btn-gold{
-    background:linear-gradient(135deg,#f0cc70,#d5a541);
-    color:#17140d;
-    border:none;
-}
-
-.btn-dark{
-    background:#151c27;
-    border:1px solid #354052;
-    color:#f0f2f5;
-}
-
-/* QUICK LINKS */
-
-.quick-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:10px;
-}
-
-.quick{
-    border:1px solid var(--border);
-    border-radius:16px;
-    background:linear-gradient(145deg,#151c28,#10151e);
-    text-decoration:none;
-    color:#fff;
-    padding:16px 5px;
-    text-align:center;
-    transition:.2s;
-}
-
-.quick:active{transform:scale(.96)}
-
-.quick-icon{
-    font-size:22px;
-    margin-bottom:9px;
-}
-
-.quick span{
-    font-size:10px;
-    color:#b7c0ce;
-}
-
-/* PACKAGES */
-
-.packages{
-    display:grid;
-    gap:13px;
-}
-
-.package{
-    position:relative;
-    overflow:hidden;
-    border:1px solid #293445;
-    background:linear-gradient(145deg,#151c28,#10151e);
-    border-radius:18px;
-    padding:20px;
-    transition:.25s;
-}
-
-.package:active{transform:scale(.985)}
-
-.package.vip{
-    border-color:#78602f;
-    background:
-      radial-gradient(circle at 100% 0,rgba(230,187,88,.12),transparent 45%),
-      linear-gradient(145deg,#252116,#141a24);
-}
-
-.package-tag{
-    color:var(--gold);
-    font-size:10px;
-    letter-spacing:2px;
-    font-weight:800;
-}
-
-.package h3{
-    font-size:15px;
-    margin-top:11px;
-}
-
-.price{
-    color:var(--gold2);
-    font-size:29px;
-    font-weight:900;
-    margin-top:12px;
-}
-
-.package p{
-    color:#929daf;
-    font-size:11px;
-    line-height:1.7;
-    margin-top:10px;
-}
-
-.package-btn{
-    width:100%;
-    margin-top:16px;
-    padding:13px;
-    border-radius:11px;
-    background:#211d16;
-    border:1px solid #5a492b;
-    color:var(--gold);
-    font-size:12px;
-    font-weight:800;
-}
-
-.package-btn:disabled{opacity:.6}
-
-/* REFERRAL */
-
-.referral{
-    border:1px solid #304056;
-    border-radius:19px;
-    background:linear-gradient(135deg,#172331,#111722);
-    padding:20px;
-}
-
-.referral h3{font-size:15px}
-
-.referral p{
-    color:#939fb0;
-    font-size:11px;
-    line-height:1.7;
-    margin-top:8px;
-}
-
-.referral-input{
-    display:flex;
-    gap:8px;
-    margin-top:15px;
-}
-
-.referral-input input{
-    width:100%;
-    min-width:0;
-    padding:12px;
-    background:#090d14;
-    border:1px solid #303d50;
-    border-radius:10px;
-    color:var(--gold);
-    font-size:10px;
-}
-
-.referral-input button{
-    padding:0 14px;
-    background:var(--gold);
-    border:none;
-    border-radius:10px;
-    font-weight:900;
-    font-size:11px;
-}
-
-.share-btn{
-    width:100%;
-    padding:13px;
-    margin-top:10px;
-    border:1px solid #28513c;
-    border-radius:11px;
-    background:#14251e;
-    color:#69dba2;
-    font-weight:800;
-}
-
-/* KYC */
-
-.kyc-card{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    padding:17px;
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:17px;
-}
-
-.kyc-icon{
-    width:45px;
-    height:45px;
-    display:grid;
-    place-items:center;
-    background:#22202a;
-    border-radius:13px;
-    font-size:21px;
-}
-
-.kyc-info{
-    flex:1;
-    min-width:0;
-}
-
-.kyc-info h3{font-size:13px}
-
-.kyc-info p{
-    color:var(--muted);
-    font-size:10px;
-    margin-top:5px;
-}
-
-.kyc-status{
-    font-size:10px;
-    padding:7px 9px;
-    border-radius:30px;
-    background:#2a2317;
-    color:var(--gold);
-    border:1px solid #574629;
-}
-
-/* ACCOUNT */
-
-.account{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:17px;
-    padding:5px 17px;
-}
-
-.row{
-    display:flex;
-    justify-content:space-between;
-    gap:12px;
-    padding:15px 0;
-    border-bottom:1px solid #232c39;
-    font-size:12px;
-}
-
+.section-head span{font-size:10px;color:var(--muted)}
+.wallet{border:1px solid #5a492b;border-radius:21px;padding:22px;background:radial-gradient(circle at 100% 0%,rgba(230,187,88,.12),transparent 45%),linear-gradient(135deg,#242116,#171d27)}
+.wallet-top{display:flex;justify-content:space-between;align-items:center}
+.wallet-top small{color:#b4b2a7;font-size:12px}
+.wallet-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:#302819;font-size:19px}
+.balance{font-size:33px;font-weight:850;color:var(--gold2);margin-top:18px}
+.balance-note{color:#8994a6;font-size:11px;margin-top:8px}
+.wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:21px}
+.btn-gold,.btn-dark{border-radius:12px;padding:14px 10px;font-size:12px;font-weight:800}
+.btn-gold{background:linear-gradient(135deg,#f0cc70,#d5a541);color:#17140d;border:none}
+.btn-dark{background:#151c27;border:1px solid #354052;color:#f0f2f5}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.quick{border:1px solid var(--border);border-radius:16px;background:linear-gradient(145deg,#151c28,#10151e);text-decoration:none;color:white;padding:16px 5px;text-align:center}
+.quick-icon{font-size:22px;margin-bottom:9px}
+.quick span{font-size:10px;color:#b7c0ce}
+.account{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:5px 17px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #232c39;font-size:12px}
 .row:last-child{border-bottom:none}
-
 .row span:first-child{color:var(--muted)}
-
-.row span:last-child{
-    text-align:right;
-    overflow-wrap:anywhere;
-}
-
-/* HISTORY */
-
-.history-btn{
-    width:100%;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:17px;
-    border-radius:15px;
-    border:1px solid #2c3747;
-    background:var(--card);
-    color:#fff;
-    font-size:13px;
-}
-
+.row span:last-child{text-align:right;overflow-wrap:anywhere}
+.packages{display:grid;grid-template-columns:1fr;gap:13px}
+.package{position:relative;overflow:hidden;border:1px solid #293445;background:linear-gradient(145deg,#151c28,#10151e);border-radius:18px;padding:20px}
+.package.pro{border-color:#78602f;background:linear-gradient(145deg,#252116,#141a24)}
+.package.vip{border-color:#8060b9;background:linear-gradient(145deg,#241d35,#10131e)}
+.package-tag{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:800}
+.package h3{font-size:15px;margin-top:11px}
+.price{color:var(--gold2);font-size:29px;font-weight:900;margin-top:12px}
+.package p{color:#929daf;font-size:11px;line-height:1.7;margin-top:10px}
+.package button{width:100%;margin-top:16px;padding:13px;border-radius:11px;background:#211d16;border:1px solid #5a492b;color:var(--gold);font-size:12px;font-weight:800}
+.package.vip button{background:#34264b;border-color:#8060b9;color:#dfc8ff}
+.referral{border:1px solid #304056;border-radius:19px;background:linear-gradient(135deg,#172331,#111722);padding:20px}
+.referral h3{font-size:15px}
+.referral p{color:#939fb0;font-size:11px;line-height:1.7;margin-top:8px}
+.referral-input{display:flex;gap:8px;margin-top:15px}
+.referral-input input{width:100%;min-width:0;padding:12px;background:#090d14;border:1px solid #303d50;border-radius:10px;color:var(--gold);font-size:10px}
+.referral-input button{padding:0 14px;background:var(--gold);border:none;border-radius:10px;font-weight:900;font-size:11px}
+.share-btn{width:100%;padding:13px;margin-top:10px;border:1px solid #28513c;border-radius:11px;background:#14251e;color:#69dba2;font-weight:800}
+.kyc-card{display:flex;align-items:center;gap:12px;padding:17px;background:var(--card);border:1px solid var(--border);border-radius:17px}
+.kyc-icon{width:45px;height:45px;display:grid;place-items:center;background:#22202a;border-radius:13px;font-size:21px}
+.kyc-info{flex:1;min-width:0}
+.kyc-info h3{font-size:13px}
+.kyc-info p{color:var(--muted);font-size:10px;margin-top:5px}
+.kyc-status{font-size:10px;padding:7px 9px;border-radius:30px;background:#2a2317;color:var(--gold);border:1px solid #574629}
+.history-btn{width:100%;display:flex;justify-content:space-between;padding:17px;border-radius:15px;border:1px solid #2c3747;background:var(--card);color:white;font-size:13px}
 .history-btn span:last-child{color:var(--gold)}
-
-/* MODAL */
-
-.modal{
-    position:fixed;
-    inset:0;
-    z-index:200;
-    background:rgba(0,0,0,.72);
-    display:none;
-    align-items:flex-end;
-    justify-content:center;
-    backdrop-filter:blur(5px);
-}
-
-.modal.show{display:flex}
-
-.modal-box{
-    width:100%;
-    max-width:550px;
-    max-height:85vh;
-    overflow:auto;
-    background:#111722;
-    border:1px solid #303b4c;
-    border-radius:23px 23px 0 0;
-    padding:21px;
-    animation:slideUp .25s ease;
-}
-
-@keyframes slideUp{
-    from{transform:translateY(40px);opacity:.3}
-    to{transform:translateY(0);opacity:1}
-}
-
-.modal-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:17px;
-}
-
-.modal-head h2{font-size:18px}
-
-.close-btn{
-    width:36px;
-    height:36px;
-    border-radius:11px;
-    background:#202938;
-    border:1px solid #354155;
-    color:white;
-    font-size:18px;
-}
-
-.tabs{
-    display:flex;
-    gap:7px;
-    overflow-x:auto;
-    padding-bottom:10px;
-}
-
-.tab{
-    white-space:nowrap;
-    padding:10px 13px;
-    border:1px solid #303b4c;
-    border-radius:10px;
-    background:#151d29;
-    color:#aab4c2;
-    font-size:11px;
-}
-
-.tab.active{
-    background:#332a1b;
-    border-color:#76602f;
-    color:var(--gold);
-}
-
-.history-content{
-    margin-top:12px;
-    padding:23px 15px;
-    text-align:center;
-    background:#0b1018;
-    border:1px solid #242e3c;
-    border-radius:14px;
-}
-
-.history-content .empty-icon{font-size:30px}
-
-.history-content h3{
-    margin-top:12px;
-    font-size:14px;
-}
-
-.history-content p{
-    color:#8894a6;
-    font-size:11px;
-    line-height:1.7;
-    margin-top:8px;
-}
-
-/* NOTIFICATION */
-
-.notification-item{
-    padding:16px;
-    background:#0b1018;
-    border:1px solid #293444;
-    border-radius:13px;
-    font-size:12px;
-    line-height:1.7;
-    color:#aeb9c8;
-}
-
-.notification-item strong{color:var(--gold)}
-
-/* SUPPORT */
-
-.support-float{
-    position:fixed;
-    right:16px;
-    bottom:92px;
-    z-index:120;
-    width:55px;
-    height:55px;
-    border-radius:50%;
-    display:grid;
-    place-items:center;
-    background:#229ed9;
-    color:white;
-    text-decoration:none;
-    font-size:25px;
-    border:2px solid rgba(255,255,255,.15);
-    box-shadow:0 6px 22px rgba(0,0,0,.4);
-    animation:pulse 2.5s infinite;
-}
-
-@keyframes pulse{
-    0%,100%{box-shadow:0 0 0 0 rgba(34,158,217,.25)}
-    50%{box-shadow:0 0 0 10px rgba(34,158,217,0)}
-}
-
-/* NAV */
-
-.bottom-nav{
-    position:fixed;
-    left:0;
-    right:0;
-    bottom:0;
-    z-index:100;
-    display:flex;
-    justify-content:space-around;
-    background:rgba(12,17,26,.97);
-    backdrop-filter:blur(18px);
-    border-top:1px solid #26303d;
-    padding:10px 3px calc(10px + env(safe-area-inset-bottom));
-}
-
-.bottom-nav a{
-    flex:1;
-    text-decoration:none;
-    color:#7e899c;
-    text-align:center;
-    font-size:10px;
-}
-
+.logout{width:100%;margin-top:22px;padding:14px;border-radius:12px;background:#24171e;border:1px solid #4b2e37;color:#efa1a8;font-weight:900}
+.notice{text-align:center;color:#697587;font-size:10px;line-height:1.8;margin-top:18px}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;justify-content:space-around;background:rgba(12,17,26,.97);backdrop-filter:blur(18px);border-top:1px solid #26303d;padding:10px 3px calc(10px + env(safe-area-inset-bottom))}
+.bottom-nav a{flex:1;text-decoration:none;color:#7e899c;text-align:center;font-size:10px}
 .bottom-nav a.active{color:var(--gold)}
-
-.nav-icon{
-    font-size:19px;
-    margin-bottom:4px;
-}
-
-/* LOGOUT */
-
-.logout{
-    width:100%;
-    margin-top:22px;
-    padding:14px;
-    border-radius:12px;
-    background:#24171e;
-    border:1px solid #4b2e37;
-    color:#efa1a8;
-    font-weight:900;
-}
-
-/* TOAST */
-
-.toast{
-    position:fixed;
-    left:50%;
-    bottom:155px;
-    transform:translate(-50%,20px);
-    opacity:0;
-    pointer-events:none;
-    transition:.25s;
-    z-index:500;
-    background:#202b3a;
-    border:1px solid #39495f;
-    padding:13px 17px;
-    border-radius:12px;
-    color:#fff;
-    font-size:12px;
-    text-align:center;
-    width:max-content;
-    max-width:90%;
-}
-
-.toast.show{
-    opacity:1;
-    transform:translate(-50%,0);
-}
-
-#message{
-    text-align:center;
-    padding:10px;
-    color:var(--gold);
-    font-size:12px;
-}
-
-.notice{
-    text-align:center;
-    color:#697587;
-    font-size:10px;
-    line-height:1.8;
-    margin-top:18px;
-}
-
-/* SIDEBAR */
-
-.menu-toggle{
-    font-size:22px;
-    color:var(--gold);
-    border-color:#5a492b;
-    flex-shrink:0;
-}
-
-.side-overlay{
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.65);
-    z-index:400;
-    display:none;
-}
-
+.nav-icon{font-size:19px;margin-bottom:4px}
+.support-float{position:fixed;right:16px;bottom:90px;z-index:120;width:53px;height:53px;border-radius:50%;display:grid;place-items:center;background:#229ed9;color:white;text-decoration:none;font-size:24px;box-shadow:0 6px 22px #0007}
+.toast{position:fixed;left:50%;bottom:155px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;z-index:500;background:#202b3a;border:1px solid #39495f;padding:13px 17px;border-radius:12px;color:white;font-size:12px;text-align:center;width:max-content;max-width:90%}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.side-overlay{position:fixed;inset:0;background:#000a;z-index:400;display:none}
 .side-overlay.show{display:block}
-
-.sidebar{
-    position:fixed;
-    top:0;
-    left:0;
-    height:100vh;
-    height:100dvh;
-    width:285px;
-    max-width:85%;
-    background:#0d121b;
-    border-right:1px solid #5a492b;
-    z-index:401;
-    transform:translateX(-100%);
-    transition:transform .28s ease;
-    overflow-y:auto;
-    padding:20px 15px calc(30px + env(safe-area-inset-bottom));
-}
-
+.sidebar{position:fixed;top:0;left:0;height:100dvh;width:285px;max-width:85%;background:#0d121b;border-right:1px solid #5a492b;z-index:401;transform:translateX(-100%);transition:.28s;overflow-y:auto;padding:20px 15px calc(30px + env(safe-area-inset-bottom))}
 .sidebar.open{transform:translateX(0)}
-
-.sidebar-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:10px 5px 22px;
-    border-bottom:1px solid var(--border);
-}
-
-.sidebar-brand{
-    font-size:19px;
-    font-weight:900;
-    letter-spacing:1.5px;
-}
-
-.sidebar-brand span{color:var(--gold)}
-
-.sidebar-close{
-    width:36px;
-    height:36px;
-    background:#171f2c;
-    color:white;
-    border:1px solid #303b4c;
-    border-radius:10px;
-    font-size:20px;
-}
-
-.sidebar-user{
-    padding:17px 12px;
-    margin:15px 0;
-    background:linear-gradient(135deg,#252116,#151c27);
-    border:1px solid #5a492b;
-    border-radius:15px;
-}
-
-.sidebar-user strong{
-    display:block;
-    font-size:14px;
-    overflow-wrap:anywhere;
-}
-
-.sidebar-user small{
-    display:block;
-    margin-top:6px;
-    color:var(--gold);
-    font-size:10px;
-}
-
+.sidebar-head{display:flex;justify-content:space-between;align-items:center;padding:10px 5px 22px;border-bottom:1px solid var(--border)}
+.sidebar-brand{font-size:19px;font-weight:900;letter-spacing:1.5px}
+.sidebar-close{width:36px;height:36px;background:#171f2c;color:white;border:1px solid #303b4c;border-radius:10px;font-size:20px}
+.sidebar-user{padding:17px 12px;margin:15px 0;background:linear-gradient(135deg,#252116,#151c27);border:1px solid #5a492b;border-radius:15px}
+.sidebar-user strong{display:block;font-size:14px;overflow-wrap:anywhere}
+.sidebar-user small{display:block;margin-top:6px;color:var(--gold);font-size:10px}
 .sidebar-menu{display:grid;gap:5px}
-
-.sidebar-link{
-    width:100%;
-    display:flex;
-    align-items:center;
-    gap:12px;
-    padding:13px 12px;
-    border:1px solid transparent;
-    border-radius:11px;
-    background:transparent;
-    color:#b7c0ce;
-    text-decoration:none;
-    font-size:12px;
-    text-align:left;
-}
-
-.sidebar-link:active,
-.sidebar-link:hover{
-    background:#171f2b;
-    border-color:#303b4c;
-    color:var(--gold);
-}
-
-.sidebar-link .side-icon{
-    width:24px;
-    text-align:center;
-    font-size:17px;
-}
-
-.sidebar-divider{
-    height:1px;
-    background:#252e3b;
-    margin:10px 4px;
-}
-
-/* P2P UI */
-
-.p2p-card{
-    background:linear-gradient(145deg,#151c28,#10151e);
-    border:1px solid #5a492b;
-    border-radius:18px;
-    padding:20px;
-}
-
-.p2p-card input{
-    width:100%;
-    margin-top:10px;
-    padding:14px;
-    border-radius:11px;
-    background:#090d14;
-    border:1px solid #303d50;
-    color:#fff;
-    outline:none;
-    font-size:13px;
-}
-
-.p2p-card input:focus{border-color:var(--gold)}
-
-.p2p-btn{
-    width:100%;
-    padding:14px;
-    margin-top:12px;
-    border-radius:11px;
-    border:1px solid #5a492b;
-    background:linear-gradient(135deg,#f0cc70,#d5a541);
-    color:#17140d;
-    font-weight:900;
-    font-size:12px;
-}
-
-.p2p-note{
-    color:var(--muted);
-    font-size:10px;
-    line-height:1.7;
-    margin-top:12px;
-}
-
-@media(min-width:700px){
-    .packages{grid-template-columns:repeat(3,1fr)}
-    .wrapper{padding-top:30px}
-    .hero h1{font-size:34px}
-    .sidebar{width:300px}
-}
-
-@media(max-width:360px){
-    .hero h1{font-size:22px}
-    .balance{font-size:28px}
-    .quick-grid{gap:5px}
-    .quick{padding:13px 2px}
-}
+.sidebar-link{display:flex;align-items:center;gap:12px;padding:13px 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:#b7c0ce;text-decoration:none;font-size:12px;text-align:left}
+.sidebar-link:active,.sidebar-link:hover{background:#171f2b;border-color:#303b4c;color:var(--gold)}
+.side-icon{width:24px;text-align:center;font-size:17px}
+.sidebar-divider{height:1px;background:#252e3b;margin:10px 4px}
+#message{text-align:center;padding:10px;color:var(--gold);font-size:12px}
+@media(min-width:700px){.packages{grid-template-columns:repeat(3,1fr)}.wrapper{padding-top:30px}.hero h1{font-size:34px}}
+@media(max-width:360px){.hero h1{font-size:22px}.balance{font-size:28px}.quick-grid{gap:5px}.quick{padding:13px 2px}}
 </style>
 </head>
 
 <body>
 
 <header>
-    <div class="header-inner">
-
-        <button class="icon-btn menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
-
-        <div class="brand">BRJ <span>EMPIRE</span></div>
-
-        <div class="header-actions">
-            <button class="icon-btn" onclick="openNotifications()">♧<span class="dot"></span></button>
-            <button class="icon-btn" onclick="goProfile()">👤</button>
-        </div>
-
-    </div>
+<div class="header-inner">
+<button class="icon-btn menu-toggle" onclick="toggleMenu()">☰</button>
+<div class="brand">BRJ <span>EMPIRE</span></div>
+<div class="header-actions">
+<button class="icon-btn" onclick="location.href='notifications.html'">♧</button>
+<button class="icon-btn" onclick="goProfile()">👤</button>
+</div>
+</div>
 </header>
 
-<!-- SIDEBAR -->
 <div class="side-overlay" id="sideOverlay" onclick="closeSideMenu()"></div>
 
 <aside class="sidebar" id="sidebar">
+<div class="sidebar-head">
+<div class="sidebar-brand">BRJ <span>EMPIRE</span></div>
+<button class="sidebar-close" onclick="closeSideMenu()">×</button>
+</div>
 
-    <div class="sidebar-head">
-        <button class="icon-btn" onclick="location.href='notifications.html'">♧<span class="dot"></span></button>
-        <button class="sidebar-close" onclick="closeSideMenu()">×</button>
-    </div>
+<div class="sidebar-user">
+<strong id="sideMemberName">Loading...</strong>
+<small>ID: <span id="sideMemberId">---</span></small>
+</div>
 
-    <div class="sidebar-user">
-        <strong id="sideMemberName">Member Account</strong>
-        <small>ID: <span id="sideMemberId">---</span></small>
-    </div>
-
-    <div class="sidebar-menu">
-
-        <a class="sidebar-link" href="dashboard.html">
-            <span class="side-icon">🏠</span> Dashboard
-        </a>
-
-        <a class="sidebar-link" href="#walletSection" onclick="closeSideMenu()">
-            <span class="side-icon">💰</span> My Wallet
-        </a>
-
-        <a class="sidebar-link" href="roi.html">
-    <span class="side-icon">📈</span> ROI Overview
-</a>
-
-        <a class="sidebar-link" href="#packagesSection" onclick="closeSideMenu()">
-            <span class="side-icon">💼</span> Membership Options
-        </a>
-
-        <a class="sidebar-link" href="p2p.html">
-    <span class="side-icon">🔄</span> P2P Transfer
-</a>
-
-        <a class="sidebar-link" href="javascript:void(0)" onclick="goDeposit()">
-            <span class="side-icon">📥</span> Deposit
-        </a>
-
-        <a class="sidebar-link" href="javascript:void(0)" onclick="goWithdraw()">
-            <span class="side-icon">📤</span> Withdraw
-        </a>
-
-        <a class="sidebar-link" href="team.html">
-            <span class="side-icon">👥</span> My Team
-        </a>
-
-        <a class="sidebar-link" href="referral.html">
-    <span class="side-icon">💰</span> Income & Salary
-</a>
-
-        <a class="sidebar-link" href="javascript:void(0)" onclick="openHistory()">
-            <span class="side-icon">📜</span> Transaction History
-        </a>
-
-        <div class="sidebar-divider"></div>
-
-        <a class="sidebar-link" href="profile.html">
-            <span class="side-icon">🪪</span> My Profile
-        </a>
-
-        <a class="sidebar-link" href="notifications.html" onclick="closeSideMenu()">
-    <span class="side-icon">🔔</span> Notifications
-</a>
-
-        <a class="sidebar-link" href="settings.html">
-            <span class="side-icon">⚙️</span> Settings
-        </a>
-
-        <a class="sidebar-link" href="javascript:void(0)" onclick="goSecurity()">
-            <span class="side-icon">🔐</span> Security
-        </a>
-
-        <a class="sidebar-link" href="javascript:void(0)" onclick="goSupport()">
-            <span class="side-icon">🎧</span> Support Center
-        </a>
-
-        <a class="sidebar-link" href="javascript:void(0)" onclick="logout()">
-            <span class="side-icon">🚪</span> Logout
-        </a>
-
-    </div>
+<div class="sidebar-menu">
+<a class="sidebar-link" href="dashboard.html"><span class="side-icon">🏠</span>Dashboard</a>
+<a class="sidebar-link" href="#walletSection" onclick="closeSideMenu()"><span class="side-icon">💰</span>My Wallet</a>
+<a class="sidebar-link" href="roi.html"><span class="side-icon">📈</span>ROI Overview</a>
+<a class="sidebar-link" href="#packagesSection" onclick="closeSideMenu()"><span class="side-icon">💼</span>Membership Options</a>
+<a class="sidebar-link" href="p2p.html"><span class="side-icon">🔄</span>P2P Transfer</a>
+<a class="sidebar-link" href="deposit.html"><span class="side-icon">📥</span>Deposit</a>
+<a class="sidebar-link" href="withdrawal.html"><span class="side-icon">📤</span>Withdraw</a>
+<a class="sidebar-link" href="team.html"><span class="side-icon">👥</span>My Team</a>
+<a class="sidebar-link" href="referral.html"><span class="side-icon">💰</span>Income & Salary</a>
+<a class="sidebar-link" href="#historySection" onclick="openHistory()"><span class="side-icon">📜</span>Transaction History</a>
+<div class="sidebar-divider"></div>
+<a class="sidebar-link" href="profile.html"><span class="side-icon">🪪</span>My Profile</a>
+<a class="sidebar-link" href="notifications.html"><span class="side-icon">🔔</span>Notifications</a>
+<a class="sidebar-link" href="settings.html"><span class="side-icon">⚙️</span>Settings</a>
+<a class="sidebar-link" href="settings.html"><span class="side-icon">🔐</span>Security</a>
+<a class="sidebar-link" href="https://t.me/LEON_DIWAPAY" target="_blank" rel="noopener"><span class="side-icon">🎧</span>Support Center</a>
+<button class="sidebar-link" onclick="logout()"><span class="side-icon">🚪</span>Logout</button>
+</div>
 </aside>
 
 <main class="wrapper">
 
 <section class="hero">
-    <div class="hero-label">BRJ EMPIRE · MEMBER PORTAL</div>
-    <h1>Welcome, <span id="memberName">Member</span> 👋</h1>
-    <p>Your personal account overview.</p>
-
-    <div class="hero-bottom">
-        <div class="member-status">● ACCOUNT CONNECTED</div>
-        <div class="member-id">ID: <span id="memberId">---</span></div>
-    </div>
+<div class="hero-label">BRJ EMPIRE · MEMBER PORTAL</div>
+<h1>Welcome, <span id="memberName">Member</span> 👋</h1>
+<p>Your personal account overview.</p>
+<div class="hero-bottom">
+<div class="member-status">● ACCOUNT CONNECTED</div>
+<div class="member-id">ID: <span id="memberId">Loading...</span></div>
+</div>
 </section>
 
-<!-- WALLET -->
 <section class="section" id="walletSection">
-    <div class="wallet">
-        <div class="wallet-top">
-            <small>Wallet Overview</small>
-            <div class="wallet-icon">💰</div>
-        </div>
-
-        <div class="balance">₹ <span id="walletBalance">0.00</span></div>
-        <div class="balance-note">Balance is shown only when verified wallet data is available.</div>
-
-        <div class="wallet-actions">
-            <button class="btn-gold" onclick="goDeposit()">＋ DEPOSIT</button>
-            <button class="btn-dark" onclick="goWithdraw()">↗ WITHDRAW</button>
-        </div>
-    </div>
+<div class="wallet">
+<div class="wallet-top">
+<small>Wallet Overview</small>
+<div class="wallet-icon">💰</div>
+</div>
+<div class="balance">₹ <span id="walletBalance">0.00</span></div>
+<div class="balance-note" id="walletMessage">Loading verified wallet balance...</div>
+<div class="wallet-actions">
+<button class="btn-gold" onclick="goDeposit()">＋ DEPOSIT</button>
+<button class="btn-dark" onclick="goWithdraw()">↗ WITHDRAW</button>
+</div>
+</div>
 </section>
 
-<!-- QUICK SERVICES -->
 <section class="section">
-    <div class="section-head">
-        <h2>Quick Services</h2>
-        <span>SHORTCUTS</span>
-    </div>
-
-    <div class="quick-grid">
-        <a class="quick" href="team.html">
-            <div class="quick-icon">👥</div>
-            <span>My Team</span>
-        </a>
-
-        <a class="quick" href="profile.html">
-            <div class="quick-icon">👤</div>
-            <span>Profile</span>
-        </a>
-
-        <a class="quick" href="settings.html">
-            <div class="quick-icon">⚙️</div>
-            <span>Settings</span>
-        </a>
-
-        <a class="quick" href="javascript:void(0)" onclick="openHistory()">
-            <div class="quick-icon">📜</div>
-            <span>History</span>
-        </a>
-    </div>
+<div class="section-head"><h2>Quick Services</h2><span>SHORTCUTS</span></div>
+<div class="quick-grid">
+<a class="quick" href="team.html"><div class="quick-icon">👥</div><span>My Team</span></a>
+<a class="quick" href="profile.html"><div class="quick-icon">👤</div><span>Profile</span></a>
+<a class="quick" href="settings.html"><div class="quick-icon">⚙️</div><span>Settings</span></a>
+<a class="quick" href="#historySection" onclick="openHistory()"><div class="quick-icon">📜</div><span>History</span></a>
+</div>
 </section>
 
-<!-- ROI OVERVIEW -->
 <section class="section" id="roiSection">
-    <div class="section-head">
-        <h2>ROI Overview</h2>
-        <span>ACCOUNT SUMMARY</span>
-    </div>
-
-    <div class="account">
-        <div class="row">
-            <span>Total Investment</span>
-            <span>₹ 0.00</span>
-        </div>
-        <div class="row">
-            <span>Total Earnings</span>
-            <span>₹ 0.00</span>
-        </div>
-        <div class="row">
-            <span>Pending Earnings</span>
-            <span>₹ 0.00</span>
-        </div>
-        <div class="row">
-            <span>Active Investments</span>
-            <span>0</span>
-        </div>
-    </div>
-</section>
-<!-- BRJ EMPIRE PREMIUM PACKAGE SECTION -->
-
-<style>
-.brj-packages{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:18px;
-    margin:22px 0;
-}
-
-.brj-package{
-    position:relative;
-    padding:23px 21px;
-    border-radius:21px;
-    border:1px solid rgba(234,198,111,.20);
-    background:
-    radial-gradient(circle at 100% 0%,rgba(234,198,111,.12),transparent 45%),
-    linear-gradient(145deg,#1c2737,#0c111a);
-    overflow:hidden;
-    transition:.3s ease;
-    box-shadow:0 10px 30px rgba(0,0,0,.25);
-}
-
-.brj-package:active{
-    transform:scale(.98);
-}
-
-.brj-package.pro{
-    border:1px solid #c49b4e;
-    background:
-    radial-gradient(circle at 100% 0%,rgba(255,208,105,.22),transparent 50%),
-    linear-gradient(145deg,#302819,#111720);
-    box-shadow:0 8px 30px rgba(212,164,67,.12);
-}
-
-.brj-package.vip{
-    border:1px solid rgba(183,145,255,.55);
-    background:
-    radial-gradient(circle at 100% 0%,rgba(160,115,255,.22),transparent 50%),
-    linear-gradient(145deg,#241d35,#10131e);
-}
-
-.brj-package h3{
-    color:#eac66f;
-    font-size:12px;
-    letter-spacing:2px;
-    font-weight:900;
-}
-
-.brj-package h2{
-    font-size:20px;
-    margin-top:13px;
-    color:#fff;
-    font-weight:800;
-}
-
-.brj-package .price{
-    font-size:37px;
-    font-weight:950;
-    color:#f4d991;
-    margin:13px 0;
-    letter-spacing:-1px;
-}
-
-.brj-package p{
-    font-size:12px;
-    color:#aab5c5;
-    line-height:1.8;
-}
-
-.brj-package button{
-    width:100%;
-    margin-top:20px;
-    padding:15px;
-    border:0;
-    border-radius:12px;
-    background:linear-gradient(135deg,#f4d98e,#d4a443);
-    color:#17130b;
-    font-size:12px;
-    font-weight:950;
-    letter-spacing:1px;
-    cursor:pointer;
-    box-shadow:0 5px 18px rgba(212,164,67,.18);
-}
-
-.brj-package.vip button{
-    background:linear-gradient(135deg,#d5baff,#9161df);
-    color:#170d27;
-}
-
-.brj-package .tag{
-    position:absolute;
-    top:17px;
-    right:17px;
-    background:linear-gradient(135deg,#f4d98e,#d4a443);
-    color:#17130b;
-    padding:7px 12px;
-    border-radius:20px;
-    font-size:9px;
-    font-weight:950;
-    letter-spacing:1px;
-}
-
-.brj-package.vip .tag{
-    background:linear-gradient(135deg,#d5baff,#9161df);
-}
-
-.brj-package .package-line{
-    height:1px;
-    background:rgba(255,255,255,.08);
-    margin:17px 0;
-}
-
-.brj-package .package-icon{
-    font-size:25px;
-    margin-bottom:12px;
-}
-
-.brj-package .package-label{
-    color:#78869a;
-    font-size:10px;
-    letter-spacing:1px;
-    font-weight:800;
-}
-</style>
-
-<section id="brjHomePackages">
-
-```
-<div style="margin-bottom:20px;">
-    <div style="color:#eac66f;font-size:10px;letter-spacing:3px;font-weight:900;">
-        BRJ EMPIRE MEMBERSHIP
-    </div>
-
-    <h2 style="color:#fff;font-size:22px;margin-top:8px;font-weight:900;">
-        Choose Your Package
-    </h2>
-
-    <p style="color:#8793a5;font-size:11px;margin-top:7px;">
-        Select your preferred membership package.
-    </p>
+<div class="section-head"><h2>ROI Overview</h2><span>ACCOUNT SUMMARY</span></div>
+<div class="account">
+<div class="row"><span>Total Investment</span><span>View ROI → <a href="roi.html" style="color:#e6bb58">Open</a></span></div>
+<div class="row"><span>Total Earnings</span><span>View ROI → <a href="roi.html" style="color:#e6bb58">Open</a></span></div>
+<div class="row"><span>Pending Earnings</span><span>View ROI → <a href="roi.html" style="color:#e6bb58">Open</a></span></div>
+<div class="row"><span>Active Investments</span><span>View ROI → <a href="roi.html" style="color:#e6bb58">Open</a></span></div>
 </div>
+</section>
 
-<div class="brj-packages">
-
-    <!-- STARTER -->
-
-    <div class="brj-package">
-
-        <div class="package-icon">💎</div>
-
-        <h3>BRJ STARTER</h3>
-
-        <h2>Starter Package</h2>
-
-        <div class="price">₹200</div>
-
-        <div class="package-line"></div>
-
-        <div class="package-label">MEMBERSHIP PLAN</div>
-
-        <p style="margin-top:8px;">
-            Get started with BRJ EMPIRE membership.
-        </p>
-
-        <button onclick="location.href='deposit.html'">
-            SELECT PACKAGE &nbsp; →
-        </button>
-
-    </div>
-
-    <!-- PRO -->
-
-    <div class="brj-package pro">
-
-        <div class="tag">★ POPULAR</div>
-
-        <div class="package-icon">👑</div>
-
-        <h3>BRJ PRO</h3>
-
-        <h2>Pro Package</h2>
-
-        <div class="price">₹500</div>
-
-        <div class="package-line"></div>
-
-        <div class="package-label">PREMIUM MEMBERSHIP</div>
-
-        <p style="margin-top:8px;">
-            Explore the BRJ EMPIRE Pro membership.
-        </p>
-
-        <button onclick="location.href='deposit.html'">
-            SELECT PACKAGE &nbsp; →
-        </button>
-
-    </div>
-
-    <!-- VIP -->
-
-    <div class="brj-package vip">
-
-        <div class="tag">EXCLUSIVE</div>
-
-        <div class="package-icon">🏆</div>
-
-        <h3 style="color:#c5a5ff;">BRJ VIP</h3>
-
-        <h2>VIP Package</h2>
-
-        <div class="price" style="color:#d5baff;">₹1,000</div>
-
-        <div class="package-line"></div>
-
-        <div class="package-label">ELITE MEMBERSHIP</div>
-
-        <p style="margin-top:8px;">
-            Explore the exclusive BRJ EMPIRE VIP membership.
-        </p>
-
-        <button onclick="location.href='deposit.html'">
-            SELECT PACKAGE &nbsp; →
-        </button>
-
-    </div>
-
+<section class="section" id="packagesSection">
+<div class="section-head"><h2>Choose Your Package</h2><span>MEMBERSHIP</span></div>
+<div class="packages">
+<div class="package">
+<div class="package-tag">BRJ STARTER</div>
+<h3>Starter Package</h3>
+<div class="price">₹200</div>
+<p>BRJ EMPIRE Starter membership.</p>
+<button onclick="selectPackage('Starter',200)">SELECT PACKAGE →</button>
 </div>
-```
-
+<div class="package pro">
+<div class="package-tag">★ BRJ PRO</div>
+<h3>Pro Package</h3>
+<div class="price">₹500</div>
+<p>BRJ EMPIRE Pro membership.</p>
+<button onclick="selectPackage('Pro',500)">SELECT PACKAGE →</button>
+</div>
+<div class="package vip">
+<div class="package-tag">BRJ VIP</div>
+<h3>VIP Package</h3>
+<div class="price">₹1,000</div>
+<p>BRJ EMPIRE VIP membership.</p>
+<button onclick="selectPackage('VIP',1000)">SELECT PACKAGE →</button>
+</div>
+</div>
 </section>
 
-<!-- END BRJ PREMIUM PACKAGE SECTION -->
-<!-- REFERRAL -->
-<section class="section" id="referralSection">
-    <div class="referral">
-        <h3>🔗 Invitation Center</h3>
-        <p>Share your personal referral link with friends.</p>
-
-        <div class="referral-input">
-            <input id="referralLink" readonly value="Loading invitation...">
-            <button onclick="copyReferral()">COPY</button>
-        </div>
-
-        <button class="share-btn" onclick="shareReferral()">↗ SHARE INVITATION</button>
-    </div>
-</section>
-
-<!-- KYC -->
 <section class="section">
-    <div class="section-head">
-        <h2>Identity Verification</h2>
-    </div>
-
-    <div class="kyc-card">
-        <div class="kyc-icon">🪪</div>
-        <div class="kyc-info">
-            <h3>KYC Verification</h3>
-            <p>Review your verification status.</p>
-        </div>
-        <div class="kyc-status" id="kycStatus">Not Submitted</div>
-    </div>
+<div class="referral">
+<h3>🔗 Invitation Center</h3>
+<p>Share your personal referral link with friends.</p>
+<div class="referral-input">
+<input id="referralLink" readonly value="Loading invitation...">
+<button onclick="copyReferral()">COPY</button>
+</div>
+<button class="share-btn" onclick="shareReferral()">↗ SHARE INVITATION</button>
+</div>
 </section>
 
-<!-- ACCOUNT INFO -->
 <section class="section">
-    <div class="section-head">
-        <h2>Account Information</h2>
-    </div>
-
-    <div class="account">
-        <div class="row"><span>Member ID</span><span id="memberIdRow">---</span></div>
-        <div class="row"><span>Full Name</span><span id="profileName">Loading...</span></div>
-        <div class="row"><span>Email</span><span id="profileEmail">Loading...</span></div>
-        <div class="row"><span>Mobile</span><span id="profileMobile">Loading...</span></div>
-        <div class="row"><span>Member Since</span><span id="memberSince">Loading...</span></div>
-    </div>
+<div class="section-head"><h2>Identity Verification</h2></div>
+<div class="kyc-card">
+<div class="kyc-icon">🪪</div>
+<div class="kyc-info">
+<h3>KYC Verification</h3>
+<p>Review your verification status.</p>
+</div>
+<div class="kyc-status" id="kycStatus">Not Submitted</div>
+</div>
 </section>
 
-<!-- HISTORY BUTTON -->
 <section class="section">
-    <button class="history-btn" onclick="openHistory()">
-        <span>📜 Transaction History</span>
-        <span>VIEW →</span>
-    </button>
+<div class="section-head"><h2>Account Information</h2></div>
+<div class="account">
+<div class="row"><span>Member ID</span><span id="memberIdRow">---</span></div>
+<div class="row"><span>Full Name</span><span id="profileName">Loading...</span></div>
+<div class="row"><span>Email</span><span id="profileEmail">Loading...</span></div>
+<div class="row"><span>Mobile</span><span id="profileMobile">Loading...</span></div>
+<div class="row"><span>Member Since</span><span id="memberSince">Loading...</span></div>
+</div>
+</section>
+
+<section class="section" id="historySection">
+<button class="history-btn" onclick="openHistory()">
+<span>📜 Transaction History</span><span>VIEW →</span>
+</button>
 </section>
 
 <button class="logout" onclick="logout()">LOG OUT</button>
-
 <div id="message"></div>
-
-<div class="notice">
-    BRJ EMPIRE · MEMBER PORTAL<br>
-    Official member services and account information.
-</div>
+<div class="notice">BRJ EMPIRE · MEMBER PORTAL<br>Official member services and account information.</div>
 
 </main>
 
-<!-- P2P TRANSFER MODAL -->
-<div class="modal" id="p2pModal" onclick="modalBackdropClose(event,'p2pModal')">
-    <div class="modal-box">
-
-        <div class="modal-head">
-            <h2>🔄 Member Transfer</h2>
-            <button class="close-btn" onclick="closeModal('p2pModal')">✕</button>
-        </div>
-
-        <div class="p2p-card">
-
-            <div class="wallet-top">
-                <small>Available Balance</small>
-                <div class="wallet-icon">💰</div>
-            </div>
-
-            <div class="balance">₹ <span id="p2pBalance">0.00</span></div>
-
-            <p class="p2p-note">
-                Transfer funds to another BRJ EMPIRE member using their Member ID.
-            </p>
-
-            <label style="display:block;margin-top:20px;font-size:11px;color:#aab4c2">
-                Receiver Member ID
-            </label>
-
-            <input id="p2pReceiver" placeholder="Enter receiver's Member ID">
-
-            <label style="display:block;margin-top:16px;font-size:11px;color:#aab4c2">
-                Transfer Amount (₹)
-            </label>
-
-            <input id="p2pAmount" type="number" min="1" placeholder="Enter amount">
-
-            <button class="p2p-btn" onclick="submitP2P()">
-                CONTINUE TRANSFER
-            </button>
-
-            <p class="p2p-note">
-                Always verify the receiver's identity and Member ID before proceeding.
-            </p>
-
-        </div>
-
-    </div>
+<div class="bottom-nav">
+<a href="dashboard.html" class="active"><div class="nav-icon">⌂</div>Home</a>
+<a href="team.html"><div class="nav-icon">♧</div>Team</a>
+<a href="profile.html"><div class="nav-icon">◉</div>Profile</a>
+<a href="settings.html"><div class="nav-icon">⚙</div>Settings</a>
 </div>
 
-<!-- HISTORY MODAL -->
-<div class="modal" id="historyModal" onclick="modalBackdropClose(event,'historyModal')">
-    <div class="modal-box">
-        <div class="modal-head">
-            <h2>📜 Transaction History</h2>
-            <button class="close-btn" onclick="closeModal('historyModal')">✕</button>
-        </div>
-
-        <div class="tabs">
-            <button class="tab active" onclick="setHistoryTab(this,'All')">All</button>
-            <button class="tab" onclick="setHistoryTab(this,'Deposit')">Deposit</button>
-            <button class="tab" onclick="setHistoryTab(this,'Withdrawal')">Withdrawal</button>
-            <button class="tab" onclick="setHistoryTab(this,'Membership')">Membership</button>
-            <button class="tab" onclick="setHistoryTab(this,'Referral')">Referral</button>
-        </div>
-
-        <div class="history-content" id="historyContent">
-            <div class="empty-icon">📂</div>
-            <h3>No records available</h3>
-            <p>Your transaction records will appear here when connected.</p>
-        </div>
-    </div>
-</div>
-
-<!-- NOTIFICATIONS -->
-<div class="modal" id="notificationModal" onclick="modalBackdropClose(event,'notificationModal')">
-    <div class="modal-box">
-        <div class="modal-head">
-            <h2>🔔 Notifications</h2>
-            <button class="close-btn" onclick="closeModal('notificationModal')">✕</button>
-        </div>
-
-        <div class="notification-item">
-            <strong>Welcome to BRJ EMPIRE</strong><br>
-            Your member dashboard is ready. Account, profile and referral tools are available here.
-        </div>
-
-        <div class="notification-item" style="margin-top:10px">
-            <strong>Security Reminder</strong><br>
-            Never share your password or OTP with anyone.
-        </div>
-    </div>
-</div>
-
-<!-- SUPPORT -->
-<a class="support-float"
-   href="https://t.me/LEON_DIWAPAY"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Telegram Support">➤</a>
-
-<!-- BOTTOM NAV -->
-<nav class="bottom-nav">
-    <a href="dashboard.html" class="active">
-        <div class="nav-icon">⌂</div>Home
-    </a>
-    <a href="team.html">
-        <div class="nav-icon">♧</div>Team
-    </a>
-    <a href="profile.html">
-        <div class="nav-icon">◉</div>Profile
-    </a>
-    <a href="settings.html">
-        <div class="nav-icon">⚙</div>Settings
-    </a>
-</nav>
+<a class="support-float" href="https://t.me/LEON_DIWAPAY" target="_blank" rel="noopener">➤</a>
 
 <div class="toast" id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-
 <script>
-let currentUser = null;
-let referralCode = "";
+let currentUser=null;
+let currentMemberId="";
+let referralCode="";
 
-function showToast(text){
-    const toast=document.getElementById("toast");
-    toast.textContent=text;
-    toast.classList.add("show");
+const db=window.brjSupabase||window.supabaseClient;
 
-    clearTimeout(window.toastTimer);
-    window.toastTimer=setTimeout(()=>{
-        toast.classList.remove("show");
-    },2600);
+function showToast(message){
+const toast=document.getElementById("toast");
+toast.textContent=message;
+toast.classList.add("show");
+clearTimeout(window.toastTimer);
+window.toastTimer=setTimeout(()=>toast.classList.remove("show"),2800);
 }
 
-/* SIDEBAR */
 function toggleMenu(){
-    const sidebar=document.getElementById("sidebar");
-    const overlay=document.getElementById("sideOverlay");
-
-    sidebar.classList.toggle("open");
-    overlay.classList.toggle("show");
+document.getElementById("sidebar").classList.toggle("open");
+document.getElementById("sideOverlay").classList.toggle("show");
 }
 
 function closeSideMenu(){
-    document.getElementById("sidebar").classList.remove("open");
-    document.getElementById("sideOverlay").classList.remove("show");
+document.getElementById("sidebar").classList.remove("open");
+document.getElementById("sideOverlay").classList.remove("show");
 }
 
-function goProfile(){
-    location.href="profile.html";
-}
+function goProfile(){location.href="profile.html"}
+function goDeposit(){location.href="deposit.html"}
+function goWithdraw(){location.href="withdrawal.html"}
 
-/* MODALS */
 function openHistory(){
-    closeSideMenu();
-    document.getElementById("historyModal").classList.add("show");
+closeSideMenu();
+location.href="transactions.html";
 }
 
-function closeModal(id){
-    document.getElementById(id).classList.remove("show");
+function selectPackage(name,amount){
+location.href="deposit.html?package="+encodeURIComponent(name)+"&amount="+amount;
 }
 
-function modalBackdropClose(event,id){
-    if(event.target.id===id)closeModal(id);
-}
-
-function openNotifications(){
-    closeSideMenu();
-    document.getElementById("notificationModal").classList.add("show");
-}
-
-/* HISTORY TABS */
-function setHistoryTab(button,type){
-    document.querySelectorAll("#historyModal .tab").forEach(t=>{
-        t.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    const content=document.getElementById("historyContent");
-
-    content.innerHTML=`
-        <div class="empty-icon">📂</div>
-        <h3>No ${type==="All"?"transaction":type.toLowerCase()} records available</h3>
-        <p>Verified ${type==="All"?"transaction":type.toLowerCase()} records will appear here when available.</p>
-    `;
-}
-
-/* P2P */
-function openP2P(){
-    closeSideMenu();
-
-    document.getElementById("p2pReceiver").value="";
-    document.getElementById("p2pAmount").value="";
-
-    document.getElementById("p2pBalance").textContent=
-        document.getElementById("walletBalance").textContent;
-
-    document.getElementById("p2pModal").classList.add("show");
-}
-
-function submitP2P(){
-    const receiver=document.getElementById("p2pReceiver").value.trim();
-    const amount=document.getElementById("p2pAmount").value;
-
-    if(!receiver){
-        showToast("Enter receiver Member ID.");
-        return;
-    }
-
-    if(currentUser && receiver===currentUser.id.){
-        showToast("You cannot transfer to your own account.");
-        return;
-    }
-
-    if(!amount||Number(amount)<=0){
-        showToast("Enter a valid transfer amount.");
-        return;
-    }
-
-    showToast("Transfer could not be completed.");
-}
-
-/* SHORTCUTS */
-function goDeposit(){
-    location.href="deposit.html";
-
-}
-
-function goWithdraw(){
-    location.href="withdrawal.html";
-
-}
-
-function goSecurity(){
-    closeSideMenu();
-    showToast("Security settings can be managed from your account.");
-}
-
-function goSupport(){
-    closeSideMenu();
-    window.open("https://t.me/LEON_DIWAPAY","_blank");
-}
-
-/* REFERRAL */
 async function copyReferral(){
-    const input=document.getElementById("referralLink");
-    const link=input.value;
-
-    try{
-        if(navigator.clipboard&&window.isSecureContext){
-            await navigator.clipboard.writeText(link);
-        }else{
-            input.focus();
-            input.select();
-            if(!document.execCommand("copy"))throw new Error("copy failed");
-        }
-        showToast("Referral link copied!");
-    }catch{
-        showToast("Copy failed. Please copy manually.");
-    }
+const input=document.getElementById("referralLink");
+if(!currentMemberId){
+showToast("Member ID not available.");
+return;
+}
+try{
+await navigator.clipboard.writeText(input.value);
+showToast("Referral link copied!");
+}catch(e){
+input.select();
+const copied=document.execCommand("copy");
+showToast(copied?"Referral link copied!":"Please copy manually.");
+}
 }
 
 async function shareReferral(){
-    const link=document.getElementById("referralLink").value;
-
-    if(navigator.share){
-        try{
-            await navigator.share({
-                title:"BRJ EMPIRE",
-                text:"Join BRJ EMPIRE using my invitation link.",
-                url:link
-            });
-        }catch(e){
-            if(e.name!=="AbortError")showToast("Unable to share.");
-        }
-    }else{
-        copyReferral();
-    }
+if(!currentMemberId){
+showToast("Member ID not available.");
+return;
+}
+const link=document.getElementById("referralLink").value;
+if(navigator.share){
+try{
+await navigator.share({
+title:"BRJ EMPIRE",
+text:"Join BRJ EMPIRE using my invitation link.",
+url:link
+});
+}catch(e){
+if(e.name!=="AbortError")showToast("Unable to share.");
+}
+}else{
+copyReferral();
+}
 }
 
-/* LOGOUT */
 async function logout(){
-    const db=window.brjSupabase||window.supabaseClient;
-
-    if(!db)return location.href="index.html";
-
-    const {error}=await db.auth.signOut();
-
-    if(error){
-        showToast("Logout failed.");
-        return;
-    }
-
-    location.href="index.html";
+if(!db){
+location.href="index.html";
+return;
+}
+const {error}=await db.auth.signOut();
+if(error){
+showToast("Logout failed: "+error.message);
+return;
+}
+location.replace("index.html");
 }
 
-/* LOAD MEMBER */
+function setText(id,value){
+document.getElementById(id).textContent=value;
+}
+
 async function loadDashboard(){
-    const db=window.brjSupabase||window.supabaseClient;
+if(!db){
+showToast("Supabase connection unavailable.");
+setText("walletMessage","Database connection unavailable.");
+return;
+}
 
-    if(!db){
-        showToast("Database connection unavailable.");
-        return;
-    }
+try{
+const {data,error}=await db.auth.getSession();
 
-    try{
-        const {data,error}=await db.auth.getSession();
+if(error)throw error;
 
-        if(error||!data.session){
-            location.href="index.html";
-            return;
-        }
+if(!data.session){
+location.replace("index.html");
+return;
+}
 
-        currentUser=data.session.user;
+currentUser=data.session.user;
+const user=currentUser;
+const meta=user.user_metadata||{};
 
-        const user=currentUser;
-        const meta=user.user_metadata||{};
-        const name=meta.full_name||meta.name||"Member";
-        const mobile=meta.mobile||"Not provided";
-        const shortId=user.id.;
+const name=meta.full_name||meta.name||"Member";
+const mobile=meta.mobile||meta.phone||"Not provided";
 
-        referralCode=shortId;
+setText("memberName",name);
+setText("profileName",name);
+setText("profileEmail",user.email||"Not available");
+setText("profileMobile",mobile);
 
-        document.getElementById("memberName").textContent=name;
-        document.getElementById("profileName").textContent=name;
-        document.getElementById("profileEmail").textContent=user.email||"Not available";
-        document.getElementById("profileMobile").textContent=mobile;
-        document.getElementById("memberId").textContent=shortId;
-        document.getElementById("memberIdRow").textContent=shortId;
+if(user.created_at){
+setText("memberSince",new Date(user.created_at).toLocaleDateString("en-IN"));
+}
 
-        document.getElementById("sideMemberName").textContent=name;
-        document.getElementById("sideMemberId").textContent=shortId;
+/* OFFICIAL MEMBER ID */
+const {data:memberData,error:memberError}=await db
+.from("brj_member_ids")
+.select("member_id")
+.eq("user_id",user.id)
+.maybeSingle();
 
-        if(user.created_at){
-            document.getElementById("memberSince").textContent=
-                new Date(user.created_at).toLocaleDateString("en-IN");
-        }
+if(memberError){
+console.error("Member ID error:",memberError);
+setText("memberId","Unavailable");
+setText("memberIdRow","Unavailable");
+setText("sideMemberId","Unavailable");
+}else if(memberData&&memberData.member_id!==null){
+currentMemberId=String(memberData.member_id);
+setText("memberId",currentMemberId);
+setText("memberIdRow",currentMemberId);
+setText("sideMemberId",currentMemberId);
+}else{
+setText("memberId","ID Pending");
+setText("memberIdRow","ID Pending");
+setText("sideMemberId","ID Pending");
+}
 
-        const link=location.origin+
-            location.pathname.replace("dashboard.html","index.html")+
-            "?ref="+encodeURIComponent(referralCode);
+/* MEMBER NAME IN SIDEBAR */
+setText("sideMemberName",name);
 
-        document.getElementById("referralLink").value=link;
+/* REFERRAL LINK */
+if(currentMemberId){
+referralCode=currentMemberId;
+const base=location.href.split("?")[0];
+const referralPage=base.substring(0,base.lastIndexOf("/")+1)+"index.html";
+const link=referralPage+"?ref="+encodeURIComponent(currentMemberId);
+document.getElementById("referralLink").value=link;
+}else{
+document.getElementById("referralLink").value="Member ID not available";
+}
 
-    }catch(err){
-        console.error(err);
-        showToast("Unable to load account.");
-    }
+/* REAL WALLET BALANCE */
+const {data:walletData,error:walletError}=await db
+.from("wallets")
+.select("available_balance")
+.eq("user_id",user.id)
+.maybeSingle();
+
+if(walletError){
+console.error("Wallet error:",walletError);
+setText("walletMessage","Unable to load wallet balance.");
+}else if(walletData){
+const balance=Number(walletData.available_balance||0);
+setText("walletBalance",balance.toLocaleString("en-IN",{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+}));
+setText("walletMessage","Verified wallet balance.");
+}else{
+setText("walletBalance","0.00");
+setText("walletMessage","Wallet record not found. Contact support.");
+}
+
+console.log("BRJ Member ID:",currentMemberId);
+
+}catch(error){
+console.error("Dashboard error:",error);
+showToast("Dashboard loading failed.");
+}
+}
+
+/* LOGIN SESSION LISTENER */
+if(db){
+db.auth.onAuthStateChange((event,session)=>{
+if(event==="SIGNED_OUT"){
+location.replace("index.html");
+}
+});
 }
 
 loadDashboard();
-</script>
-
-<script>
-let currentUser = null;
-let currentMemberId = "";
-let referralCode = "";
-
-function showToast(text){
-    const toast=document.getElementById("toast");
-    toast.textContent=text;
-    toast.classList.add("show");
-
-    clearTimeout(window.toastTimer);
-    window.toastTimer=setTimeout(()=>{
-        toast.classList.remove("show");
-    },2600);
-}
-
-/* SIDEBAR */
-function toggleMenu(){
-    const sidebar=document.getElementById("sidebar");
-    const overlay=document.getElementById("sideOverlay");
-
-    sidebar.classList.toggle("open");
-    overlay.classList.toggle("show");
-}
-
-function closeSideMenu(){
-    document.getElementById("sidebar").classList.remove("open");
-    document.getElementById("sideOverlay").classList.remove("show");
-}
-
-function goProfile(){
-    location.href="profile.html";
-}
-
-/* MODALS */
-function openHistory(){
-    closeSideMenu();
-    document.getElementById("historyModal").classList.add("show");
-}
-
-function closeModal(id){
-    document.getElementById(id).classList.remove("show");
-}
-
-function modalBackdropClose(event,id){
-    if(event.target.id===id)closeModal(id);
-}
-
-function openNotifications(){
-    closeSideMenu();
-    document.getElementById("notificationModal").classList.add("show");
-}
-
-/* HISTORY TABS */
-function setHistoryTab(button,type){
-    document.querySelectorAll("#historyModal .tab").forEach(t=>{
-        t.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    const content=document.getElementById("historyContent");
-
-    content.innerHTML=`
-        <div class="empty-icon">📂</div>
-        <h3>No ${type==="All"?"transaction":type.toLowerCase()} records available</h3>
-        <p>Verified ${type==="All"?"transaction":type.toLowerCase()} records will appear here when available.</p>
-    `;
-}
-
-/* P2P */
-function openP2P(){
-    closeSideMenu();
-
-    document.getElementById("p2pReceiver").value="";
-    document.getElementById("p2pAmount").value="";
-
-    document.getElementById("p2pBalance").textContent=
-        document.getElementById("walletBalance").textContent;
-
-    document.getElementById("p2pModal").classList.add("show");
-}
-
-function submitP2P(){
-    const receiver=document.getElementById("p2pReceiver").value.trim();
-    const amount=document.getElementById("p2pAmount").value;
-
-    if(!receiver){
-        showToast("Enter receiver Member ID.");
-        return;
-    }
-
-    if(currentMemberId && receiver===currentMemberId){
-        showToast("You cannot transfer to your own account.");
-        return;
-    }
-
-    if(!amount||Number(amount)<=0){
-        showToast("Enter a valid transfer amount.");
-        return;
-    }
-
-    showToast("Transfer could not be completed.");
-}
-
-/* SHORTCUTS */
-function goDeposit(){
-    location.href="deposit.html";
-}
-
-function goWithdraw(){
-    location.href="withdrawal.html";
-}
-
-function goSecurity(){
-    closeSideMenu();
-    showToast("Security settings can be managed from your account.");
-}
-
-function goSupport(){
-    closeSideMenu();
-    window.open("https://t.me/LEON_DIWAPAY","_blank");
-}
-
-/* REFERRAL */
-async function copyReferral(){
-    const input=document.getElementById("referralLink");
-    const link=input.value;
-
-    try{
-        if(navigator.clipboard&&window.isSecureContext){
-            await navigator.clipboard.writeText(link);
-        }else{
-            input.focus();
-            input.select();
-            if(!document.execCommand("copy"))throw new Error("copy failed");
-        }
-        showToast("Referral link copied!");
-    }catch{
-        showToast("Copy failed. Please copy manually.");
-    }
-}
-
-async function shareReferral(){
-    const link=document.getElementById("referralLink").value;
-
-    if(navigator.share){
-        try{
-            await navigator.share({
-                title:"BRJ EMPIRE",
-                text:"Join BRJ EMPIRE using my invitation link.",
-                url:link
-            });
-        }catch(e){
-            if(e.name!=="AbortError")showToast("Unable to share.");
-        }
-    }else{
-        copyReferral();
-    }
-}
-
-/* LOGOUT */
-async function logout(){
-    const db=window.brjSupabase||window.supabaseClient;
-
-    if(!db)return location.href="index.html";
-
-    const {error}=await db.auth.signOut();
-
-    if(error){
-        showToast("Logout failed.");
-        return;
-    }
-
-    location.href="index.html";
-}
-
-/* LOAD MEMBER */
-async function loadDashboard(){
-
-    const db=window.brjSupabase||window.supabaseClient;
-
-    if(!db){
-        showToast("Database connection unavailable.");
-        return;
-    }
-
-    try{
-
-        const {data,error}=await db.auth.getSession();
-
-        if(error||!data.session){
-            location.href="index.html";
-            return;
-        }
-
-        currentUser=data.session.user;
-
-        const user=currentUser;
-        const meta=user.user_metadata||{};
-
-        const name=meta.full_name||meta.name||"Member";
-        const mobile=meta.mobile||"Not provided";
-
-        // FETCH AUTOMATIC MEMBER ID FROM SUPABASE
-        const {data:memberData,error:memberError}=await db
-            .from("brj_member_ids")
-            .select("member_id")
-            .eq("user_id",user.id)
-            .maybeSingle();
-
-        if(memberError){
-            console.error("Member ID error:",memberError);
-            showToast("Unable to load Member ID.");
-        }
-
-        if(memberData && memberData.member_id!==null){
-
-            currentMemberId=String(memberData.member_id);
-
-        }else{
-
-            currentMemberId="";
-
-            console.warn("Member ID not found for this account.");
-
-        }
-
-        // USE REAL MEMBER ID
-        const displayId=currentMemberId||"ID Pending";
-
-        referralCode=currentMemberId;
-
-        document.getElementById("memberName").textContent=name;
-        document.getElementById("profileName").textContent=name;
-        document.getElementById("profileEmail").textContent=user.email||"Not available";
-        document.getElementById("profileMobile").textContent=mobile;
-
-        document.getElementById("memberId").textContent=displayId;
-        document.getElementById("memberIdRow").textContent=displayId;
-
-        document.getElementById("sideMemberName").textContent=name;
-        document.getElementById("sideMemberId").textContent=displayId;
-
-        if(user.created_at){
-            document.getElementById("memberSince").textContent=
-                new Date(user.created_at).toLocaleDateString("en-IN");
-        }
-
-        // REFERRAL LINK
-        const link=location.origin+
-            location.pathname.replace("dashboard.html","index.html")+
-            "?ref="+encodeURIComponent(referralCode);
-
-        document.getElementById("referralLink").value=
-            currentMemberId ? link : "Member ID not available";
-
-        console.log("BRJ EMPIRE Member ID:",currentMemberId);
-
-    }catch(err){
-
-        console.error(err);
-        showToast("Unable to load account.");
-
-    }
-}
-
-loadDashboard();
-
 </script>
 
 </body>
