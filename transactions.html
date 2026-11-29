@@ -2,1476 +2,1607 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#080a10">
 
 <title>BRJ EMPIRE | Transaction Center</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 
 <style>
 *{
- margin:0;
- padding:0;
- box-sizing:border-box;
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
 }
 
 :root{
- --bg:#080a10;
- --panel:#111722;
- --panel2:#172130;
- --gold:#e6bb58;
- --gold2:#ffe29a;
- --text:#f7f5ef;
- --muted:#8993a3;
- --green:#36d99a;
- --red:#ff727b;
- --border:rgba(230,187,88,.15);
+    --bg:#080a10;
+    --card:#111722;
+    --card2:#151e2b;
+    --gold:#e6bb58;
+    --gold2:#ffe29a;
+    --text:#f4f5f7;
+    --muted:#8490a3;
+    --green:#36d399;
+    --red:#ff647c;
+    --border:rgba(255,255,255,.07);
 }
 
 body{
- background:var(--bg);
- color:var(--text);
- min-height:100vh;
- padding-bottom:35px;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
 }
 
-button,input{font:inherit}
-button{cursor:pointer}
+button,input{
+    font:inherit;
+}
 
-.container{
- max-width:760px;
- margin:auto;
- padding:20px 17px;
+button{
+    cursor:pointer;
+}
+
+.app{
+    max-width:1100px;
+    margin:auto;
+    padding:22px 18px 50px;
 }
 
 /* HEADER */
 
 .header{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin-bottom:30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:28px;
 }
 
 .brand{
- display:flex;
- align-items:center;
- gap:11px;
+    display:flex;
+    align-items:center;
+    gap:12px;
 }
 
 .logo{
- width:45px;
- height:45px;
- display:grid;
- place-items:center;
- border-radius:15px;
- background:linear-gradient(145deg,#ffe29a,#bd8c30);
- color:#17110a;
- font-size:19px;
- font-weight:950;
+    width:45px;
+    height:45px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#ffe29a,#b98729);
+    color:#17120a;
+    font-size:21px;
+    font-weight:1000;
+    box-shadow:0 5px 25px rgba(230,187,88,.2);
 }
 
-.brand-name{
- font-size:16px;
- font-weight:950;
- letter-spacing:1px;
+.brand h2{
+    font-size:17px;
+    letter-spacing:1.2px;
 }
 
-.brand-sub{
- color:var(--muted);
- font-size:9px;
- letter-spacing:2px;
- margin-top:4px;
+.brand p{
+    color:var(--muted);
+    font-size:10px;
+    margin-top:4px;
+    letter-spacing:2px;
 }
 
 .back{
- width:43px;
- height:43px;
- border-radius:14px;
- border:1px solid var(--border);
- background:var(--panel);
- color:var(--gold2);
- font-size:20px;
+    background:#151e2b;
+    color:var(--gold2);
+    border:1px solid var(--border);
+    padding:11px 15px;
+    border-radius:12px;
+    font-size:12px;
+    font-weight:700;
 }
 
-/* HEADING */
+/* TITLE */
 
 .heading{
- margin-bottom:24px;
-}
-
-.heading small{
- color:var(--gold);
- font-size:10px;
- font-weight:850;
- letter-spacing:3px;
+    margin-bottom:23px;
 }
 
 .heading h1{
- font-size:29px;
- letter-spacing:-1px;
- margin-top:9px;
+    font-size:29px;
+    font-weight:850;
+    letter-spacing:-1px;
+}
+
+.heading h1 span{
+    color:var(--gold);
 }
 
 .heading p{
- color:var(--muted);
- font-size:12px;
- margin-top:8px;
+    color:var(--muted);
+    font-size:13px;
+    margin-top:8px;
 }
 
-/* OVERVIEW */
+/* MEMBER */
 
-.overview{
- position:relative;
- overflow:hidden;
- padding:23px 20px;
- border-radius:24px;
- border:1px solid rgba(230,187,88,.23);
- background:
- radial-gradient(circle at 90% 0%,rgba(230,187,88,.19),transparent 45%),
- linear-gradient(145deg,#192332,#101620);
- margin-bottom:25px;
+.member-card{
+    background:
+    radial-gradient(circle at 100% 0%,rgba(230,187,88,.15),transparent 45%),
+    linear-gradient(120deg,#171f2c,#101621);
+    border:1px solid rgba(230,187,88,.18);
+    padding:20px;
+    border-radius:20px;
+    margin-bottom:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
 }
 
-.overview:after{
- content:"";
- position:absolute;
- width:150px;
- height:150px;
- border:1px solid rgba(230,187,88,.08);
- border-radius:50%;
- right:-65px;
- bottom:-90px;
+.member-label{
+    color:var(--muted);
+    font-size:11px;
+    letter-spacing:1px;
+    margin-bottom:7px;
 }
 
-.overview-label{
- font-size:10px;
- color:#aab2c0;
- letter-spacing:1px;
+.member-id{
+    color:var(--gold2);
+    font-size:24px;
+    font-weight:900;
+    letter-spacing:1px;
 }
 
-.overview-value{
- font-size:39px;
- font-weight:950;
- margin-top:11px;
+.member-name{
+    font-size:13px;
+    color:#c1c9d6;
+    margin-top:5px;
 }
 
-.overview-bottom{
- display:flex;
- gap:30px;
- border-top:1px solid rgba(255,255,255,.09);
- margin-top:20px;
- padding-top:17px;
+.verified{
+    background:rgba(54,211,153,.1);
+    color:var(--green);
+    border:1px solid rgba(54,211,153,.2);
+    padding:8px 12px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:800;
 }
 
-.stat small{
- display:block;
- color:var(--muted);
- font-size:10px;
- margin-bottom:6px;
+/* SUMMARY */
+
+.summary{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:13px;
+    margin-bottom:25px;
 }
 
-.stat strong{
- font-size:16px;
+.stat{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:17px;
+    min-width:0;
 }
 
-/* FILTERS */
+.stat-icon{
+    font-size:20px;
+    margin-bottom:12px;
+}
+
+.stat-label{
+    color:var(--muted);
+    font-size:11px;
+    margin-bottom:7px;
+}
+
+.stat-value{
+    font-size:21px;
+    font-weight:850;
+    overflow-wrap:anywhere;
+}
+
+.credit-color{
+    color:var(--green);
+}
+
+.debit-color{
+    color:var(--red);
+}
+
+/* FILTER */
 
 .section-title{
- font-size:14px;
- font-weight:850;
- margin-bottom:14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.section-title h2{
+    font-size:18px;
+    font-weight:800;
+}
+
+.section-title span{
+    font-size:11px;
+    color:var(--muted);
 }
 
 .filters{
- display:flex;
- gap:8px;
- overflow-x:auto;
- scrollbar-width:none;
- padding-bottom:12px;
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding-bottom:12px;
+    scrollbar-width:none;
 }
 
-.filters::-webkit-scrollbar{display:none}
-
-.filter{
- flex-shrink:0;
- padding:10px 15px;
- border-radius:30px;
- background:var(--panel);
- color:#aab2c0;
- border:1px solid var(--border);
- font-size:11px;
- font-weight:800;
+.filters::-webkit-scrollbar{
+    display:none;
 }
 
-.filter.active{
- background:linear-gradient(135deg,#ffe29a,#d3a447);
- color:#17110a;
- border-color:transparent;
+.filter-btn{
+    flex-shrink:0;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:#aeb8c7;
+    padding:10px 15px;
+    border-radius:30px;
+    font-size:11px;
+    font-weight:750;
+    transition:.2s;
+}
+
+.filter-btn.active{
+    background:linear-gradient(135deg,#ffe29a,#c18b2f);
+    color:#17120a;
+    border-color:transparent;
 }
 
 /* SEARCH */
 
-.search{
- display:flex;
- align-items:center;
- gap:12px;
- height:50px;
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:15px;
- padding:0 15px;
- margin:13px 0 25px;
+.search-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:0 15px;
+    height:49px;
+    border-radius:14px;
+    margin:12px 0 18px;
 }
 
-.search span{
- color:var(--gold);
- font-size:19px;
+.search-box span{
+    color:var(--gold);
+    font-size:18px;
 }
 
-.search input{
- width:100%;
- background:none;
- outline:none;
- border:0;
- color:white;
- font-size:12px;
+.search-box input{
+    flex:1;
+    min-width:0;
+    border:0;
+    outline:0;
+    background:transparent;
+    color:white;
+    font-size:13px;
 }
 
-.search input::placeholder{
- color:#718093;
+.search-box input::placeholder{
+    color:#687487;
 }
 
-/* LIST */
+/* TRANSACTIONS */
 
-.list-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:15px;
+.transaction-list{
+    display:flex;
+    flex-direction:column;
+    gap:11px;
 }
 
-.list-head small{
- color:var(--muted);
- font-size:10px;
+.transaction{
+    background:linear-gradient(135deg,#141d29,#101722);
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:16px;
+    transition:.2s;
 }
 
-.list{
- display:flex;
- flex-direction:column;
- gap:11px;
+.transaction:active{
+    transform:scale(.99);
 }
 
-.card{
- display:flex;
- align-items:center;
- gap:13px;
- padding:16px 13px;
- border-radius:18px;
- background:linear-gradient(145deg,#151e2b,#101620);
- border:1px solid rgba(255,255,255,.055);
- transition:.2s;
- animation:appear .3s ease;
+.tx-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
 }
 
-.card:active{transform:scale(.985)}
-
-@keyframes appear{
- from{opacity:0;transform:translateY(8px)}
- to{opacity:1;transform:translateY(0)}
+.tx-left{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    min-width:0;
 }
 
-.icon{
- width:47px;
- height:47px;
- flex-shrink:0;
- display:grid;
- place-items:center;
- border-radius:15px;
- background:rgba(230,187,88,.10);
- color:var(--gold2);
- font-size:22px;
+.tx-icon{
+    width:43px;
+    height:43px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    font-size:19px;
+    flex-shrink:0;
+    background:#202b3a;
 }
 
-.info{
- flex:1;
- min-width:0;
+.tx-icon.deposit,
+.tx-icon.credit,
+.tx-icon.roi{
+    background:rgba(54,211,153,.11);
 }
 
-.title{
- font-size:12px;
- font-weight:850;
+.tx-icon.withdrawal,
+.tx-icon.debit{
+    background:rgba(255,100,124,.11);
 }
 
-.date{
- color:var(--muted);
- font-size:10px;
- margin-top:6px;
+.tx-icon.package{
+    background:rgba(230,187,88,.12);
+}
+
+.tx-icon.p2p{
+    background:rgba(117,143,255,.13);
+}
+
+.tx-name{
+    font-size:13px;
+    font-weight:800;
+    margin-bottom:5px;
+}
+
+.tx-date{
+    color:var(--muted);
+    font-size:10px;
+}
+
+.tx-amount{
+    font-size:16px;
+    font-weight:900;
+    white-space:nowrap;
+    text-align:right;
+}
+
+.tx-amount.plus{
+    color:var(--green);
+}
+
+.tx-amount.minus{
+    color:var(--red);
+}
+
+.tx-amount.neutral{
+    color:var(--gold2);
+}
+
+.tx-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    border-top:1px solid var(--border);
+    margin-top:13px;
+    padding-top:11px;
+}
+
+.tx-reference{
+    color:#8490a3;
+    font-size:10px;
+    overflow-wrap:anywhere;
 }
 
 .badge{
- display:inline-block;
- font-size:9px;
- font-weight:850;
- padding:5px 9px;
- border-radius:30px;
- margin-top:7px;
+    font-size:9px;
+    font-weight:850;
+    padding:6px 10px;
+    border-radius:20px;
+    text-transform:uppercase;
+    white-space:nowrap;
 }
 
-.success{
- color:var(--green);
- background:rgba(54,217,154,.10);
+.badge.success{
+    background:rgba(54,211,153,.12);
+    color:var(--green);
 }
 
-.pending{
- color:#f5c76a;
- background:rgba(245,199,106,.10);
+.badge.pending{
+    background:rgba(255,190,70,.12);
+    color:#ffc65c;
 }
 
-.failed{
- color:var(--red);
- background:rgba(255,114,123,.10);
+.badge.failed{
+    background:rgba(255,100,124,.12);
+    color:var(--red);
 }
 
-.other{
- color:#aab2c0;
- background:rgba(170,178,192,.10);
-}
-
-.right{
- text-align:right;
- flex-shrink:0;
-}
-
-.amount{
- font-size:14px;
- font-weight:950;
- white-space:nowrap;
-}
-
-.credit{color:var(--green)}
-.debit{color:#f1d28e}
-
-.arrow{
- color:#667387;
- font-size:18px;
- margin-top:7px;
+.badge.neutral{
+    background:rgba(150,160,180,.12);
+    color:#aab4c4;
 }
 
 /* EMPTY */
 
 .empty{
- text-align:center;
- padding:55px 18px;
- border:1px solid var(--border);
- border-radius:20px;
- background:var(--panel);
+    text-align:center;
+    padding:55px 20px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
 }
 
 .empty-icon{
- font-size:40px;
- color:var(--gold);
- margin-bottom:15px;
+    font-size:38px;
+    margin-bottom:15px;
 }
 
-.empty h3{font-size:15px}
+.empty h3{
+    font-size:16px;
+    margin-bottom:8px;
+}
 
 .empty p{
- color:var(--muted);
- font-size:11px;
- line-height:1.8;
- margin-top:9px;
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.7;
 }
 
-/* LOADING */
-
-.skeleton{
- height:80px;
- border-radius:17px;
- background:linear-gradient(90deg,#111722,#202b3a,#111722);
- background-size:200% 100%;
- animation:shimmer 1.3s infinite;
+.loader{
+    text-align:center;
+    padding:60px 15px;
+    color:var(--gold);
+    font-size:13px;
 }
 
-@keyframes shimmer{
- to{background-position:-200% 0}
+.spinner{
+    width:34px;
+    height:34px;
+    border:3px solid #293344;
+    border-top-color:var(--gold);
+    border-radius:50%;
+    margin:0 auto 15px;
+    animation:spin .8s linear infinite;
 }
 
-/* RECEIPT */
-
-.modal{
- position:fixed;
- inset:0;
- z-index:100;
- background:rgba(0,0,0,.82);
- backdrop-filter:blur(9px);
- display:none;
- align-items:flex-end;
- justify-content:center;
+@keyframes spin{
+    to{transform:rotate(360deg)}
 }
 
-.modal.show{display:flex}
+/* ERROR */
 
-.receipt{
- width:100%;
- max-width:500px;
- max-height:90vh;
- overflow-y:auto;
- background:#111722;
- border:1px solid var(--border);
- border-radius:26px 26px 0 0;
- padding:23px 21px 35px;
- animation:slide .3s ease;
+.error-box{
+    display:none;
+    background:rgba(255,100,124,.08);
+    border:1px solid rgba(255,100,124,.2);
+    color:#ff9bab;
+    padding:14px;
+    border-radius:13px;
+    font-size:12px;
+    line-height:1.6;
+    margin-bottom:15px;
 }
 
-@keyframes slide{
- from{transform:translateY(100%)}
- to{transform:translateY(0)}
-}
-
-.receipt-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:25px;
-}
-
-.receipt-head h3{
- font-size:13px;
- letter-spacing:1px;
-}
-
-.close{
- width:35px;
- height:35px;
- border:0;
- border-radius:11px;
- background:#263141;
- color:white;
- font-size:19px;
-}
-
-.receipt-center{text-align:center}
-
-.receipt-icon{
- width:66px;
- height:66px;
- display:grid;
- place-items:center;
- margin:auto;
- border-radius:22px;
- background:rgba(230,187,88,.12);
- color:var(--gold2);
- font-size:29px;
-}
-
-.receipt-amount{
- font-size:29px;
- font-weight:950;
- margin-top:17px;
-}
-
-.receipt-title{
- color:var(--muted);
- font-size:11px;
- margin-top:7px;
-}
-
-.receipt-details{
- margin-top:26px;
- border-top:1px solid var(--border);
-}
-
-.row{
- display:flex;
- justify-content:space-between;
- gap:15px;
- padding:15px 0;
- border-bottom:1px solid rgba(255,255,255,.06);
-}
-
-.row span{
- color:var(--muted);
- font-size:11px;
-}
-
-.row strong{
- max-width:65%;
- text-align:right;
- font-size:11px;
- overflow-wrap:anywhere;
-}
-
-.receipt-note{
- text-align:center;
- color:var(--muted);
- font-size:10px;
- line-height:1.7;
- margin-top:22px;
-}
+/* FOOTER */
 
 .footer{
- text-align:center;
- color:#657184;
- font-size:9px;
- letter-spacing:2px;
- margin-top:35px;
+    text-align:center;
+    padding:35px 10px 10px;
+    color:#667286;
+    font-size:10px;
+    letter-spacing:1px;
 }
 
-@media(min-width:600px){
- .modal{align-items:center}
- .receipt{border-radius:26px;margin:20px}
+.footer span{
+    color:var(--gold);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px){
+
+    .app{
+        padding:17px 13px 35px;
+    }
+
+    .heading h1{
+        font-size:25px;
+    }
+
+    .summary{
+        gap:8px;
+    }
+
+    .stat{
+        padding:13px 10px;
+        border-radius:14px;
+    }
+
+    .stat-value{
+        font-size:16px;
+    }
+
+    .stat-label{
+        font-size:9px;
+    }
+
+    .member-card{
+        padding:16px;
+    }
+
+    .member-id{
+        font-size:21px;
+    }
+
+    .verified{
+        font-size:9px;
+        padding:7px 9px;
+    }
+
+    .tx-amount{
+        font-size:14px;
+    }
+
+}
+
+@media(max-width:360px){
+    .summary{
+        grid-template-columns:1fr 1fr;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="app">
 
-<header class="header">
+    <header class="header">
 
- <div class="brand">
-  <div class="logo">B</div>
-  <div>
-   <div class="brand-name">BRJ EMPIRE</div>
-   <div class="brand-sub">MEMBER FINANCE</div>
-  </div>
- </div>
+        <div class="brand">
+            <div class="logo">B</div>
 
- <button class="back" onclick="goBack()">←</button>
+            <div>
+                <h2>BRJ EMPIRE</h2>
+                <p>MEMBER PORTAL</p>
+            </div>
+        </div>
 
-</header>
+        <button class="back" onclick="goBack()">
+            ← Back
+        </button>
 
-<section class="heading">
- <small>FINANCIAL OVERVIEW</small>
- <h1>Transaction History</h1>
- <p>Your financial activity, securely in one place.</p>
-</section>
+    </header>
 
-<section class="overview">
 
- <div class="overview-label">TOTAL RECORDS</div>
+    <section class="heading">
 
- <div class="overview-value" id="totalCount">--</div>
+        <h1>Transaction <span>Center</span></h1>
 
- <div class="overview-bottom">
+        <p>
+            Your complete financial activity in one place.
+        </p>
 
-  <div class="stat">
-   <small>Successful</small>
-   <strong id="successCount">--</strong>
-  </div>
+    </section>
 
-  <div class="stat">
-   <small>Pending</small>
-   <strong id="pendingCount">--</strong>
-  </div>
 
-  <div class="stat">
-   <small>Failed</small>
-   <strong id="failedCount">--</strong>
-  </div>
+    <section class="member-card">
 
- </div>
+        <div>
+            <div class="member-label">OFFICIAL MEMBER ID</div>
 
-</section>
+            <div class="member-id" id="memberId">
+                Loading...
+            </div>
 
-<div class="section-title">Explore Activity</div>
+            <div class="member-name" id="memberName">
+                BRJ EMPIRE Member
+            </div>
+        </div>
 
-<div class="filters">
+        <div class="verified" id="accountStatus">
+            ● VERIFYING
+        </div>
 
- <button class="filter active" data-filter="all">All</button>
- <button class="filter" data-filter="deposit">Deposit</button>
- <button class="filter" data-filter="withdraw">Withdraw</button>
- <button class="filter" data-filter="roi">ROI</button>
- <button class="filter" data-filter="p2p">P2P</button>
- <button class="filter" data-filter="package">Package</button>
+    </section>
+
+
+    <section class="summary">
+
+        <div class="stat">
+            <div class="stat-icon">📊</div>
+            <div class="stat-label">TOTAL RECORDS</div>
+            <div class="stat-value" id="totalRecords">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">↗️</div>
+            <div class="stat-label">WALLET CREDIT</div>
+            <div class="stat-value credit-color" id="totalCredit">₹0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">↘️</div>
+            <div class="stat-label">WALLET DEBIT</div>
+            <div class="stat-value debit-color" id="totalDebit">₹0</div>
+        </div>
+
+    </section>
+
+
+    <div class="section-title">
+
+        <h2>Activity History</h2>
+
+        <span id="resultCount">0 records</span>
+
+    </div>
+
+
+    <div class="filters" id="filters">
+
+        <button class="filter-btn active" data-filter="all">
+            All
+        </button>
+
+        <button class="filter-btn" data-filter="deposit">
+            Deposits
+        </button>
+
+        <button class="filter-btn" data-filter="withdrawal">
+            Withdrawals
+        </button>
+
+        <button class="filter-btn" data-filter="p2p">
+            P2P
+        </button>
+
+        <button class="filter-btn" data-filter="roi">
+            ROI
+        </button>
+
+        <button class="filter-btn" data-filter="package">
+            Packages
+        </button>
+
+        <button class="filter-btn" data-filter="credit">
+            Credit
+        </button>
+
+        <button class="filter-btn" data-filter="debit">
+            Debit
+        </button>
+
+    </div>
+
+
+    <div class="search-box">
+
+        <span>⌕</span>
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search amount, ID, description..."
+        >
+
+    </div>
+
+
+    <div class="error-box" id="errorBox"></div>
+
+
+    <div id="transactionList" class="transaction-list">
+
+        <div class="loader">
+            <div class="spinner"></div>
+            Loading transactions...
+        </div>
+
+    </div>
+
+
+    <footer class="footer">
+        BRJ EMPIRE <span>◆</span> PREMIUM TRANSACTION CENTER
+    </footer>
 
 </div>
 
-<div class="search">
- <span>⌕</span>
- <input id="searchInput"
- placeholder="Search transaction ID, amount or description...">
-</div>
-
-<div class="list-head">
- <div class="section-title" style="margin:0">Recent Transactions</div>
- <small id="resultCount">Loading...</small>
-</div>
-
-<div class="list" id="transactionList">
- <div class="skeleton"></div>
- <div class="skeleton"></div>
- <div class="skeleton"></div>
-</div>
-
-<div class="footer">
- BRJ EMPIRE · SECURE MEMBER PORTAL
-</div>
-
-</div>
-
-<div class="modal" id="receiptModal">
-
- <div class="receipt">
-
-  <div class="receipt-head">
-   <h3>BRJ EMPIRE · RECEIPT</h3>
-   <button class="close" onclick="closeReceipt()">×</button>
-  </div>
-
-  <div class="receipt-center">
-
-   <div class="receipt-icon" id="rIcon">◆</div>
-
-   <div class="receipt-amount" id="rAmount">₹0.00</div>
-
-   <div class="receipt-title" id="rTitle">Transaction</div>
-
-   <div id="rStatus" class="badge success">SUCCESS</div>
-
-  </div>
-
-  <div class="receipt-details" id="rDetails"></div>
-
-  <div class="receipt-note">
-   Digitally generated transaction record.
-   Please retain this receipt for your reference.
-  </div>
-
- </div>
-
-</div>
 
 <script>
+
 "use strict";
 
-/* ======================================
-   BRJ EMPIRE TRANSACTION ENGINE
-====================================== */
+/* =====================================
+   BRJ EMPIRE TRANSACTION CENTER
+===================================== */
 
-const db = window.brjSupabase || window.supabaseClient;
+const supabaseClient =
+    window.brjSupabase ||
+    window.supabaseClient;
 
-let transactions = [];
+let currentUser = null;
+let memberId = null;
+
+let allTransactions = [];
 let activeFilter = "all";
 
-const list = document.getElementById("transactionList");
 
-const money = value =>
- "₹" + Number(value || 0).toLocaleString("en-IN",{
-  minimumFractionDigits:2,
-  maximumFractionDigits:2
- });
+const $ = id => document.getElementById(id);
+
+
+function money(value){
+
+    return "₹" + Number(value || 0).toLocaleString(
+        "en-IN",
+        {
+            minimumFractionDigits:2,
+            maximumFractionDigits:2
+        }
+    );
+
+}
+
 
 function safe(value){
- return String(value ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#039;"
- }[c]));
+
+    return String(value ?? "").replace(
+        /[&<>"']/g,
+        char => ({
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#039;"
+        })[char]
+    );
+
 }
+
 
 function dateFormat(value){
 
- if(!value) return "Date unavailable";
+    if(!value) return "Date unavailable";
 
- const d = new Date(value);
+    const date = new Date(value);
 
- if(isNaN(d.getTime())) return "Date unavailable";
+    if(isNaN(date.getTime())) return "Date unavailable";
 
- return d.toLocaleString("en-IN",{
-  day:"2-digit",
-  month:"short",
-  year:"numeric",
-  hour:"2-digit",
-  minute:"2-digit"
- });
-
-}
-
-function normalizeStatus(value){
-
- const s=String(value || "UNKNOWN").toUpperCase();
-
- if(["SUCCESS","SUCCESSFUL","COMPLETED","APPROVED","ACTIVE"].includes(s))
-  return "SUCCESS";
-
- if(["PENDING","PROCESSING","UNDER REVIEW"].includes(s))
-  return "PENDING";
-
- if(["FAILED","REJECTED","CANCELLED","CANCELED"].includes(s))
-  return "FAILED";
-
- return s;
-}
-
-function statusClass(status){
-
- if(status==="SUCCESS") return "success";
- if(status==="PENDING") return "pending";
- if(status==="FAILED") return "failed";
-
- return "other";
-}
-
-function icon(category){
-
- return {
-  deposit:"↓",
-  withdraw:"↑",
-  roi:"✦",
-  p2p:"⇄",
-  package:"◈",
-  other:"◆"
- }[category] || "◆";
+    return date.toLocaleString("en-IN",{
+        day:"2-digit",
+        month:"short",
+        year:"numeric",
+        hour:"2-digit",
+        minute:"2-digit"
+    });
 
 }
 
-function addRecord(data){
 
- transactions.push(data);
+function badgeClass(status){
 
-}
+    const s = String(status || "").toLowerCase();
 
-/* ======================================
-   DATABASE READ
-====================================== */
+    if([
+        "approved",
+        "success",
+        "completed",
+        "active",
+        "claimed"
+    ].includes(s)) return "success";
 
-async function readTable(table,orderColumn){
+    if([
+        "pending",
+        "processing"
+    ].includes(s)) return "pending";
 
- const {data,error}=await db
-  .from(table)
-  .select("*")
-  .order(orderColumn,{ascending:false})
-  .limit(500);
+    if([
+        "rejected",
+        "failed",
+        "cancelled",
+        "declined"
+    ].includes(s)) return "failed";
 
- if(error){
-  console.warn("BRJ table:",table,error.message);
-  return [];
- }
-
- return data || [];
-
-}
-
-/* ======================================
-   WALLET LEDGER
-====================================== */
-
-function mapWallet(rows){
-
- rows.forEach(row=>{
-
-  const type=String(row.entry_type || "").toLowerCase();
-
-  const credit=type==="credit";
-
-  const description=String(row.description || "");
-
-  const lower=description.toLowerCase();
-
-  let category="other";
-  let title=credit?"Wallet Credit":"Wallet Debit";
-
-  if(row.transfer_id){
-   category="p2p";
-   title="P2P Transfer";
-  }
-  else if(lower.includes("deposit")){
-   category="deposit";
-   title="Deposit";
-  }
-  else if(lower.includes("withdraw")){
-   category="withdraw";
-   title="Withdrawal";
-  }
-  else if(lower.includes("roi")){
-   category="roi";
-   title="ROI Reward";
-  }
-  else if(lower.includes("package") || lower.includes("purchase")){
-   category="package";
-   title="Package Purchase";
-  }
-
-  addRecord({
-
-   id:row.id,
-   category,
-   title,
-   amount:Number(row.amount || 0),
-   credit,
-   status:"SUCCESS",
-   date:row.created_at,
-   description,
-   reference:row.transfer_id || row.adjustment_id || row.id,
-   source:"wallet_ledger",
-   balanceBefore:row.balance_before,
-   balanceAfter:row.balance_after,
-   transferId:row.transfer_id
-
-  });
-
- });
+    return "neutral";
 
 }
 
-/* ======================================
-   P2P TRANSFERS
-====================================== */
-
-function mapP2P(rows,userId){
-
- rows.forEach(row=>{
-
-  const sent=row.sender_user_id===userId;
-  const received=row.receiver_user_id===userId;
-
-  if(!sent && !received) return;
-
-  const status=normalizeStatus(row.status);
-
-  addRecord({
-
-   id:row.id,
-   category:"p2p",
-   title:sent?"P2P Sent":"P2P Received",
-   amount:Number(row.amount || 0),
-   credit:received,
-   status,
-   date:row.created_at,
-   description:row.description || (
-    sent?"Money sent to member":"Money received from member"
-   ),
-   reference:row.id,
-   source:"brj_p2p_transfers",
-   fee:Number(row.fee || 0),
-   memberId:sent?row.receiver_member_id:row.sender_member_id,
-   transferId:row.id
-
-  });
-
- });
-
-}
-
-/* ======================================
-   DEPOSITS
-====================================== */
-
-function mapDeposits(rows){
-
- rows.forEach(row=>{
-
-  const status=normalizeStatus(row.status);
-
-  // Successful deposits are represented by wallet ledger.
-  // Keep unresolved requests here.
-  if(status==="SUCCESS") return;
-
-  addRecord({
-
-   id:row.id,
-   category:"deposit",
-   title:"Deposit Request",
-   amount:Number(row.amount || 0),
-   credit:true,
-   status,
-   date:row.created_at,
-   description:row.admin_note || row.payment_method || "Deposit request",
-   reference:row.utr_number || row.id,
-   source:"deposit_requests",
-   utr:row.utr_number
-
-  });
-
- });
-
-}
-
-/* ======================================
-   WITHDRAWALS
-====================================== */
-
-function mapWithdrawals(rows){
-
- rows.forEach(row=>{
-
-  const status=normalizeStatus(row.status);
-
-  // Completed money movement is represented by wallet ledger.
-  if(status==="SUCCESS") return;
-
-  addRecord({
-
-   id:row.id,
-   category:"withdraw",
-   title:"Withdrawal Request",
-   amount:Number(row.amount || 0),
-   credit:false,
-   status,
-   date:row.created_at,
-   description:row.admin_note || row.payout_method || "Withdrawal request",
-   reference:row.id,
-   source:"withdrawal_requests"
-
-  });
-
- });
-
-}
-
-/* ======================================
-   ROI CLAIMS
-====================================== */
-
-function mapROI(rows){
-
- rows.forEach(row=>{
-
-  addRecord({
-
-   id:row.id,
-   category:"roi",
-   title:"ROI Reward",
-   amount:Number(row.amount || 0),
-   credit:true,
-   status:"SUCCESS",
-   date:row.created_at || row.claim_date,
-   description:"ROI reward claimed",
-   reference:row.purchase_id || row.id,
-   source:"brj_roi_claims",
-   balanceAfter:row.wallet_balance_after,
-   claimDate:row.claim_date
-
-  });
-
- });
-
-}
-
-/* ======================================
-   PACKAGE PURCHASES
-====================================== */
-
-function mapPackages(rows){
-
- rows.forEach(row=>{
-
-  const status=normalizeStatus(row.purchase_status);
-
-  addRecord({
-
-   id:row.id,
-   category:"package",
-   title:row.package_name || "Package Purchase",
-   amount:Number(row.purchase_amount || 0),
-   credit:false,
-   status,
-   date:row.activated_at || row.created_at,
-   description:"Package purchase",
-   reference:row.payment_request_id || row.id,
-   source:"member_package_purchases",
-   expiresAt:row.expires_at,
-   memberId:row.member_id
-
-  });
-
- });
-
-}
-
-/* ======================================
-   PENDING PACKAGE PAYMENTS
-====================================== */
-
-function mapPayments(rows,purchases){
-
- const purchasedIds=new Set(
-  purchases.map(p=>p.payment_request_id).filter(Boolean)
- );
-
- rows.forEach(row=>{
-
-  if(purchasedIds.has(row.id)) return;
-
-  const status=normalizeStatus(row.status);
-
-  if(status==="SUCCESS") return;
-
-  addRecord({
-
-   id:row.id,
-   category:"package",
-   title:row.package_name || "Package Payment",
-   amount:Number(row.amount || 0),
-   credit:false,
-   status,
-   date:row.created_at,
-   description:"Package payment request",
-   reference:row.utr_number || row.id,
-   source:"payment_requests"
-
-  });
-
- });
-
-}
-
-/* ======================================
-   DUPLICATE PROTECTION
-====================================== */
-
-function removeDuplicates(){
-
- const used=new Set();
-
- transactions=transactions.filter(row=>{
-
-  const key=row.source+":"+row.id;
-
-  if(used.has(key)) return false;
-
-  used.add(key);
-
-  return true;
-
- });
-
- // P2P ledger entries are represented by the
- // canonical P2P transfer record.
- const p2pIds=new Set(
-  transactions
-   .filter(x=>x.source==="brj_p2p_transfers")
-   .map(x=>x.id)
- );
-
- transactions=transactions.filter(row=>{
-
-  if(
-   row.source==="wallet_ledger" &&
-   row.transferId &&
-   p2pIds.has(row.transferId)
-  ){
-   return false;
-  }
-
-  return true;
-
- });
-
- // Match package purchase and wallet debit using amount
- // and time. Only suppress an exact, nearby match.
- const packageRows=transactions.filter(
-  x=>x.source==="member_package_purchases"
- );
-
- const consumed=new Set();
-
- packageRows.forEach(pkg=>{
-
-  const match=transactions.find(ledger=>{
-
-   if(ledger.source!=="wallet_ledger") return false;
-   if(ledger.credit) return false;
-   if(consumed.has(ledger.id)) return false;
-
-   const sameAmount=
-    Number(ledger.amount)===Number(pkg.amount);
-
-   const timeDiff=Math.abs(
-    new Date(ledger.date)-new Date(pkg.date)
-   );
-
-   return sameAmount &&
-          timeDiff<=5*60*1000;
-
-  });
-
-  if(match){
-
-   consumed.add(match.id);
-
-   pkg.balanceBefore=match.balanceBefore;
-   pkg.balanceAfter=match.balanceAfter;
-
-  }
-
- });
-
- transactions=transactions.filter(row=>
-  !(row.source==="wallet_ledger" && consumed.has(row.id))
- );
-
- transactions.sort((a,b)=>
-  new Date(b.date)-new Date(a.date)
- );
-
-}
-
-/* ======================================
-   LOAD ALL RECORDS
-====================================== */
-
-async function loadTransactions(){
-
- if(!db){
-  showError("Supabase client not found. Check supabase.js.");
-  return;
- }
-
- list.innerHTML=`
-  <div class="skeleton"></div>
-  <div class="skeleton"></div>
-  <div class="skeleton"></div>
- `;
-
- try{
-
-  const {data:{user},error:authError}=await db.auth.getUser();
-
-  if(authError || !user){
-   location.href="index.html";
-   return;
-  }
-
-  transactions=[];
-
-  const results=await Promise.all([
-
-   readTable("wallet_ledger","created_at"),
-
-   readTable("brj_p2p_transfers","created_at"),
-
-   readTable("deposit_requests","created_at"),
-
-   readTable("withdrawal_requests","created_at"),
-
-   readTable("brj_roi_claims","created_at"),
-
-   readTable("member_package_purchases","created_at"),
-
-   readTable("payment_requests","created_at")
-
-  ]);
-
-  const [
-   wallet,
-   p2p,
-   deposits,
-   withdrawals,
-   roi,
-   packages,
-   payments
-  ]=results;
-
-  mapWallet(wallet);
-
-  mapP2P(p2p,user.id);
-
-  mapDeposits(deposits);
-
-  mapWithdrawals(withdrawals);
-
-  mapROI(roi);
-
-  mapPackages(packages);
-
-  mapPayments(payments,packages);
-
-  removeDuplicates();
-
-  updateOverview();
-
-  render();
-
- }catch(error){
-
-  console.error(error);
-
-  showError("Unable to load transaction history.");
-
- }
-
-}
-
-/* ======================================
-   OVERVIEW
-====================================== */
-
-function updateOverview(){
-
- document.getElementById("totalCount").innerText=
-  transactions.length;
-
- document.getElementById("successCount").innerText=
-  transactions.filter(x=>x.status==="SUCCESS").length;
-
- document.getElementById("pendingCount").innerText=
-  transactions.filter(x=>x.status==="PENDING").length;
-
- document.getElementById("failedCount").innerText=
-  transactions.filter(x=>x.status==="FAILED").length;
-
-}
-
-/* ======================================
-   FILTER + SEARCH
-====================================== */
-
-function render(){
-
- const query=document
-  .getElementById("searchInput")
-  .value.toLowerCase()
-  .trim();
-
- const filtered=transactions.filter(row=>{
-
-  const categoryMatch=
-   activeFilter==="all" ||
-   row.category===activeFilter;
-
-  const searchMatch=[
-
-   row.id,
-   row.title,
-   row.description,
-   row.reference,
-   row.amount,
-   row.status
-
-  ].join(" ").toLowerCase().includes(query);
-
-  return categoryMatch && searchMatch;
-
- });
-
- document.getElementById("resultCount").innerText=
-  filtered.length+" RECORDS";
-
- if(!filtered.length){
-
-  list.innerHTML=`
-   <div class="empty">
-    <div class="empty-icon">◇</div>
-    <h3>No Transactions Found</h3>
-    <p>
-     No matching financial records were found.
-     Your actual transactions will appear here.
-    </p>
-   </div>
-  `;
-
-  return;
-
- }
-
- list.innerHTML=filtered.map((row,index)=>`
-
-  <div class="card" data-id="${safe(row.id)}"
-       data-source="${safe(row.source)}">
-
-   <div class="icon">${icon(row.category)}</div>
-
-   <div class="info">
-
-    <div class="title">${safe(row.title)}</div>
-
-    <div class="date">${dateFormat(row.date)}</div>
-
-    <span class="badge ${statusClass(row.status)}">
-     ${safe(row.status)}
-    </span>
-
-   </div>
-
-   <div class="right">
-
-    <div class="amount ${row.credit?"credit":"debit"}">
-     ${row.credit?"+":"−"}${money(row.amount)}
-    </div>
-
-    <div class="arrow">›</div>
-
-   </div>
-
-  </div>
-
- `).join("");
-
-}
-
-/* ======================================
-   RECEIPT
-====================================== */
-
-function openReceipt(row){
-
- document.getElementById("rIcon").innerText=
-  icon(row.category);
-
- document.getElementById("rAmount").innerText=
-  (row.credit?"+":"−")+money(row.amount);
-
- document.getElementById("rTitle").innerText=
-  row.title;
-
- const status=document.getElementById("rStatus");
-
- status.innerText=row.status;
- status.className="badge "+statusClass(row.status);
-
- const details=[
-
-  ["Transaction ID",row.id],
-
-  ["Transaction Type",row.title],
-
-  ["Amount",money(row.amount)],
-
-  ["Status",row.status],
-
-  ["Date & Time",dateFormat(row.date)],
-
-  ["Reference ID",row.reference || "Not available"],
-
-  ["Description",row.description || "Not available"],
-
-  ["Record Source",row.source]
-
- ];
-
- if(row.fee!==undefined){
-  details.push(["Transfer Fee",money(row.fee)]);
- }
-
- if(row.memberId!==undefined){
-  details.push(["Other Member ID",row.memberId]);
- }
-
- if(row.balanceBefore!==undefined){
-  details.push(["Balance Before",money(row.balanceBefore)]);
- }
-
- if(row.balanceAfter!==undefined){
-  details.push(["Balance After",money(row.balanceAfter)]);
- }
-
- if(row.expiresAt){
-  details.push(["Package Expiry",dateFormat(row.expiresAt)]);
- }
-
- if(row.utr){
-  details.push(["UTR Number",row.utr]);
- }
-
- document.getElementById("rDetails").innerHTML=
-  details.map(item=>`
-
-   <div class="row">
-    <span>${safe(item[0])}</span>
-    <strong>${safe(item[1])}</strong>
-   </div>
-
-  `).join("");
-
- document.getElementById("receiptModal").classList.add("show");
-
-}
-
-list.addEventListener("click",event=>{
-
- const card=event.target.closest(".card");
-
- if(!card) return;
-
- const row=transactions.find(x=>
-  x.id===card.dataset.id &&
-  x.source===card.dataset.source
- );
-
- if(row) openReceipt(row);
-
-});
-
-/* ======================================
-   EVENTS
-====================================== */
-
-document.querySelectorAll(".filter").forEach(button=>{
-
- button.addEventListener("click",()=>{
-
-  document.querySelectorAll(".filter").forEach(x=>
-   x.classList.remove("active")
-  );
-
-  button.classList.add("active");
-
-  activeFilter=button.dataset.filter;
-
-  render();
-
- });
-
-});
-
-document.getElementById("searchInput")
- .addEventListener("input",render);
-
-function closeReceipt(){
- document.getElementById("receiptModal").classList.remove("show");
-}
-
-document.getElementById("receiptModal")
- .addEventListener("click",event=>{
-
-  if(event.target.id==="receiptModal"){
-   closeReceipt();
-  }
-
- });
-
-function goBack(){
-
- if(history.length>1){
-  history.back();
- }else{
-  location.href="dashboard.html";
- }
-
-}
 
 function showError(message){
 
- list.innerHTML=`
-  <div class="empty">
-   <div class="empty-icon">⚠</div>
-   <h3>Connection Issue</h3>
-   <p>${safe(message)}</p>
-   <button onclick="loadTransactions()" style="
-    margin-top:18px;
-    padding:12px 22px;
-    border:0;
-    border-radius:12px;
-    background:linear-gradient(135deg,#ffe29a,#d3a447);
-    font-weight:900;
-   ">TRY AGAIN</button>
-  </div>
- `;
+    const box = $("errorBox");
+
+    box.style.display = "block";
+
+    box.textContent = message;
 
 }
 
-/* START */
 
-loadTransactions();
+function goBack(){
+
+    if(window.history.length > 1){
+        history.back();
+    }else{
+        location.href = "dashboard.html";
+    }
+
+}
+
+
+/* =====================================
+   DATABASE QUERY
+===================================== */
+
+async function getRows(table, userColumn="user_id"){
+
+    const {data,error} = await supabaseClient
+        .from(table)
+        .select("*")
+        .eq(userColumn,currentUser.id)
+        .order("created_at",{ascending:false});
+
+    if(error){
+        throw new Error(table + ": " + error.message);
+    }
+
+    return data || [];
+
+}
+
+
+/* =====================================
+   ADD TRANSACTION
+===================================== */
+
+function addTransaction(data){
+
+    allTransactions.push(data);
+
+}
+
+
+/* =====================================
+   LOAD MEMBER ID
+===================================== */
+
+async function loadMember(){
+
+    const {data,error} = await supabaseClient
+        .from("brj_member_ids")
+        .select("member_id")
+        .eq("user_id",currentUser.id)
+        .maybeSingle();
+
+    if(error){
+        throw new Error("Member ID: " + error.message);
+    }
+
+    if(!data){
+        throw new Error("Official Member ID not assigned.");
+    }
+
+    memberId = data.member_id;
+
+    $("memberId").textContent = memberId;
+
+    $("accountStatus").textContent = "● VERIFIED";
+
+}
+
+
+/* =====================================
+   LOAD DEPOSITS + PACKAGES
+===================================== */
+
+async function loadDepositsAndPackages(){
+
+    const [deposits,packages] = await Promise.all([
+
+        getRows("payment_requests"),
+
+        getRows("member_package_purchases")
+
+    ]);
+
+
+    const linkedDepositIds = new Set(
+        packages
+        .map(p => p.payment_request_id)
+        .filter(Boolean)
+    );
+
+
+    /* PACKAGE PURCHASES */
+
+    packages.forEach(p=>{
+
+        addTransaction({
+
+            id:p.id,
+
+            type:"package",
+
+            title:(p.package_name || "Package") + " Package Purchase",
+
+            amount:p.purchase_amount,
+
+            status:p.purchase_status,
+
+            reference:p.payment_request_id,
+
+            date:p.activated_at || p.created_at,
+
+            description:p.package_name || "Package purchase",
+
+            direction:"neutral"
+
+        });
+
+    });
+
+
+    /* STANDALONE DEPOSITS */
+
+    deposits.forEach(d=>{
+
+        if(linkedDepositIds.has(d.id)){
+            return;
+        }
+
+        addTransaction({
+
+            id:d.id,
+
+            type:"deposit",
+
+            title:"Deposit",
+
+            amount:d.amount,
+
+            status:d.status,
+
+            reference:d.utr_number,
+
+            date:d.created_at,
+
+            description:"Deposit request",
+
+            direction:"plus"
+
+        });
+
+    });
+
+}
+
+
+/* =====================================
+   LOAD WALLET LEDGER
+===================================== */
+
+async function loadWallet(){
+
+    const rows = await getRows("wallet_ledger");
+
+    rows.forEach(row=>{
+
+        const isCredit =
+            String(row.entry_type).toLowerCase() === "credit";
+
+        addTransaction({
+
+            id:row.id,
+
+            type:isCredit ? "credit" : "debit",
+
+            title:isCredit ? "Wallet Credit" : "Wallet Debit",
+
+            amount:row.amount,
+
+            status:"COMPLETED",
+
+            reference:row.adjustment_id || row.transfer_id,
+
+            date:row.created_at,
+
+            description:row.description || "Wallet transaction",
+
+            direction:isCredit ? "plus" : "minus"
+
+        });
+
+    });
+
+}
+
+
+/* =====================================
+   LOAD WITHDRAWALS
+===================================== */
+
+async function loadWithdrawals(){
+
+    const rows = await getRows("withdrawal_requests");
+
+    rows.forEach(row=>{
+
+        addTransaction({
+
+            id:row.id,
+
+            type:"withdrawal",
+
+            title:"Withdrawal Request",
+
+            amount:row.amount,
+
+            status:row.status,
+
+            reference:row.id,
+
+            date:row.created_at,
+
+            description:row.payout_method || "Withdrawal",
+
+            direction:"minus"
+
+        });
+
+    });
+
+}
+
+
+/* =====================================
+   LOAD P2P
+===================================== */
+
+async function loadP2P(){
+
+    const {data,error} = await supabaseClient
+        .from("brj_p2p_transfers")
+        .select("*")
+        .or(
+            "sender_user_id.eq." + currentUser.id +
+            ",receiver_user_id.eq." + currentUser.id
+        )
+        .order("created_at",{ascending:false});
+
+    if(error){
+        throw new Error("P2P: " + error.message);
+    }
+
+    (data || []).forEach(row=>{
+
+        const sent = row.sender_user_id === currentUser.id;
+
+        const amount = Number(row.amount || 0);
+
+        addTransaction({
+
+            id:row.id,
+
+            type:"p2p",
+
+            title:sent ? "P2P Transfer Sent" : "P2P Transfer Received",
+
+            amount:amount,
+
+            status:row.status,
+
+            reference:row.id,
+
+            date:row.created_at,
+
+            description:
+                sent
+                ? "To Member #" + row.receiver_member_id
+                : "From Member #" + row.sender_member_id,
+
+            direction:sent ? "minus" : "plus"
+
+        });
+
+    });
+
+}
+
+
+/* =====================================
+   LOAD ROI
+===================================== */
+
+async function loadROI(){
+
+    const rows = await getRows("brj_roi_claims");
+
+    rows.forEach(row=>{
+
+        addTransaction({
+
+            id:row.id,
+
+            type:"roi",
+
+            title:"ROI Reward",
+
+            amount:row.amount,
+
+            status:"CLAIMED",
+
+            reference:row.purchase_id,
+
+            date:row.created_at,
+
+            description:"Package ROI reward",
+
+            direction:"plus"
+
+        });
+
+    });
+
+}
+
+
+/* =====================================
+   GENERIC TRANSACTIONS
+===================================== */
+
+async function loadGenericTransactions(){
+
+    const rows = await getRows("transactions");
+
+    rows.forEach(row=>{
+
+        const ref = String(row.reference_number || "");
+
+        /*
+          Exact reference matches are suppressed
+          to avoid obvious cross-table duplicates.
+        */
+
+        const alreadyExists = allTransactions.some(t=>{
+
+            return (
+                String(t.id) === ref ||
+                String(t.reference || "") === ref
+            );
+
+        });
+
+        if(alreadyExists) return;
+
+        const type = String(
+            row.transaction_type || ""
+        ).toLowerCase();
+
+        const direction =
+            ["credit","deposit","roi","received"].includes(type)
+            ? "plus"
+            : ["debit","withdrawal","sent"].includes(type)
+            ? "minus"
+            : "neutral";
+
+        addTransaction({
+
+            id:row.id,
+
+            type:"generic",
+
+            title:row.transaction_type || "Transaction",
+
+            amount:row.amount,
+
+            status:row.status,
+
+            reference:row.reference_number || row.id,
+
+            date:row.created_at,
+
+            description:row.description || row.payment_method || "Transaction",
+
+            direction:direction
+
+        });
+
+    });
+
+}
+
+
+/* =====================================
+   LOAD EVERYTHING
+===================================== */
+
+async function loadAllTransactions(){
+
+    if(!supabaseClient){
+
+        throw new Error(
+            "Supabase client not found. Check supabase.js."
+        );
+
+    }
+
+
+    const {data,error} = await supabaseClient.auth.getUser();
+
+    if(error || !data.user){
+
+        location.href = "index.html";
+
+        return;
+
+    }
+
+
+    currentUser = data.user;
+
+
+    await loadMember();
+
+
+    const modules = [
+
+        loadDepositsAndPackages(),
+
+        loadWallet(),
+
+        loadWithdrawals(),
+
+        loadP2P(),
+
+        loadROI()
+
+    ];
+
+
+    const results = await Promise.allSettled(modules);
+
+    const failedModules = results.filter(
+        r => r.status === "rejected"
+    );
+
+
+    /*
+      Do not hide database errors.
+      A failed module is reported explicitly.
+    */
+
+    failedModules.forEach(r=>{
+
+        console.error(r.reason);
+
+        showError(
+            "Some history modules could not load: " +
+            r.reason.message
+        );
+
+    });
+
+
+    /*
+      Generic transactions are loaded after
+      primary sources for duplicate checking.
+    */
+
+    try{
+
+        await loadGenericTransactions();
+
+    }catch(error){
+
+        console.error(error);
+
+        showError(
+            "Generic transactions: " + error.message
+        );
+
+    }
+
+
+    allTransactions.sort((a,b)=>{
+
+        return new Date(b.date) - new Date(a.date);
+
+    });
+
+
+    renderSummary();
+
+    renderTransactions();
+
+}
+
+
+/* =====================================
+   SUMMARY
+===================================== */
+
+function renderSummary(){
+
+    const credits = allTransactions
+        .filter(t=>t.type==="credit")
+        .reduce((sum,t)=>sum+Number(t.amount || 0),0);
+
+    const debits = allTransactions
+        .filter(t=>t.type==="debit")
+        .reduce((sum,t)=>sum+Number(t.amount || 0),0);
+
+
+    $("totalRecords").textContent =
+        allTransactions.length;
+
+    $("totalCredit").textContent =
+        money(credits);
+
+    $("totalDebit").textContent =
+        money(debits);
+
+}
+
+
+/* =====================================
+   FILTERS
+===================================== */
+
+function matchesFilter(t){
+
+    if(activeFilter==="all") return true;
+
+    if(activeFilter==="credit"){
+        return t.type==="credit";
+    }
+
+    if(activeFilter==="debit"){
+        return t.type==="debit";
+    }
+
+    return t.type===activeFilter;
+
+}
+
+
+function renderTransactions(){
+
+    const search = $("searchInput")
+        .value
+        .trim()
+        .toLowerCase();
+
+
+    const filtered = allTransactions.filter(t=>{
+
+        if(!matchesFilter(t)) return false;
+
+        const text = [
+
+            t.title,
+
+            t.description,
+
+            t.reference,
+
+            t.amount,
+
+            t.status,
+
+            t.id
+
+        ].join(" ").toLowerCase();
+
+
+        return text.includes(search);
+
+    });
+
+
+    $("resultCount").textContent =
+        filtered.length + " records";
+
+
+    const list = $("transactionList");
+
+
+    if(!filtered.length){
+
+        list.innerHTML = `
+
+            <div class="empty">
+
+                <div class="empty-icon">📂</div>
+
+                <h3>No Transactions Found</h3>
+
+                <p>
+                    There are no records in this category.
+                    Your new transactions will appear here.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    list.innerHTML = filtered.map(t=>{
+
+        const icons = {
+
+            deposit:"↓",
+
+            withdrawal:"↑",
+
+            p2p:"⇄",
+
+            roi:"◆",
+
+            package:"♛",
+
+            credit:"+",
+
+            debit:"−",
+
+            generic:"↔"
+
+        };
+
+
+        const amountClass =
+            t.direction==="plus" ? "plus" :
+            t.direction==="minus" ? "minus" :
+            "neutral";
+
+
+        const sign =
+            t.direction==="plus" ? "+" :
+            t.direction==="minus" ? "−" :
+            "";
+
+
+        const reference = t.reference
+            ? String(t.reference)
+            : String(t.id);
+
+
+        return `
+
+            <article class="transaction">
+
+                <div class="tx-top">
+
+                    <div class="tx-left">
+
+                        <div class="tx-icon ${safe(t.type)}">
+
+                            ${icons[t.type] || "↔"}
+
+                        </div>
+
+                        <div>
+
+                            <div class="tx-name">
+                                ${safe(t.title)}
+                            </div>
+
+                            <div class="tx-date">
+                                ${safe(dateFormat(t.date))}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="tx-amount ${amountClass}">
+
+                        ${sign}${money(t.amount)}
+
+                    </div>
+
+                </div>
+
+
+                <div class="tx-bottom">
+
+                    <div class="tx-reference">
+
+                        ${safe(t.description || "Transaction")}
+
+                        <br>
+
+                        ID: ${safe(reference)}
+
+                    </div>
+
+
+                    <div class="badge ${badgeClass(t.status)}">
+
+                        ${safe(t.status || "RECORDED")}
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        `;
+
+    }).join("");
+
+}
+
+
+/* =====================================
+   EVENTS
+===================================== */
+
+$("filters").addEventListener("click",event=>{
+
+    const button = event.target.closest(".filter-btn");
+
+    if(!button) return;
+
+
+    document.querySelectorAll(".filter-btn")
+        .forEach(b=>b.classList.remove("active"));
+
+
+    button.classList.add("active");
+
+    activeFilter = button.dataset.filter;
+
+    renderTransactions();
+
+});
+
+
+$("searchInput").addEventListener(
+    "input",
+    renderTransactions
+);
+
+
+/* =====================================
+   INITIALIZE
+===================================== */
+
+loadAllTransactions().catch(error=>{
+
+    console.error(error);
+
+    $("transactionList").innerHTML = `
+
+        <div class="empty">
+
+            <div class="empty-icon">⚠️</div>
+
+            <h3>Unable to Load History</h3>
+
+            <p>${safe(error.message)}</p>
+
+        </div>
+
+    `;
+
+    showError(error.message);
+
+});
 
 </script>
 
