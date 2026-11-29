@@ -1,600 +1,474 @@
 // ======================================
-// BRJ EMPIRE \- AUTHENTICATION SYSTEM
-// SECURE REFERRAL \+ AUTOMATIC MEMBER ID
+// BRJ EMPIRE - AUTHENTICATION SYSTEM
+// SECURE SIGNUP REFERRAL + MEMBER ID
 // ======================================
 
-function getSupabase&#40;&#41; \{
-return window\.brjSupabase \|\| window\.supabaseClient \|\| null;
-\}
+function getSupabase() {
+    return window.brjSupabase || window.supabaseClient || null;
+}
 
-const PENDING\_REFERRAL\_KEY = “brj\_pending\_referral”;
+const PENDING_REFERRAL_KEY = "brj_pending_referral";
 
 // ======================================
 // DASHBOARD REDIRECT
 // ======================================
 
-function goToDashboard&#40;&#41; \{
-window\.location\.href = “dashboard\.html”;
-\}
-
-// ======================================
-// SHOW MESSAGE
-// ======================================
-
-function showMessage&#40;text&#41; \{
-const msg = document\.getElementById&#40;“message”&#41;;
-if &#40;\!msg&#41; return;
-
-```
-msg.innerText = text;
-msg.style.display = "block";
-```
-
-\}
-
-// ======================================
-// REFERRAL CODE CAPTURE
-// Supports ?ref=, ?referral=,
-// ?referral\_code= and ?sponsor=
-// ======================================
-
-function getReferralCodeFromURL&#40;&#41; \{
-
-```
-const params = new URLSearchParams(window.location.search);
-
-const keys = [
-    "ref",
-    "referral",
-    "referral_code",
-    "sponsor",
-    "sponsor_code"
-];
-
-for (const key of keys) {
-    const value = params.get(key);
-
-    if (value && value.trim()) {
-        return value.trim().toUpperCase();
-    }
+function goToDashboard() {
+    window.location.href = "dashboard.html";
 }
 
-return null;
-```
+// ======================================
+// MESSAGE
+// ======================================
 
-\}
+function showMessage(text) {
 
-function savePendingReferral&#40;code&#41; \{
+    const msg = document.getElementById("message");
 
-```
-if (!code) return;
+    if (!msg) return;
 
-try {
+    msg.innerText = text;
+    msg.style.display = "block";
+}
+
+// ======================================
+// REFERRAL CODE
+// ======================================
+
+function getReferralCodeFromURL() {
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    const keys = [
+        "ref",
+        "referral",
+        "referral_code",
+        "sponsor",
+        "sponsor_code"
+    ];
+
+    for (const key of keys) {
+
+        const value = params.get(key);
+
+        if (value && value.trim()) {
+
+            return value.trim().toUpperCase();
+
+        }
+    }
+
+    return null;
+}
+
+// ======================================
+// REFERRAL STORAGE
+// ======================================
+
+function savePendingReferral(code) {
+
+    if (!code) return;
+
     localStorage.setItem(
         PENDING_REFERRAL_KEY,
         code.toUpperCase().trim()
     );
-} catch (error) {
-    console.error("Referral storage error:", error);
 }
-```
 
-\}
+function getPendingReferral() {
 
-function getPendingReferral&#40;&#41; \{
-
-```
-try {
-    return localStorage.getItem(PENDING_REFERRAL_KEY);
-} catch (error) {
-    console.error("Referral read error:", error);
-    return null;
+    return localStorage.getItem(
+        PENDING_REFERRAL_KEY
+    );
 }
-```
 
-\}
+function clearPendingReferral() {
 
-function clearPendingReferral&#40;&#41; \{
-
-```
-try {
-    localStorage.removeItem(PENDING_REFERRAL_KEY);
-} catch (error) {
-    console.error("Referral clear error:", error);
+    localStorage.removeItem(
+        PENDING_REFERRAL_KEY
+    );
 }
-```
-
-\}
 
 // ======================================
-// PROCESS REFERRAL THROUGH SECURE RPC
+// OFFICIAL MEMBER ID
 // ======================================
 
-async function processPendingReferral&#40;supabase&#41; \{
+async function getMemberID(userId) {
 
-```
-const referralCode = getPendingReferral();
+    const supabase = getSupabase();
 
-if (!referralCode) {
-    return {
-        success: true,
-        skipped: true
-    };
-}
+    if (!supabase || !userId) return null;
 
-const { data, error } = await supabase.rpc(
-    "brj_register_referral",
-    {
-        p_referral_code: referralCode
-    }
-);
+    try {
 
-if (error) {
-    console.error("Referral RPC error:", error);
+        const { data, error } = await supabase
+            .from("brj_member_ids")
+            .select("member_id")
+            .eq("user_id", userId)
+            .maybeSingle();
 
-    return {
-        success: false,
-        message: error.message
-    };
-}
+        if (error) throw error;
 
-if (!data || data.success !== true) {
+        return data
+            ? String(data.member_id)
+            : null;
 
-    return {
-        success: false,
-        message: data?.message || "Referral could not be recorded."
-    };
-}
+    } catch (error) {
 
-clearPendingReferral();
-
-console.log("BRJ referral successfully recorded.");
-
-return {
-    success: true,
-    message: data.message
-};
-```
-
-\}
-
-// ======================================
-// RETRY REFERRAL IF PROFILE IS NOT READY
-// ======================================
-
-async function processReferralWithRetry&#40;supabase&#41; \{
-
-```
-let result;
-
-for (let attempt = 1; attempt <= 4; attempt++) {
-
-    result = await processPendingReferral(supabase);
-
-    if (result.success) {
-        return result;
-    }
-
-    const errorText = (result.message || "").toLowerCase();
-
-    const retryable =
-        errorText.includes("profile is not ready") ||
-        errorText.includes("not found") ||
-        errorText.includes("temporarily");
-
-    if (!retryable || attempt === 4) {
-        break;
-    }
-
-    await new Promise(resolve => setTimeout(resolve, 1200));
-}
-
-return result;
-```
-
-\}
-
-// ======================================
-// GET OFFICIAL MEMBER ID
-// ======================================
-
-async function getMemberID&#40;userId&#41; \{
-
-```
-const supabase = getSupabase();
-
-if (!supabase || !userId) {
-    return null;
-}
-
-try {
-
-    const { data, error } = await supabase
-        .from("brj_member_ids")
-        .select("member_id")
-        .eq("user_id", userId)
-        .maybeSingle();
-
-    if (error) {
         console.error("Member ID error:", error);
+
         return null;
     }
-
-    return data ? String(data.member_id) : null;
-
-} catch (error) {
-
-    console.error("Member ID fetch failed:", error);
-
-    return null;
 }
-```
-
-\}
 
 // ======================================
 // SHOW LOGIN
 // ======================================
 
-function showLogin&#40;&#41; \{
+function showLogin() {
 
-```
-document.getElementById("loginForm").classList.remove("hidden");
-document.getElementById("registerForm").classList.add("hidden");
+    document.getElementById("loginForm")
+        .classList.remove("hidden");
 
-document.getElementById("loginTab").classList.add("active");
-document.getElementById("registerTab").classList.remove("active");
+    document.getElementById("registerForm")
+        .classList.add("hidden");
 
-document.getElementById("message").style.display = "none";
-```
+    document.getElementById("loginTab")
+        .classList.add("active");
 
-\}
+    document.getElementById("registerTab")
+        .classList.remove("active");
+
+    document.getElementById("message").style.display = "none";
+}
 
 // ======================================
 // SHOW REGISTER
 // ======================================
 
-function showRegister&#40;&#41; \{
+function showRegister() {
 
-```
-document.getElementById("registerForm").classList.remove("hidden");
-document.getElementById("loginForm").classList.add("hidden");
+    document.getElementById("registerForm")
+        .classList.remove("hidden");
 
-document.getElementById("registerTab").classList.add("active");
-document.getElementById("loginTab").classList.remove("active");
+    document.getElementById("loginForm")
+        .classList.add("hidden");
 
-document.getElementById("message").style.display = "none";
-```
+    document.getElementById("registerTab")
+        .classList.add("active");
 
-\}
+    document.getElementById("loginTab")
+        .classList.remove("active");
+
+    document.getElementById("message").style.display = "none";
+}
 
 // ======================================
 // REGISTER USER
 // ======================================
 
-async function register&#40;event&#41; \{
+async function register(event) {
 
-```
-event.preventDefault();
+    event.preventDefault();
 
-const supabase = getSupabase();
+    const supabase = getSupabase();
 
-if (!supabase) {
-    showMessage("Database connection failed. Please refresh.");
-    return;
-}
+    if (!supabase) {
 
-const name = document.getElementById("fullName").value.trim();
-const mobile = document.getElementById("mobile").value.trim();
-const email = document.getElementById("registerEmail").value.trim();
-const password = document.getElementById("registerPassword").value;
-const confirmPassword = document.getElementById("confirmPassword").value;
-
-if (password !== confirmPassword) {
-    showMessage("Passwords do not match.");
-    return;
-}
-
-if (!/^[0-9]{10}$/.test(mobile)) {
-    showMessage("Enter a valid 10 digit mobile number.");
-    return;
-}
-
-const referralCode = getPendingReferral();
-
-const button = event.submitter;
-
-if (button) {
-    button.disabled = true;
-    button.innerText = "CREATING ACCOUNT...";
-}
-
-try {
-
-    const { data, error } = await supabase.auth.signUp({
-
-        email: email,
-        password: password,
-
-        options: {
-            data: {
-                full_name: name,
-                mobile: mobile
-            }
-        }
-
-    });
-
-    if (error) throw error;
-
-    if (!data.user) {
-        throw new Error("Account creation could not be confirmed.");
-    }
-
-    // ======================================
-    // EMAIL VERIFICATION REQUIRED
-    // ======================================
-
-    if (!data.session) {
-
-        showMessage(
-            referralCode
-                ? "Account created! Verify your email, then sign in. Your referral code is saved."
-                : "Registration successful! Please verify your email, then sign in."
-        );
-
-        const form = document.querySelector("#registerForm form");
-
-        if (form) form.reset();
+        showMessage("Database connection failed. Please refresh.");
 
         return;
     }
 
-    // ======================================
-    // AUTHENTICATED REGISTRATION
-    // ======================================
+    const name = document.getElementById("fullName")
+        .value.trim();
 
-    showMessage("Account created! Setting up your BRJ account...");
+    const mobile = document.getElementById("mobile")
+        .value.trim();
 
-    if (referralCode) {
+    const email = document.getElementById("registerEmail")
+        .value.trim();
 
-        const referralResult =
-            await processReferralWithRetry(supabase);
+    const password = document.getElementById("registerPassword")
+        .value;
 
-        if (!referralResult.success) {
+    const confirmPassword = document.getElementById("confirmPassword")
+        .value;
 
-            console.error(
-                "Referral setup needs attention:",
-                referralResult.message
-            );
+    if (password !== confirmPassword) {
 
-            showMessage(
-                "Account created. Referral setup needs attention: " +
-                referralResult.message
-            );
+        showMessage("Passwords do not match.");
 
-            return;
-        }
+        return;
     }
 
-    const memberID = await getMemberID(data.user.id);
+    if (!/^[0-9]{10}$/.test(mobile)) {
 
-    if (memberID) {
+        showMessage("Enter a valid 10 digit mobile number.");
 
-        showMessage(
-            "Registration Successful! Your BRJ Member ID: " + memberID
-        );
-
-    } else {
-
-        showMessage(
-            "Account created successfully. Your Member ID will be available after database verification."
-        );
-
+        return;
     }
 
-    const registerFormElement =
-        document.querySelector("#registerForm form");
+    // Capture the referral code.
+    const referralCode =
+        getReferralCodeFromURL() || getPendingReferral();
 
-    if (registerFormElement) {
-        registerFormElement.reset();
-    }
-
-    setTimeout(goToDashboard, 2500);
-
-} catch (error) {
-
-    console.error("Registration error:", error);
-
-    showMessage(error.message || "Registration failed.");
-
-} finally {
+    const button = event.submitter;
 
     if (button) {
-        button.disabled = false;
-        button.innerText = "CREATE ACCOUNT";
+
+        button.disabled = true;
+        button.innerText = "CREATING ACCOUNT...";
+
     }
 
-}
-```
+    try {
 
-\}
+        const { data, error } = await supabase.auth.signUp({
+
+            email: email,
+
+            password: password,
+
+            options: {
+
+                data: {
+
+                    full_name: name,
+
+                    mobile: mobile,
+
+                    referral_code: referralCode || null
+
+                }
+
+            }
+
+        });
+
+        if (error) throw error;
+
+        if (!data.user) {
+
+            throw new Error(
+                "Account creation could not be confirmed."
+            );
+
+        }
+
+        // Referral is now submitted with signup.
+        // Database trigger handles the relationship.
+        clearPendingReferral();
+
+        const form = document.querySelector(
+            "#registerForm form"
+        );
+
+        if (form) form.reset();
+
+        if (data.session) {
+
+            const memberID = await getMemberID(data.user.id);
+
+            if (referralCode) {
+
+                showMessage(
+                    "Registration successful! Referral submitted. Member ID: " +
+                    (memberID || "Being assigned")
+                );
+
+            } else {
+
+                showMessage(
+                    "Registration successful! Member ID: " +
+                    (memberID || "Being assigned")
+                );
+
+            }
+
+            setTimeout(goToDashboard, 2500);
+
+        } else {
+
+            showMessage(
+                referralCode
+                    ? "Account created! Verify your email. Your referral has been submitted."
+                    : "Account created! Please verify your email, then sign in."
+            );
+
+        }
+
+    } catch (error) {
+
+        console.error("Registration error:", error);
+
+        showMessage(
+            error.message || "Registration failed."
+        );
+
+    } finally {
+
+        if (button) {
+
+            button.disabled = false;
+            button.innerText = "CREATE ACCOUNT";
+
+        }
+
+    }
+}
 
 // ======================================
 // LOGIN USER
 // ======================================
 
-async function login&#40;event&#41; \{
+async function login(event) {
 
-```
-event.preventDefault();
+    event.preventDefault();
 
-const supabase = getSupabase();
+    const supabase = getSupabase();
 
-if (!supabase) {
-    showMessage("Database connection failed. Please refresh.");
-    return;
-}
+    if (!supabase) {
 
-const email = document.getElementById("loginEmail").value.trim();
-const password = document.getElementById("loginPassword").value;
-
-const button = event.submitter;
-
-if (button) {
-    button.disabled = true;
-    button.innerText = "SIGNING IN...";
-}
-
-try {
-
-    const { data, error } = await supabase.auth.signInWithPassword({
-
-        email: email,
-        password: password
-
-    });
-
-    if (error) throw error;
-
-    // ======================================
-    // PROCESS SAVED REFERRAL
-    // ======================================
-
-    const referralResult =
-        await processReferralWithRetry(supabase);
-
-    if (!referralResult.success) {
-
-        console.error(
-            "Pending referral error:",
-            referralResult.message
-        );
-
-        showMessage(
-            "Login successful. Referral setup needs attention: " +
-            referralResult.message
-        );
+        showMessage("Database connection failed. Please refresh.");
 
         return;
     }
 
-    // ======================================
-    // MEMBER ID
-    // ======================================
+    const email = document.getElementById("loginEmail")
+        .value.trim();
 
-    const memberID = await getMemberID(data.user.id);
+    const password = document.getElementById("loginPassword")
+        .value;
 
-    if (memberID) {
-
-        showMessage(
-            "Login successful! Your Member ID: " + memberID
-        );
-
-    } else {
-
-        showMessage(
-            "Login successful! Opening your account..."
-        );
-
-    }
-
-    console.log("Login successful:", data.user);
-    console.log("BRJ Member ID:", memberID);
-
-    setTimeout(goToDashboard, 1800);
-
-} catch (error) {
-
-    console.error("Login error:", error);
-
-    showMessage(error.message || "Login failed.");
-
-} finally {
+    const button = event.submitter;
 
     if (button) {
-        button.disabled = false;
-        button.innerText = "SIGN IN";
+
+        button.disabled = true;
+        button.innerText = "SIGNING IN...";
+
     }
 
-}
-```
+    try {
 
-\}
+        const { data, error } =
+            await supabase.auth.signInWithPassword({
+
+                email: email,
+                password: password
+
+            });
+
+        if (error) throw error;
+
+        // Existing login must never attach a new sponsor.
+        clearPendingReferral();
+
+        const memberID = await getMemberID(data.user.id);
+
+        showMessage(
+
+            memberID
+                ? "Login successful! Your Member ID: " + memberID
+                : "Login successful! Opening your account..."
+
+        );
+
+        console.log("BRJ login successful.");
+        console.log("Official Member ID:", memberID);
+
+        setTimeout(goToDashboard, 1800);
+
+    } catch (error) {
+
+        console.error("Login error:", error);
+
+        showMessage(
+            error.message || "Login failed."
+        );
+
+    } finally {
+
+        if (button) {
+
+            button.disabled = false;
+            button.innerText = "SIGN IN";
+
+        }
+
+    }
+}
 
 // ======================================
 // CHECK EXISTING SESSION
 // ======================================
 
-async function checkSession&#40;&#41; \{
+async function checkSession() {
 
-```
-const supabase = getSupabase();
+    const supabase = getSupabase();
 
-if (!supabase) {
-    console.error("Supabase client not initialized.");
-    return;
-}
+    if (!supabase) {
 
-try {
+        console.error("Supabase client not initialized.");
 
-    const { data, error } = await supabase.auth.getSession();
+        return;
+    }
 
-    if (error) throw error;
+    try {
 
-    if (data.session) {
+        const { data, error } =
+            await supabase.auth.getSession();
 
-        console.log("BRJ EMPIRE: User session active.");
+        if (error) throw error;
 
-        const referralResult =
-            await processReferralWithRetry(supabase);
+        if (data.session) {
 
-        if (!referralResult.success) {
-            console.error(
-                "Pending referral needs attention:",
-                referralResult.message
+            // Never process a referral for an existing session.
+            clearPendingReferral();
+
+            const memberID = await getMemberID(
+                data.session.user.id
             );
+
+            console.log("BRJ session active.");
+            console.log("Official Member ID:", memberID);
+
         }
 
-        const memberID = await getMemberID(
-            data.session.user.id
-        );
+    } catch (error) {
 
-        console.log("BRJ Member ID:", memberID);
+        console.error(
+            "Session error:",
+            error.message
+        );
 
     }
 
-} catch (error) {
-
-    console.error("Session error:", error.message);
-
 }
-```
-
-\}
 
 // ======================================
 // INITIALIZE
 // ======================================
 
-document\.addEventListener&#40;“DOMContentLoaded”, function &#40;&#41; \{
+document.addEventListener("DOMContentLoaded", function () {
 
-```
-const referralCode = getReferralCodeFromURL();
+    const referralCode = getReferralCodeFromURL();
 
-if (referralCode) {
+    if (referralCode) {
 
-    savePendingReferral(referralCode);
+        savePendingReferral(referralCode);
 
-    showRegister();
+        showRegister();
 
-    showMessage(
-        "Referral code detected: " + referralCode
-    );
+        showMessage(
+            "Referral code detected: " + referralCode
+        );
 
-}
+    }
 
-checkSession();
-```
+    checkSession();
 
-\}&#41;;
+});
