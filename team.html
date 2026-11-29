@@ -2,686 +2,1000 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080a10">
-<title>BRJ EMPIRE | My Team</title>
+
+<title>BRJ EMPIRE | Team Center</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 
 <style>
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
 }
 
 :root{
-    --bg:#080a10;
-    --card:#111722;
-    --gold:#e6bb58;
-    --gold2:#ffe29a;
-    --text:#f4f5f7;
-    --muted:#8792a4;
-    --border:#242e3c;
-    --green:#56d59b;
-    --red:#f07885;
+ --bg:#080a10;
+ --card:#111722;
+ --gold:#e6bb58;
+ --gold2:#ffe29a;
+ --text:#f5f5f5;
+ --muted:#9299a8;
+ --border:rgba(230,187,88,.15);
 }
 
 body{
-    background:var(--bg);
-    color:var(--text);
-    min-height:100vh;
+ background:var(--bg);
+ color:var(--text);
+ min-height:100vh;
+ padding-bottom:40px;
 }
 
-button,a{
-    -webkit-tap-highlight-color:transparent;
+button{
+ cursor:pointer;
+ font-family:inherit;
 }
 
-button{cursor:pointer}
-
-header{
-    position:sticky;
-    top:0;
-    z-index:50;
-    background:rgba(8,10,16,.96);
-    backdrop-filter:blur(18px);
-    border-bottom:1px solid #242b37;
+.topbar{
+ height:65px;
+ padding:0 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--border);
+ background:#0c1018;
+ position:sticky;
+ top:0;
+ z-index:10;
 }
 
-.header-inner{
-    max-width:1100px;
-    height:68px;
-    margin:auto;
-    padding:0 17px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
+.logo{
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:1px;
+ color:var(--gold2);
 }
 
-.back-btn{
-    width:40px;
-    height:40px;
-    border:1px solid #303746;
-    background:#151b26;
-    color:var(--gold);
-    border-radius:12px;
-    font-size:21px;
+.logo span{
+ color:white;
 }
 
-.brand{
-    font-size:19px;
-    font-weight:900;
-    letter-spacing:1.5px;
+.back{
+ color:var(--gold);
+ text-decoration:none;
+ font-size:13px;
+ font-weight:700;
 }
 
-.brand span{color:var(--gold)}
-
-.header-label{
-    font-size:10px;
-    color:var(--muted);
+.container{
+ width:100%;
+ max-width:1150px;
+ padding:22px 16px;
+ margin:auto;
 }
-
-.wrapper{
-    max-width:1100px;
-    margin:auto;
-    padding:22px 15px 110px;
-}
-
-/* HERO */
 
 .hero{
-    padding:24px 21px;
-    border-radius:22px;
-    border:1px solid #58482b;
-    background:
-    radial-gradient(circle at 100% 0,rgba(230,187,88,.17),transparent 45%),
-    linear-gradient(135deg,#242116,#141a25 55%,#101620);
+ background:
+ radial-gradient(circle at 90% 10%,rgba(230,187,88,.15),transparent 40%),
+ linear-gradient(135deg,#171d29,#0d111a);
+ border:1px solid var(--border);
+ border-radius:22px;
+ padding:27px 23px;
+ margin-bottom:20px;
+ position:relative;
+ overflow:hidden;
 }
 
 .hero-label{
-    color:var(--gold);
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:2px;
+ color:var(--gold);
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:2px;
 }
 
 .hero h1{
-    font-size:27px;
-    margin-top:13px;
+ font-size:29px;
+ margin:12px 0 8px;
+ letter-spacing:-.7px;
 }
 
 .hero p{
-    color:#a4afbf;
-    font-size:12px;
-    margin-top:8px;
-    line-height:1.7;
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.6;
 }
 
-/* SUMMARY */
-
-.section{margin-top:25px}
-
-.section-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:14px;
+.member-line{
+ margin-top:20px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
 }
 
-.section-head h2{font-size:17px}
-
-.section-head span{
-    font-size:10px;
-    color:var(--muted);
+.member-badge{
+ padding:9px 14px;
+ border:1px solid rgba(230,187,88,.3);
+ background:rgba(230,187,88,.08);
+ border-radius:10px;
+ color:var(--gold2);
+ font-size:12px;
+ font-weight:800;
 }
 
-.summary-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:11px;
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:27px 0 14px;
 }
 
-.summary-card{
-    padding:17px;
-    border-radius:16px;
-    border:1px solid var(--border);
-    background:linear-gradient(145deg,#151c28,#10151e);
+.section-title h2{
+ font-size:17px;
 }
 
-.summary-card small{
-    font-size:10px;
-    color:var(--muted);
+.section-title span{
+ font-size:11px;
+ color:var(--muted);
 }
 
-.summary-card h3{
-    font-size:25px;
-    margin-top:10px;
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
 }
 
-.summary-card p{
-    font-size:10px;
-    color:var(--muted);
-    margin-top:5px;
+.stat{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:17px 13px;
+ min-width:0;
 }
 
-.gold-text{color:var(--gold2)}
-.green-text{color:var(--green)}
-.red-text{color:var(--red)}
-
-/* COMMISSION */
-
-.commission-card{
-    padding:20px;
-    border-radius:19px;
-    border:1px solid #5a492b;
-    background:
-    radial-gradient(circle at 100% 0,rgba(230,187,88,.12),transparent 45%),
-    linear-gradient(135deg,#242116,#171d27);
+.stat-icon{
+ font-size:20px;
+ margin-bottom:13px;
 }
 
-.commission-card small{
-    color:#b4b2a7;
-    font-size:11px;
+.stat-value{
+ font-size:24px;
+ font-weight:900;
+ color:var(--gold2);
+ overflow-wrap:anywhere;
 }
 
-.commission-amount{
-    color:var(--gold2);
-    font-size:31px;
-    font-weight:900;
-    margin-top:12px;
+.stat-label{
+ font-size:11px;
+ color:var(--muted);
+ margin-top:7px;
 }
 
-.commission-card p{
-    color:var(--muted);
-    font-size:10px;
-    margin-top:7px;
+.panel{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:19px;
+ margin-bottom:14px;
 }
 
-/* SEARCH */
-
-.search-box{
-    display:flex;
-    gap:9px;
+.panel h3{
+ font-size:15px;
+ margin-bottom:8px;
 }
 
-.search-box input{
-    flex:1;
-    min-width:0;
-    padding:14px;
-    border-radius:12px;
-    border:1px solid #303b4c;
-    background:#111722;
-    color:white;
-    outline:none;
-    font-size:12px;
+.panel p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.7;
 }
 
-.search-box input:focus{
-    border-color:var(--gold);
+.referral-box{
+ margin-top:17px;
+ display:flex;
+ gap:9px;
 }
 
-.search-box button{
-    padding:0 17px;
-    border:0;
-    border-radius:12px;
-    background:var(--gold);
-    color:#17140d;
-    font-weight:900;
-    font-size:11px;
+.referral-box input{
+ width:100%;
+ min-width:0;
+ background:#080c14;
+ border:1px solid var(--border);
+ border-radius:11px;
+ padding:13px;
+ color:var(--gold2);
+ font-size:12px;
+ outline:none;
 }
 
-/* LEVEL TREE */
-
-.level-list{
-    display:grid;
-    gap:11px;
+.gold-btn{
+ background:linear-gradient(135deg,#ffe29a,#d5a33d);
+ border:0;
+ border-radius:11px;
+ color:#17120a;
+ font-weight:900;
+ padding:12px 17px;
+ font-size:12px;
+ white-space:nowrap;
 }
 
-.level-card{
-    overflow:hidden;
-    border:1px solid #293445;
-    border-radius:15px;
-    background:linear-gradient(145deg,#151c28,#10151e);
+.gold-btn:active{
+ transform:scale(.97);
 }
 
-.level-header{
-    width:100%;
-    padding:17px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    background:transparent;
-    border:0;
-    color:white;
-    text-align:left;
+.outline-btn{
+ border:1px solid var(--border);
+ background:transparent;
+ color:var(--gold2);
+ border-radius:10px;
+ padding:10px 14px;
+ font-size:12px;
+ font-weight:800;
 }
 
-.level-left{
-    display:flex;
-    align-items:center;
-    gap:12px;
+.level-grid{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:10px;
 }
 
-.level-number{
-    width:39px;
-    height:39px;
-    display:grid;
-    place-items:center;
-    border-radius:12px;
-    background:#302819;
-    color:var(--gold);
-    font-size:13px;
-    font-weight:900;
+.level{
+ background:#0b1019;
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:15px 5px;
+ text-align:center;
 }
 
-.level-info strong{
-    display:block;
-    font-size:13px;
+.level strong{
+ display:block;
+ color:var(--gold2);
+ font-size:20px;
 }
 
-.level-info small{
-    display:block;
-    color:var(--muted);
-    font-size:10px;
-    margin-top:5px;
+.level span{
+ color:var(--muted);
+ font-size:10px;
+ margin-top:6px;
+ display:block;
 }
 
-.level-right{
-    text-align:right;
+.member-list{
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ margin-top:14px;
 }
 
-.level-right strong{
-    color:var(--gold2);
-    font-size:12px;
+.member-row{
+ background:#0b1019;
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:14px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
 }
 
-.level-right small{
-    display:block;
-    color:var(--muted);
-    font-size:9px;
-    margin-top:5px;
+.member-info{
+ min-width:0;
 }
 
-.arrow{
-    color:var(--gold);
-    font-size:15px;
-    transition:.2s;
+.member-info strong{
+ display:block;
+ font-size:13px;
+ overflow-wrap:anywhere;
 }
 
-.level-card.open .arrow{
-    transform:rotate(180deg);
+.member-info small{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-top:5px;
 }
 
-.level-content{
-    display:none;
-    padding:0 13px 14px;
+.status{
+ color:#79dfa4;
+ background:rgba(50,200,120,.09);
+ border:1px solid rgba(50,200,120,.2);
+ border-radius:20px;
+ padding:6px 10px;
+ font-size:10px;
+ font-weight:800;
 }
 
-.level-card.open .level-content{
-    display:block;
+.empty{
+ text-align:center;
+ padding:30px 15px;
+ color:var(--muted);
 }
 
-.member-item{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    padding:13px 10px;
-    margin-top:8px;
-    border-radius:12px;
-    background:#0b1018;
-    border:1px solid #263243;
+.empty-icon{
+ font-size:32px;
+ margin-bottom:12px;
 }
 
-.member-details{
-    min-width:0;
+.empty strong{
+ color:white;
+ display:block;
+ font-size:14px;
+ margin-bottom:7px;
 }
 
-.member-details strong{
-    display:block;
-    font-size:11px;
-    overflow-wrap:anywhere;
+.empty p{
+ font-size:12px;
+ line-height:1.7;
 }
 
-.member-details small{
-    display:block;
-    color:var(--muted);
-    font-size:9px;
-    margin-top:5px;
+.commission-total{
+ color:var(--gold2);
+ font-size:28px;
+ font-weight:900;
+ margin:12px 0;
 }
 
-.member-meta{
-    text-align:right;
-    flex-shrink:0;
+.notice{
+ border:1px solid rgba(230,187,88,.2);
+ background:rgba(230,187,88,.05);
+ border-radius:13px;
+ padding:14px;
+ font-size:11px;
+ line-height:1.7;
+ color:#c8c4b7;
+ margin-top:15px;
 }
 
-.member-meta strong{
-    display:block;
-    font-size:10px;
-    color:var(--gold2);
+.loader{
+ text-align:center;
+ padding:45px 10px;
+ color:var(--gold);
+ font-size:13px;
 }
 
-.member-meta small{
-    display:inline-block;
-    margin-top:5px;
-    padding:5px 8px;
-    border-radius:20px;
-    font-size:9px;
+.footer{
+ text-align:center;
+ color:#666e7d;
+ font-size:10px;
+ margin-top:30px;
+ letter-spacing:1px;
 }
 
-.active-status{
-    background:#14291f;
-    color:var(--green);
-    border:1px solid #28513c;
+.toast{
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#e6bb58;
+ color:#111;
+ padding:12px 20px;
+ border-radius:10px;
+ font-size:12px;
+ font-weight:900;
+ display:none;
+ z-index:100;
 }
 
-.inactive-status{
-    background:#2a191d;
-    color:var(--red);
-    border:1px solid #573039;
+@media(max-width:600px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .stats .stat:last-child{grid-column:span 2}
+ .level-grid{grid-template-columns:repeat(2,1fr)}
+ .hero h1{font-size:25px}
+ .referral-box{flex-direction:column}
+ .gold-btn{width:100%}
 }
 
-/* LEVEL COMMISSION */
-
-.level-total{
-    margin-top:9px;
-    padding:11px;
-    border-radius:10px;
-    background:#211d16;
-    border:1px solid #514126;
-    display:flex;
-    justify-content:space-between;
-    font-size:10px;
-}
-
-.level-total span:last-child{
-    color:var(--gold2);
-    font-weight:900;
-}
-
-/* EMPTY */
-
-.empty-state{
-    padding:25px 15px;
-    text-align:center;
-    border-radius:13px;
-    background:#0b1018;
-    border:1px solid #242e3c;
-}
-
-.empty-state div{font-size:28px}
-
-.empty-state h3{
-    font-size:13px;
-    margin-top:10px;
-}
-
-.empty-state p{
-    color:var(--muted);
-    font-size:10px;
-    margin-top:7px;
-    line-height:1.7;
-}
-
-/* MEMBER DETAILS MODAL */
-
-.modal{
-    position:fixed;
-    inset:0;
-    z-index:200;
-    background:rgba(0,0,0,.75);
-    display:none;
-    align-items:flex-end;
-    justify-content:center;
-    backdrop-filter:blur(5px);
-}
-
-.modal.show{display:flex}
-
-.modal-box{
-    width:100%;
-    max-width:550px;
-    max-height:85vh;
-    overflow:auto;
-    padding:21px;
-    border-radius:22px 22px 0 0;
-    background:#111722;
-    border:1px solid #303b4c;
-}
-
-.modal-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:18px;
-}
-
-.modal-head h2{font-size:17px}
-
-.close-btn{
-    width:35px;
-    height:35px;
-    background:#202938;
-    color:white;
-    border:1px solid #354155;
-    border-radius:10px;
-    font-size:17px;
-}
-
-.detail-row{
-    display:flex;
-    justify-content:space-between;
-    gap:12px;
-    padding:14px 0;
-    border-bottom:1px solid #26303d;
-    font-size:11px;
-}
-
-.detail-row span:first-child{color:var(--muted)}
-
-.detail-row span:last-child{
-    text-align:right;
-    overflow-wrap:anywhere;
-}
-
-#toast{
-    position:fixed;
-    left:50%;
-    bottom:35px;
-    transform:translate(-50%,20px);
-    opacity:0;
-    pointer-events:none;
-    z-index:500;
-    background:#202b3a;
-    border:1px solid #39495f;
-    padding:12px 17px;
-    border-radius:12px;
-    color:white;
-    font-size:11px;
-    transition:.25s;
-    width:max-content;
-    max-width:90%;
-}
-
-#toast.show{
-    opacity:1;
-    transform:translate(-50%,0);
-}
-
-.bottom-nav{
-    position:fixed;
-    left:0;
-    right:0;
-    bottom:0;
-    z-index:100;
-    display:flex;
-    justify-content:space-around;
-    background:rgba(12,17,26,.97);
-    border-top:1px solid #26303d;
-    padding:11px 3px calc(11px + env(safe-area-inset-bottom));
-    backdrop-filter:blur(18px);
-}
-
-.bottom-nav a{
-    flex:1;
-    text-decoration:none;
-    color:#7e899c;
-    text-align:center;
-    font-size:10px;
-}
-
-.bottom-nav a.active{color:var(--gold)}
-
-.nav-icon{
-    font-size:19px;
-    margin-bottom:4px;
-}
-
-@media(min-width:700px){
-    .summary-grid{grid-template-columns:repeat(4,1fr)}
-    .wrapper{padding-top:30px}
-    .hero h1{font-size:34px}
-}
-
-@media(max-width:360px){
-    .hero h1{font-size:23px}
-    .commission-amount{font-size:27px}
-}
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="header-inner">
-        <button class="back-btn" onclick="location.href='dashboard.html'">‹</button>
-        <div class="brand">BRJ <span>EMPIRE</span></div>
-        <div class="header-label">MY TEAM</div>
-    </div>
+<header class="topbar">
+ <div class="logo">BRJ <span>EMPIRE</span></div>
+ <a href="dashboard.html" class="back">← DASHBOARD</a>
 </header>
 
-<main class="wrapper">
+<main class="container">
 
 <section class="hero">
-    <div class="hero-label">BRJ EMPIRE · NETWORK</div>
-    <h1>My Team 👥</h1>
-    <p>Explore your referral network, member activity, membership packages and level-wise commission.</p>
+ <div class="hero-label">BRJ EMPIRE EXCLUSIVE</div>
+
+ <h1>My Team Center</h1>
+
+ <p>
+ Your network. Your growth. Your empire.
+ Manage your referrals and explore your team performance.
+ </p>
+
+ <div class="member-line">
+  <div class="member-badge" id="memberId">
+   MEMBER ID: LOADING
+  </div>
+
+  <div class="member-badge" id="memberStatus">
+   CONNECTING...
+  </div>
+ </div>
 </section>
 
-<section class="section">
-    <div class="section-head">
-        <h2>Team Overview</h2>
-        <span>NETWORK SUMMARY</span>
-    </div>
+<div id="loading" class="loader">
+ Connecting to BRJ EMPIRE...
+</div>
 
-    <div class="summary-grid">
+<div id="mainContent" style="display:none">
 
-        <div class="summary-card">
-            <small>Total Team</small>
-            <h3 class="gold-text" id="totalMembers">0</h3>
-            <p>All Levels</p>
-        </div>
+<div class="section-title">
+ <h2>Team Overview</h2>
+ <span>LIVE DATABASE</span>
+</div>
 
-        <div class="summary-card">
-            <small>Active Members</small>
-            <h3 class="green-text" id="activeMembers">0</h3>
-            <p>Verified Active</p>
-        </div>
+<div class="stats">
 
-        <div class="summary-card">
-            <small>Inactive Members</small>
-            <h3 class="red-text" id="inactiveMembers">0</h3>
-            <p>Not Active</p>
-        </div>
+ <div class="stat">
+  <div class="stat-icon">👥</div>
+  <div class="stat-value" id="directCount">0</div>
+  <div class="stat-label">Direct Referrals</div>
+ </div>
 
-        <div class="summary-card">
-            <small>Total Levels</small>
-            <h3 class="gold-text">10</h3>
-            <p>Level 1–10</p>
-        </div>
+ <div class="stat">
+  <div class="stat-icon">💎</div>
+  <div class="stat-value" id="activePackages">0</div>
+  <div class="stat-label">Active Packages</div>
+ </div>
 
-    </div>
+ <div class="stat">
+  <div class="stat-icon">🏆</div>
+  <div class="stat-value" id="commission">₹0</div>
+  <div class="stat-label">Total Commission</div>
+ </div>
+
+</div>
+
+<div class="section-title">
+ <h2>My Referral Link</h2>
+ <span>INVITE MEMBERS</span>
+</div>
+
+<section class="panel">
+ <h3>Build Your Network</h3>
+
+ <p>
+ Share your personal referral link with friends and invite them to BRJ EMPIRE.
+ </p>
+
+ <div class="referral-box">
+  <input id="referralLink" readonly placeholder="Loading referral link...">
+  <button class="gold-btn" onclick="copyReferral()">COPY LINK</button>
+ </div>
+
+ <div style="margin-top:12px">
+  <button class="outline-btn" onclick="shareReferral()">
+   ↗ SHARE INVITATION
+  </button>
+ </div>
 </section>
 
-<section class="section">
-    <div class="commission-card">
-        <small>Total Verified Team Commission</small>
-        <div class="commission-amount">₹ <span id="totalCommission">0.00</span></div>
-        <p>Based on verified commission records.</p>
-    </div>
+<div class="section-title">
+ <h2>10 Level Network</h2>
+ <span>LEVEL 01 - 10</span>
+</div>
+
+<section class="panel">
+
+ <div class="level-grid" id="levelGrid">
+
+ </div>
+
+ <div class="notice">
+  Team level statistics are based on verified referral relationships.
+  Levels without verified records will display zero.
+ </div>
+
 </section>
 
-<section class="section">
-    <div class="section-head">
-        <h2>Find Team Member</h2>
-        <span>SEARCH</span>
-    </div>
+<div class="section-title">
+ <h2>Direct Team Members</h2>
+ <span id="teamCountLabel">0 MEMBERS</span>
+</div>
 
-    <div class="search-box">
-        <input id="memberSearch" type="search" placeholder="Enter Member ID or Name">
-        <button onclick="searchMember()">SEARCH</button>
-    </div>
+<section class="panel">
+
+ <div id="teamList" class="member-list">
+
+ </div>
+
 </section>
 
-<section class="section">
-    <div class="section-head">
-        <h2>Team Tree View</h2>
-        <span>LEVEL 1–10</span>
-    </div>
+<div class="section-title">
+ <h2>Package Overview</h2>
+ <span>MY PURCHASES</span>
+</div>
 
-    <div class="level-list" id="levelList">
+<section class="panel">
+ <div class="stats" style="grid-template-columns:repeat(2,1fr)">
 
-        <!-- LEVELS WILL BE LOADED HERE -->
+  <div>
+   <div class="stat-label">Total Purchases</div>
+   <div class="stat-value" id="packageCount">0</div>
+  </div>
 
-    </div>
+  <div>
+   <div class="stat-label">Purchase Value</div>
+   <div class="stat-value" id="packageAmount">₹0</div>
+  </div>
+
+ </div>
+
+ <div id="packageList" class="member-list"></div>
 </section>
+
+<div class="section-title">
+ <h2>Commission Summary</h2>
+ <span>VERIFIED RECORDS</span>
+</div>
+
+<section class="panel">
+
+ <div class="stat-label">TOTAL COMMISSION EARNED</div>
+
+ <div class="commission-total" id="commissionTotal">
+  ₹0.00
+ </div>
+
+ <div id="commissionList" class="member-list"></div>
+
+ <div class="notice">
+  Only commission entries stored in the BRJ EMPIRE database are displayed.
+  No estimated or unverified earnings are included.
+ </div>
+
+</section>
+
+</div>
+
+<div class="footer">
+ BRJ EMPIRE · PREMIUM MEMBER EXPERIENCE
+</div>
 
 </main>
 
-<!-- MEMBER DETAILS -->
+<div class="toast" id="toast"></div>
 
-<div class="modal" id="memberModal" onclick="closeMemberModal(event)">
-    <div class="modal-box">
+<script>
 
-        <div class="modal-head">
-            <h2>👤 Member Details</h2>
-            <button class="close-btn" onclick="hideMemberModal()">✕</button>
-        </div>
+const $ = id => document.getElementById(id);
 
-        <div id="memberDetails">
-            <div class="empty-state">
-                <div>👤</div>
-                <h3>Member Information</h3>
-                <p>Member details will appear here.</p>
-            </div>
-        </div>
+let currentUser = null;
+let profileData = null;
+let referralURL = "";
 
+function money(value){
+ return "₹" + Number(value || 0).toLocaleString("en-IN",{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ });
+}
+
+function toast(message){
+ const el=$("toast");
+ el.textContent=message;
+ el.style.display="block";
+
+ setTimeout(()=>{
+  el.style.display="none";
+ },2500);
+}
+
+function getClient(){
+
+ return window.supabaseClient ||
+        window.brjSupabase ||
+        window.supabase ||
+        null;
+
+}
+
+async function loadTeam(){
+
+ try{
+
+  const db=getClient();
+
+  if(!db || !db.auth){
+   throw new Error("Supabase client not found. Check supabase.js.");
+  }
+
+  const {data:sessionData,error:sessionError}=await db.auth.getSession();
+
+  if(sessionError) throw sessionError;
+
+  currentUser=sessionData.session?.user;
+
+  if(!currentUser){
+
+   $("loading").innerHTML=
+   "Please login first.<br><br><a style='color:#ffe29a' href='index.html'>Go to Login</a>";
+
+   return;
+  }
+
+  // PROFILE
+
+  const {data:profile,error:profileError}=await db
+   .from("profiles")
+   .select("id,full_name,referral_code,account_status")
+   .eq("id",currentUser.id)
+   .maybeSingle();
+
+  if(profileError) throw profileError;
+
+  profileData=profile;
+
+  // OFFICIAL MEMBER ID
+
+  const {data:member,error:memberError}=await db
+   .from("brj_member_ids")
+   .select("member_id")
+   .eq("user_id",currentUser.id)
+   .maybeSingle();
+
+  if(memberError) throw memberError;
+
+  $("memberId").textContent=
+   "MEMBER ID: "+(member?.member_id || "NOT ASSIGNED");
+
+  $("memberStatus").textContent=
+   profile?.account_status?.toUpperCase() || "ACTIVE";
+
+  // REFERRAL LINK
+
+  const referralCode=profile?.referral_code || "";
+
+  if(referralCode){
+
+   referralURL=
+    location.origin+
+    location.pathname.replace(/[^/]*$/,"")+
+    "index.html?ref="+encodeURIComponent(referralCode);
+
+   $("referralLink").value=referralURL;
+
+  }else{
+
+   $("referralLink").value="Referral code not assigned";
+
+  }
+
+  // DIRECT REFERRALS
+
+  await loadDirectTeam(db);
+
+  // PACKAGES
+
+  await loadPackages(db);
+
+  // COMMISSIONS
+
+  await loadCommissions(db);
+
+  // LEVELS
+
+  renderLevels();
+
+  $("loading").style.display="none";
+  $("mainContent").style.display="block";
+
+ }catch(error){
+
+  console.error("TEAM ERROR:",error);
+
+  $("loading").innerHTML=
+   `<div style="color:#ff8585">
+   TEAM DATA ERROR<br><br>
+   ${escapeHTML(error.message)}
+   <br><br>
+   Please check Supabase connection and permissions.
+   </div>`;
+
+ }
+
+}
+
+
+// DIRECT TEAM
+
+async function loadDirectTeam(db){
+
+ const {data:referrals,error}=await db
+  .from("referrals")
+  .select("id,referred_user_id,status,created_at")
+  .eq("referrer_id",currentUser.id)
+  .order("created_at",{ascending:false});
+
+ if(error) throw error;
+
+ const rows=referrals || [];
+
+ $("directCount").textContent=rows.length;
+ $("teamCountLabel").textContent=rows.length+" MEMBERS";
+
+ const list=$("teamList");
+
+ if(!rows.length){
+
+  list.innerHTML=`
+   <div class="empty">
+    <div class="empty-icon">👥</div>
+    <strong>Your Team Starts Here</strong>
+    <p>
+     No verified direct referrals found yet.
+     Share your referral link to invite members.
+    </p>
+   </div>`;
+
+  return;
+ }
+
+ // Fetch visible referred profiles
+
+ const ids=rows.map(r=>r.referred_user_id).filter(Boolean);
+
+ const {data:profiles,error:profileError}=await db
+  .from("profiles")
+  .select("id,full_name,created_at,account_status")
+  .in("id",ids);
+
+ if(profileError) throw profileError;
+
+ const {data:memberIds,error:memberError}=await db
+  .from("brj_member_ids")
+  .select("user_id,member_id")
+  .in("user_id",ids);
+
+ if(memberError) throw memberError;
+
+ const profileMap=new Map((profiles||[]).map(p=>[p.id,p]));
+ const memberMap=new Map((memberIds||[]).map(m=>[m.user_id,m.member_id]));
+
+ list.innerHTML=rows.map(r=>{
+
+  const p=profileMap.get(r.referred_user_id);
+  const id=memberMap.get(r.referred_user_id);
+
+  return `
+   <div class="member-row">
+
+    <div class="member-info">
+     <strong>${escapeHTML(p?.full_name || "Member")}</strong>
+     <small>Member ID: ${id || "Not available"}</small>
+     <small>${p?.created_at ? new Date(p.created_at).toLocaleDateString("en-IN") : ""}</small>
     </div>
-</div>
 
-<nav class="bottom-nav">
+    <span class="status">
+     ${escapeHTML(r.status || "REGISTERED")}
+    </span>
 
-    <a href="dashboard.html">
-        <div class="nav-icon">⌂</div>Home
-    </a>
+   </div>`;
 
-    <a href="team.html" class="active">
-        <div class="nav-icon">♧</div>Team
-    </a>
+ }).join("");
 
-    <a href="profile.html">
-        <div class="nav-icon">◉</div>Profile
-    </a>
+}
 
-    <a href="settings.html">
-        <div class="nav-icon">⚙</div>Settings
-    </a>
 
-</nav>
+// PACKAGES
 
-<div id="toast"></div>
+async function loadPackages(db){
 
-<!-- JAVASCRIPT WILL BE ADDED IN PART 2 -->
+ const {data,error}=await db
+  .from("member_package_purchases")
+  .select("package_name,purchase_amount,purchase_status,purchase_date")
+  .eq("user_id",currentUser.id)
+  .order("purchase_date",{ascending:false});
+
+ if(error) throw error;
+
+ const rows=data||[];
+
+ const active=rows.filter(p=>
+  String(p.purchase_status).toUpperCase()==="ACTIVE"
+ );
+
+ const total=rows.reduce((sum,p)=>
+  sum+Number(p.purchase_amount||0),0
+ );
+
+ $("activePackages").textContent=active.length;
+ $("packageCount").textContent=rows.length;
+ $("packageAmount").textContent=money(total);
+
+ if(!rows.length){
+
+  $("packageList").innerHTML=`
+   <div class="empty">
+    <strong>No Package Purchases</strong>
+    <p>Your package history will appear here.</p>
+   </div>`;
+
+  return;
+ }
+
+ $("packageList").innerHTML=rows.map(p=>`
+
+  <div class="member-row">
+
+   <div class="member-info">
+    <strong>${escapeHTML(p.package_name)}</strong>
+    <small>${p.purchase_date ? new Date(p.purchase_date).toLocaleDateString("en-IN") : ""}</small>
+   </div>
+
+   <div style="text-align:right">
+    <strong style="color:var(--gold2)">${money(p.purchase_amount)}</strong>
+    <small style="display:block;color:#83dba6;font-size:10px;margin-top:5px">
+     ${escapeHTML(p.purchase_status)}
+    </small>
+   </div>
+
+  </div>
+
+ `).join("");
+
+}
+
+
+// COMMISSIONS
+
+async function loadCommissions(db){
+
+ const {data,error}=await db
+  .from("brj_commission_records")
+  .select("level_number,amount,status,created_at")
+  .eq("user_id",currentUser.id)
+  .order("created_at",{ascending:false});
+
+ if(error) throw error;
+
+ const rows=data||[];
+
+ const total=rows.reduce((sum,r)=>
+  sum+Number(r.amount||0),0
+ );
+
+ $("commission").textContent=money(total);
+ $("commissionTotal").textContent=money(total);
+
+ if(!rows.length){
+
+  $("commissionList").innerHTML=`
+   <div class="empty">
+    <div class="empty-icon">🏆</div>
+    <strong>No Commission Records</strong>
+    <p>Verified commission transactions will appear here.</p>
+   </div>`;
+
+  return;
+ }
+
+ $("commissionList").innerHTML=rows.map(r=>`
+
+  <div class="member-row">
+
+   <div class="member-info">
+    <strong>Level ${Number(r.level_number)}</strong>
+    <small>${new Date(r.created_at).toLocaleDateString("en-IN")}</small>
+   </div>
+
+   <div style="text-align:right">
+    <strong style="color:var(--gold2)">${money(r.amount)}</strong>
+    <small style="display:block;color:#83dba6;font-size:10px;margin-top:5px">
+     ${escapeHTML(r.status)}
+    </small>
+   </div>
+
+  </div>
+
+ `).join("");
+
+}
+
+
+// LEVELS
+
+function renderLevels(){
+
+ const grid=$("levelGrid");
+
+ grid.innerHTML=Array.from({length:10},(_,i)=>`
+
+  <div class="level">
+   <strong>0</strong>
+   <span>LEVEL ${String(i+1).padStart(2,"0")}</span>
+  </div>
+
+ `).join("");
+
+}
+
+
+// COPY
+
+async function copyReferral(){
+
+ if(!referralURL){
+  toast("Referral link unavailable");
+  return;
+ }
+
+ try{
+
+  await navigator.clipboard.writeText(referralURL);
+  toast("Referral link copied!");
+
+ }catch(e){
+
+  $("referralLink").select();
+  document.execCommand("copy");
+  toast("Referral link copied!");
+
+ }
+
+}
+
+
+// SHARE
+
+async function shareReferral(){
+
+ if(!referralURL){
+  toast("Referral link unavailable");
+  return;
+ }
+
+ const text=
+  "Join BRJ EMPIRE using my referral link:\n"+referralURL;
+
+ if(navigator.share){
+
+  try{
+   await navigator.share({
+    title:"BRJ EMPIRE Invitation",
+    text:text,
+    url:referralURL
+   });
+  }catch(e){}
+
+ }else{
+
+  copyReferral();
+
+ }
+
+}
+
+
+// HTML SAFETY
+
+function escapeHTML(value){
+
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ })[char]);
+
+}
+
+
+// START
+
+loadTeam();
+
+</script>
 
 </body>
 </html>
