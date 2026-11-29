@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -7,1560 +8,649 @@
 <title>BRJ EMPIRE | P2P Transfer</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-}
-
-:root{
-    --bg:#080a10;
-    --gold:#eac16a;
-    --gold-light:#ffe6a5;
-    --muted:#8995a6;
-    --border:#303b4c;
-    --green:#56d59b;
-    --red:#ef8994;
-}
-
-body{
-    background:
-    radial-gradient(ellipse at 50% -15%,#352b18 0%,transparent 45%),
-    var(--bg);
-    color:#fff;
-    min-height:100vh;
-}
-
-button{
-    cursor:pointer;
-    -webkit-tap-highlight-color:transparent;
-}
-
-button:disabled{
-    opacity:.55;
-    cursor:not-allowed;
-}
-
-header{
-    height:72px;
-    padding:0 18px;
-    display:flex;
-    align-items:center;
-    gap:14px;
-    background:rgba(10,14,22,.95);
-    backdrop-filter:blur(18px);
-    border-bottom:1px solid rgba(234,193,106,.2);
-    position:sticky;
-    top:0;
-    z-index:50;
-}
-
-.back-btn{
-    width:42px;
-    height:42px;
-    border-radius:13px;
-    background:#171e2a;
-    border:1px solid #354052;
-    color:var(--gold);
-    font-size:25px;
-}
-
-.brand{
-    font-size:19px;
-    font-weight:950;
-    letter-spacing:2px;
-}
-
-.brand span{
-    color:var(--gold);
-}
-
-.header-status{
-    margin-left:auto;
-    display:flex;
-    align-items:center;
-    gap:7px;
-    font-size:9px;
-    color:#a9cdb3;
-    font-weight:900;
-    letter-spacing:1px;
-}
-
-.status-dot{
-    width:7px;
-    height:7px;
-    border-radius:50%;
-    background:#55d58a;
-    box-shadow:0 0 10px #55d58a;
-}
-
-.wrapper{
-    max-width:680px;
-    margin:auto;
-    padding:27px 16px 55px;
-}
-
-.page-heading small{
-    color:var(--gold);
-    font-size:10px;
-    font-weight:900;
-    letter-spacing:2.5px;
-}
-
-.page-heading h1{
-    font-size:34px;
-    font-weight:950;
-    margin-top:12px;
-    letter-spacing:-1px;
-}
-
-.page-heading h1 span{
-    color:var(--gold);
-}
-
-.page-heading p{
-    color:var(--muted);
-    font-size:12px;
-    line-height:1.8;
-    margin-top:9px;
-}
-
-.balance-card{
-    position:relative;
-    overflow:hidden;
-    margin-top:25px;
-    padding:25px 23px;
-    border-radius:23px;
-    border:1px solid rgba(234,193,106,.45);
-    background:
-    radial-gradient(circle at 95% 5%,rgba(255,219,135,.24),transparent 38%),
-    radial-gradient(circle at 0% 100%,rgba(175,124,35,.12),transparent 45%),
-    linear-gradient(135deg,#292419,#171b23 75%);
-    box-shadow:0 15px 40px rgba(0,0,0,.25);
-}
-
-.balance-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.balance-label{
-    color:#d3c39f;
-    font-size:10px;
-    font-weight:850;
-    letter-spacing:1.5px;
-}
-
-.wallet-icon{
-    width:42px;
-    height:42px;
-    display:grid;
-    place-items:center;
-    border-radius:13px;
-    background:rgba(234,193,106,.12);
-    border:1px solid rgba(234,193,106,.2);
-    font-size:21px;
-}
-
-.balance{
-    font-size:39px;
-    font-weight:950;
-    color:var(--gold-light);
-    margin-top:16px;
-    letter-spacing:-1px;
-}
-
-.balance-note{
-    font-size:10px;
-    color:#aaa38e;
-    margin-top:9px;
-}
-
-.balance-bottom{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-top:22px;
-    padding-top:15px;
-    border-top:1px solid rgba(255,255,255,.1);
-    color:#b9b3a3;
-    font-size:10px;
-}
-
-.refresh-btn{
-    background:transparent;
-    color:var(--gold);
-    border:0;
-    font-size:11px;
-    font-weight:800;
-}
-
-.section-title{
-    margin:30px 0 14px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    color:var(--gold);
-    font-size:11px;
-    font-weight:950;
-    letter-spacing:1.5px;
-}
-
-.section-title span{
-    color:#788497;
-    font-size:9px;
-    letter-spacing:.5px;
-}
-
-.card{
-    margin-top:20px;
-    padding:22px 18px;
-    background:linear-gradient(145deg,#151e2a,#10151e);
-    border:1px solid #303b4c;
-    border-radius:21px;
-    box-shadow:0 15px 35px rgba(0,0,0,.15);
-}
-
-.card-heading{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:23px;
-}
-
-.card-heading h2{
-    font-size:17px;
-    font-weight:900;
-}
-
-.card-heading span{
-    width:39px;
-    height:39px;
-    display:grid;
-    place-items:center;
-    border-radius:12px;
-    background:rgba(234,193,106,.12);
-    color:var(--gold);
-    font-size:23px;
-}
-
-.form-group{
-    margin-bottom:20px;
-}
-
-label{
-    display:block;
-    color:#c0cad8;
-    font-size:11px;
-    font-weight:750;
-    margin-bottom:10px;
-}
-
-input{
-    width:100%;
-    padding:15px;
-    border-radius:12px;
-    border:1px solid #344154;
-    outline:none;
-    background:#090e16;
-    color:#fff;
-    font-size:13px;
-    transition:.2s;
-}
-
-input:focus{
-    border-color:var(--gold);
-    box-shadow:0 0 0 3px rgba(234,193,106,.07);
-}
-
-input::placeholder{
-    color:#697587;
-}
-
-.verify-btn{
-    width:100%;
-    margin-top:11px;
-    padding:14px;
-    background:rgba(234,193,106,.09);
-    border:1px solid rgba(234,193,106,.35);
-    color:var(--gold);
-    border-radius:11px;
-    font-size:11px;
-    font-weight:950;
-    letter-spacing:.7px;
-}
-
-.receiver-info{
-    display:none;
-    margin-top:14px;
-    padding:16px;
-    border-radius:14px;
-    background:linear-gradient(135deg,#12251d,#101c19);
-    border:1px solid #315d45;
-    animation:fade .25s ease;
-}
-
-.receiver-info.show{
-    display:block;
-}
-
-.receiver-top{
-    display:flex;
-    align-items:center;
-    gap:11px;
-}
-
-.receiver-avatar{
-    width:40px;
-    height:40px;
-    display:grid;
-    place-items:center;
-    border-radius:12px;
-    background:#203e30;
-    font-size:19px;
-}
-
-.receiver-info strong{
-    color:var(--green);
-    font-size:12px;
-}
-
-.receiver-info p{
-    color:#a9b8b0;
-    font-size:10px;
-    margin-top:5px;
-}
-
-.amount-box{
-    position:relative;
-}
-
-.amount-box input{
-    padding-left:39px;
-    font-size:19px;
-    font-weight:850;
-}
-
-.rupee{
-    position:absolute;
-    left:15px;
-    top:15px;
-    color:var(--gold);
-    font-size:17px;
-    font-weight:900;
-}
-
-.quick-amounts{
-    display:flex;
-    gap:9px;
-    margin-top:11px;
-}
-
-.quick-amounts button{
-    flex:1;
-    padding:11px 3px;
-    background:#1b2635;
-    color:#e5cd96;
-    border:1px solid #39485c;
-    border-radius:10px;
-    font-size:11px;
-    font-weight:850;
-}
-
-.transfer-btn{
-    width:100%;
-    padding:17px;
-    margin-top:5px;
-    border:0;
-    border-radius:13px;
-    background:linear-gradient(135deg,#f7dfa0,#d6a847);
-    color:#17130b;
-    font-size:12px;
-    font-weight:950;
-    letter-spacing:1px;
-    box-shadow:0 8px 25px rgba(219,177,86,.16);
-}
-
-.security-box{
-    display:flex;
-    gap:12px;
-    align-items:flex-start;
-    padding:16px;
-    margin-top:18px;
-    border-radius:15px;
-    background:linear-gradient(135deg,#111e1a,#101a19);
-    border:1px solid #304c3d;
-}
-
-.security-icon{
-    font-size:22px;
-}
-
-.security-text strong{
-    display:block;
-    font-size:11px;
-    color:#b7d9c0;
-}
-
-.security-text p{
-    font-size:10px;
-    color:#8ea99a;
-    line-height:1.8;
-    margin-top:6px;
-}
-
-.info-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:11px;
-}
-
-.info-item{
-    padding:16px;
-    border-radius:15px;
-    background:#111923;
-    border:1px solid #273344;
-}
-
-.info-item span{
-    font-size:20px;
-}
-
-.info-item strong{
-    display:block;
-    font-size:11px;
-    margin-top:10px;
-}
-
-.info-item p{
-    font-size:9px;
-    color:#8390a2;
-    line-height:1.6;
-    margin-top:6px;
-}
-
-.history-card{
-    padding:17px;
-    background:linear-gradient(145deg,#141d29,#101620);
-    border:1px solid #2c3848;
-    border-radius:17px;
-}
-
-.history-empty{
-    padding:27px 10px;
-    text-align:center;
-}
-
-.history-empty div{
-    font-size:35px;
-}
-
-.history-empty h3{
-    font-size:13px;
-    margin-top:12px;
-}
-
-.history-empty p{
-    color:var(--muted);
-    font-size:10px;
-    margin-top:8px;
-    line-height:1.7;
-}
-
-.history-item{
-    padding:15px;
-    border:1px solid var(--border);
-    border-radius:13px;
-    background:#111722;
-    margin-top:10px;
-    display:flex;
-    justify-content:space-between;
-    gap:10px;
-}
-
-.history-item strong{
-    font-size:12px;
-}
-
-.history-item small{
-    display:block;
-    color:var(--muted);
-    font-size:10px;
-    margin-top:6px;
-}
-
-.history-item b{
-    font-size:13px;
-}
-
-.sent{
-    color:var(--red);
-}
-
-.received{
-    color:var(--green);
-}
-
-.modal{
-    display:none;
-    position:fixed;
-    inset:0;
-    z-index:200;
-    background:rgba(0,0,0,.78);
-    align-items:flex-end;
-    justify-content:center;
-    backdrop-filter:blur(6px);
-}
-
-.modal.show{
-    display:flex;
-}
-
-.modal-box{
-    width:100%;
-    max-width:550px;
-    padding:24px;
-    border-radius:24px 24px 0 0;
-    border:1px solid #303b4c;
-    background:linear-gradient(145deg,#151e2a,#10151e);
-    animation:slideUp .25s ease;
-    max-height:85vh;
-    overflow-y:auto;
-}
-
-@keyframes slideUp{
-    from{transform:translateY(40px);opacity:.3}
-    to{transform:translateY(0);opacity:1}
-}
-
-@keyframes fade{
-    from{opacity:0;transform:translateY(7px)}
-    to{opacity:1;transform:translateY(0)}
-}
-
-.modal-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:21px;
-}
-
-.modal-head h2{
-    font-size:17px;
-}
-
-.close-btn{
-    width:37px;
-    height:37px;
-    border-radius:11px;
-    background:#202938;
-    border:1px solid #354155;
-    color:white;
-    font-size:17px;
-}
-
-.modal-text{
-    color:var(--muted);
-    font-size:11px;
-    line-height:1.8;
-    margin-bottom:16px;
-}
-
-.pin-input{
-    text-align:center;
-    letter-spacing:12px;
-    font-size:24px;
-    font-weight:950;
-}
-
-.modal-btn{
-    width:100%;
-    padding:15px;
-    margin-top:17px;
-    border-radius:12px;
-    background:linear-gradient(135deg,#f7dfa0,#d6a847);
-    border:0;
-    color:#17130b;
-    font-size:12px;
-    font-weight:950;
-}
-
-.secondary-btn{
-    width:100%;
-    padding:14px;
-    margin-top:10px;
-    background:#151d29;
-    border:1px solid #303b4c;
-    border-radius:11px;
-    color:#b8c2d0;
-    font-size:11px;
-}
-
-.receipt{
-    text-align:center;
-    padding:10px 3px;
-}
-
-.success-icon{
-    width:67px;
-    height:67px;
-    margin:auto;
-    display:grid;
-    place-items:center;
-    background:#142c21;
-    border:1px solid #28513c;
-    color:var(--green);
-    border-radius:50%;
-    font-size:30px;
-}
-
-.receipt h2{
-    margin-top:17px;
-    font-size:20px;
-}
-
-.receipt-amount{
-    color:var(--gold-light);
-    font-size:32px;
-    font-weight:950;
-    margin:19px 0;
-}
-
-.receipt-row{
-    display:flex;
-    justify-content:space-between;
-    gap:10px;
-    padding:14px 0;
-    border-bottom:1px solid #283342;
-    font-size:11px;
-}
-
-.receipt-row span:first-child{
-    color:var(--muted);
-}
-
-.receipt-row span:last-child{
-    overflow-wrap:anywhere;
-    text-align:right;
-}
-
-.toast{
-    position:fixed;
-    bottom:27px;
-    left:50%;
-    transform:translate(-50%,20px);
-    opacity:0;
-    pointer-events:none;
-    z-index:500;
-    background:#202b3a;
-    border:1px solid #46566c;
-    padding:14px 19px;
-    border-radius:12px;
-    color:white;
-    font-size:12px;
-    width:max-content;
-    max-width:90%;
-    text-align:center;
-    transition:.25s;
-    box-shadow:0 10px 30px rgba(0,0,0,.3);
-}
-
-.toast.show{
-    opacity:1;
-    transform:translate(-50%,0);
-}
-
-.footer{
-    text-align:center;
-    color:#697587;
-    font-size:10px;
-    margin-top:30px;
-    line-height:1.9;
-}
-
-@media(max-width:380px){
-    .page-heading h1{font-size:28px}
-    .balance{font-size:34px}
-    .card{padding:18px 14px}
-}
-
-@media(min-width:700px){
-    .wrapper{padding-top:35px}
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+:root{--bg:#080a10;--gold:#eac16a;--gold-light:#ffe6a5;--muted:#8995a6;--border:#303b4c;--green:#56d59b;--red:#ef8994}
+body{background:radial-gradient(ellipse at 50% -15%,#352b18 0%,transparent 45%),var(--bg);color:#fff;min-height:100vh}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.55;cursor:not-allowed}
+header{height:72px;padding:0 18px;display:flex;align-items:center;gap:14px;background:rgba(10,14,22,.95);backdrop-filter:blur(18px);border-bottom:1px solid rgba(234,193,106,.2);position:sticky;top:0;z-index:50}
+.back-btn{width:42px;height:42px;border-radius:13px;background:#171e2a;border:1px solid #354052;color:var(--gold);font-size:25px}
+.brand{font-size:19px;font-weight:950;letter-spacing:2px}
+.brand span{color:var(--gold)}
+.header-status{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:9px;color:#a9cdb3;font-weight:900;letter-spacing:1px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#55d58a;box-shadow:0 0 10px #55d58a}
+.wrapper{max-width:680px;margin:auto;padding:27px 16px 55px}
+.page-heading small{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:2.5px}
+.page-heading h1{font-size:34px;font-weight:950;margin-top:12px;letter-spacing:-1px}
+.page-heading h1 span{color:var(--gold)}
+.page-heading p{color:var(--muted);font-size:12px;line-height:1.8;margin-top:9px}
+.balance-card{position:relative;overflow:hidden;margin-top:25px;padding:25px 23px;border-radius:23px;border:1px solid rgba(234,193,106,.45);background:radial-gradient(circle at 95% 5%,rgba(255,219,135,.24),transparent 38%),radial-gradient(circle at 0% 100%,rgba(175,124,35,.12),transparent 45%),linear-gradient(135deg,#292419,#171b23 75%);box-shadow:0 15px 40px rgba(0,0,0,.25)}
+.balance-top{display:flex;justify-content:space-between;align-items:center}
+.balance-label{color:#d3c39f;font-size:10px;font-weight:850;letter-spacing:1.5px}
+.wallet-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:rgba(234,193,106,.12);border:1px solid rgba(234,193,106,.2);font-size:21px}
+.balance{font-size:39px;font-weight:950;color:var(--gold-light);margin-top:16px;letter-spacing:-1px}
+.balance-note{font-size:10px;color:#aaa38e;margin-top:9px}
+.balance-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:15px;border-top:1px solid rgba(255,255,255,.1);color:#b9b3a3;font-size:10px}
+.refresh-btn{background:transparent;color:var(--gold);border:0;font-size:11px;font-weight:800}
+.section-title{margin:30px 0 14px;display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:11px;font-weight:950;letter-spacing:1.5px}
+.section-title span{color:#788497;font-size:9px;letter-spacing:.5px}
+.card{margin-top:20px;padding:22px 18px;background:linear-gradient(145deg,#151e2a,#10151e);border:1px solid #303b4c;border-radius:21px;box-shadow:0 15px 35px rgba(0,0,0,.15)}
+.card-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}
+.card-heading h2{font-size:17px;font-weight:900}
+.card-heading span{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:rgba(234,193,106,.12);color:var(--gold);font-size:23px}
+.form-group{margin-bottom:20px}
+label{display:block;color:#c0cad8;font-size:11px;font-weight:750;margin-bottom:10px}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #344154;outline:none;background:#090e16;color:#fff;font-size:13px;transition:.2s}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(234,193,106,.07)}
+input::placeholder{color:#697587}
+.verify-btn{width:100%;margin-top:11px;padding:14px;background:rgba(234,193,106,.09);border:1px solid rgba(234,193,106,.35);color:var(--gold);border-radius:11px;font-size:11px;font-weight:950;letter-spacing:.7px}
+.receiver-info{display:none;margin-top:14px;padding:16px;border-radius:14px;background:linear-gradient(135deg,#12251d,#101c19);border:1px solid #315d45;animation:fade .25s ease}
+.receiver-info.show{display:block}
+.receiver-top{display:flex;align-items:center;gap:11px}
+.receiver-avatar{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#203e30;font-size:19px}
+.receiver-info strong{color:var(--green);font-size:12px}
+.receiver-info p{color:#a9b8b0;font-size:10px;margin-top:5px}
+.amount-box{position:relative}
+.amount-box input{padding-left:39px;font-size:19px;font-weight:850}
+.rupee{position:absolute;left:15px;top:15px;color:var(--gold);font-size:17px;font-weight:900}
+.quick-amounts{display:flex;gap:9px;margin-top:11px}
+.quick-amounts button{flex:1;padding:11px 3px;background:#1b2635;color:#e5cd96;border:1px solid #39485c;border-radius:10px;font-size:11px;font-weight:850}
+.transfer-btn{width:100%;padding:17px;margin-top:5px;border:0;border-radius:13px;background:linear-gradient(135deg,#f7dfa0,#d6a847);color:#17130b;font-size:12px;font-weight:950;letter-spacing:1px;box-shadow:0 8px 25px rgba(219,177,86,.16)}
+.security-box{display:flex;gap:12px;align-items:flex-start;padding:16px;margin-top:18px;border-radius:15px;background:linear-gradient(135deg,#111e1a,#101a19);border:1px solid #304c3d}
+.security-icon{font-size:22px}
+.security-text strong{display:block;font-size:11px;color:#b7d9c0}
+.security-text p{font-size:10px;color:#8ea99a;line-height:1.8;margin-top:6px}
+.manage-pin-card{margin-top:17px;padding:18px;background:linear-gradient(135deg,#211e16,#151923);border:1px solid rgba(234,193,106,.3);border-radius:17px;display:flex;align-items:center;gap:13px}
+.manage-pin-icon{width:43px;height:43px;border-radius:13px;background:rgba(234,193,106,.12);display:grid;place-items:center;font-size:21px}
+.manage-pin-content{flex:1}
+.manage-pin-content strong{font-size:12px;display:block}
+.manage-pin-content p{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.5}
+.manage-pin-btn{padding:11px 13px;background:linear-gradient(135deg,#f7dfa0,#d6a847);border:0;border-radius:10px;color:#17130b;font-size:10px;font-weight:950}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.info-item{padding:16px;border-radius:15px;background:#111923;border:1px solid #273344}
+.info-item span{font-size:20px}
+.info-item strong{display:block;font-size:11px;margin-top:10px}
+.info-item p{font-size:9px;color:#8390a2;line-height:1.6;margin-top:6px}
+.history-card{padding:17px;background:linear-gradient(145deg,#141d29,#101620);border:1px solid #2c3848;border-radius:17px}
+.history-empty{padding:27px 10px;text-align:center}
+.history-empty div{font-size:35px}
+.history-empty h3{font-size:13px;margin-top:12px}
+.history-empty p{color:var(--muted);font-size:10px;margin-top:8px;line-height:1.7}
+.history-item{padding:15px;border:1px solid var(--border);border-radius:13px;background:#111722;margin-top:10px;display:flex;justify-content:space-between;gap:10px}
+.history-item strong{font-size:12px}
+.history-item small{display:block;color:var(--muted);font-size:10px;margin-top:6px}
+.history-item b{font-size:13px}
+.sent{color:var(--red)}
+.received{color:var(--green)}
+.modal{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.78);align-items:flex-end;justify-content:center;backdrop-filter:blur(6px)}
+.modal.show{display:flex}
+.modal-box{width:100%;max-width:550px;padding:24px;border-radius:24px 24px 0 0;border:1px solid #303b4c;background:linear-gradient(145deg,#151e2a,#10151e);animation:slideUp .25s ease;max-height:88vh;overflow-y:auto}
+@keyframes slideUp{from{transform:translateY(40px);opacity:.3}to{transform:translateY(0);opacity:1}}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:21px}
+.modal-head h2{font-size:17px}
+.close-btn{width:37px;height:37px;border-radius:11px;background:#202938;border:1px solid #354155;color:white;font-size:17px}
+.modal-text{color:var(--muted);font-size:11px;line-height:1.8;margin-bottom:16px}
+.pin-input{text-align:center;letter-spacing:12px;font-size:24px;font-weight:950}
+.modal-btn{width:100%;padding:15px;margin-top:17px;border-radius:12px;background:linear-gradient(135deg,#f7dfa0,#d6a847);border:0;color:#17130b;font-size:12px;font-weight:950}
+.secondary-btn{width:100%;padding:14px;margin-top:10px;background:#151d29;border:1px solid #303b4c;border-radius:11px;color:#b8c2d0;font-size:11px}
+.receipt{text-align:center;padding:10px 3px}
+.success-icon{width:67px;height:67px;margin:auto;display:grid;place-items:center;background:#142c21;border:1px solid #28513c;color:var(--green);border-radius:50%;font-size:30px}
+.receipt h2{margin-top:17px;font-size:20px}
+.receipt-amount{color:var(--gold-light);font-size:32px;font-weight:950;margin:19px 0}
+.receipt-row{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #283342;font-size:11px}
+.receipt-row span:first-child{color:var(--muted)}
+.receipt-row span:last-child{overflow-wrap:anywhere;text-align:right}
+.toast{position:fixed;bottom:27px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:500;background:#202b3a;border:1px solid #46566c;padding:14px 19px;border-radius:12px;color:white;font-size:12px;width:max-content;max-width:90%;text-align:center;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer{text-align:center;color:#697587;font-size:10px;margin-top:30px;line-height:1.9}
+@media(max-width:380px){.page-heading h1{font-size:28px}.balance{font-size:34px}.card{padding:18px 14px}.manage-pin-btn{padding:10px 9px}}
+@media(min-width:700px){.wrapper{padding-top:35px}}
 </style>
+
 </head>
 
 <body>
 
 <header>
-    <button class="back-btn" onclick="goDashboard()">‹</button>
-    <div class="brand">BRJ <span>EMPIRE</span></div>
-    <div class="header-status">
-        <div class="status-dot"></div>
-        SECURE CENTER
-    </div>
+<button class="back-btn" onclick="goDashboard()">‹</button>
+<div class="brand">BRJ <span>EMPIRE</span></div>
+<div class="header-status"><div class="status-dot"></div>SECURE CENTER</div>
 </header>
 
 <main class="wrapper">
 
-    <div class="page-heading">
-        <small>BRJ EMPIRE · MEMBER SERVICES</small>
-        <h1>P2P <span>Transfer.</span></h1>
-        <p>Send funds securely to another verified BRJ EMPIRE member.</p>
-    </div>
+<div class="page-heading">
+<small>BRJ EMPIRE · MEMBER SERVICES</small>
+<h1>P2P <span>Transfer.</span></h1>
+<p>Send funds securely to another verified BRJ EMPIRE member.</p>
+</div>
 
-    <section class="balance-card">
+<section class="balance-card">
+<div class="balance-top">
+<div class="balance-label">AVAILABLE WALLET BALANCE</div>
+<div class="wallet-icon">💰</div>
+</div>
+<div class="balance">₹ <span id="walletBalance">0.00</span></div>
+<div class="balance-note">Your available wallet balance.</div>
+<div class="balance-bottom">
+<span>BRJ EMPIRE WALLET</span>
+<button class="refresh-btn" onclick="loadWallet()">↻ REFRESH</button>
+</div>
+</section>
 
-        <div class="balance-top">
-            <div class="balance-label">AVAILABLE WALLET BALANCE</div>
-            <div class="wallet-icon">💰</div>
-        </div>
+<div class="section-title">TRANSFER MONEY <span>MEMBER TO MEMBER</span></div>
 
-        <div class="balance">
-            ₹ <span id="walletBalance">0.00</span>
-        </div>
+<section class="card">
+<div class="card-heading"><h2>Send Money</h2><span>⇄</span></div>
 
-        <div class="balance-note">
-            Your available wallet balance.
-        </div>
+<div class="form-group">
+<label>RECEIVER MEMBER ID</label>
+<input id="receiverId" type="text" inputmode="numeric" maxlength="20" placeholder="Enter receiver Member ID" autocomplete="off">
+<button class="verify-btn" id="verifyBtn" onclick="verifyReceiver()">VERIFY RECEIVER →</button>
+<div class="receiver-info" id="receiverInfo">
+<div class="receiver-top">
+<div class="receiver-avatar">👤</div>
+<div><strong>✓ RECEIVER VERIFIED</strong><p id="receiverName">Member details</p></div>
+</div>
+</div>
+</div>
 
-        <div class="balance-bottom">
-            <span>BRJ EMPIRE WALLET</span>
-            <button class="refresh-btn" onclick="loadWallet()">↻ REFRESH</button>
-        </div>
+<div class="form-group">
+<label>TRANSFER AMOUNT · MINIMUM ₹50</label>
+<div class="amount-box">
+<span class="rupee">₹</span>
+<input id="transferAmount" type="number" min="50" step="0.01" placeholder="0.00">
+</div>
+<div class="quick-amounts">
+<button onclick="setAmount(200)">₹200</button>
+<button onclick="setAmount(500)">₹500</button>
+<button onclick="setAmount(1000)">₹1,000</button>
+</div>
+</div>
 
-    </section>
+<div style="display:flex;justify-content:space-between;margin:0 0 17px;font-size:11px">
+<span style="color:#8995a6">Transfer Fee</span>
+<strong style="color:var(--green)">FREE · ₹0</strong>
+</div>
 
-    <div class="section-title">
-        TRANSFER MONEY
-        <span>MEMBER TO MEMBER</span>
-    </div>
+<button class="transfer-btn" id="continueBtn" onclick="continueTransfer()">CONTINUE TRANSFER →</button>
 
-    <section class="card">
+</section>
 
-        <div class="card-heading">
-            <h2>Send Money</h2>
-            <span>⇄</span>
-        </div>
+<div class="security-box">
+<div class="security-icon">🛡️</div>
+<div class="security-text">
+<strong>SECURE MEMBER TRANSFER</strong>
+<p>Always verify the receiver's Member ID. Never share your transaction PIN or account password.</p>
+</div>
+</div>
 
-        <div class="form-group">
+<div class="manage-pin-card">
+<div class="manage-pin-icon">🔐</div>
+<div class="manage-pin-content">
+<strong>Transaction PIN Settings</strong>
+<p>Create, change or recover your 4-digit transfer PIN.</p>
+</div>
+<button class="manage-pin-btn" onclick="openPinManager()">MANAGE PIN</button>
+</div>
 
-            <label>RECEIVER MEMBER ID</label>
+<div class="section-title">TRANSFER INFORMATION</div>
+<div class="info-grid">
+<div class="info-item"><span>🔐</span><strong>Secure Verification</strong><p>Receiver verification is required before transfer.</p></div>
+<div class="info-item"><span>⚡</span><strong>Instant Processing</strong><p>Server-side wallet processing.</p></div>
+<div class="info-item"><span>💸</span><strong>Zero Transfer Fee</strong><p>Send money without transfer charges.</p></div>
+<div class="info-item"><span>📊</span><strong>Transaction Record</strong><p>Both members get transaction entries.</p></div>
+</div>
 
-            <input
-                id="receiverId"
-                type="text"
-                inputmode="numeric"
-                maxlength="20"
-                placeholder="Enter receiver Member ID"
-                autocomplete="off">
+<div class="section-title">P2P TRANSACTION HISTORY <span>RECENT ACTIVITY</span></div>
+<div class="history-card" id="historyList">
+<div class="history-empty"><div>📂</div><h3>Loading transactions...</h3><p>Your recent P2P activity will appear here.</p></div>
+</div>
 
-            <button class="verify-btn" id="verifyBtn" onclick="verifyReceiver()">
-                VERIFY RECEIVER →
-            </button>
-
-            <div class="receiver-info" id="receiverInfo">
-                <div class="receiver-top">
-                    <div class="receiver-avatar">👤</div>
-                    <div>
-                        <strong>✓ RECEIVER VERIFIED</strong>
-                        <p id="receiverName">Member details</p>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="form-group">
-
-            <label>TRANSFER AMOUNT · MINIMUM ₹50</label>
-
-            <div class="amount-box">
-                <span class="rupee">₹</span>
-                <input
-                    id="transferAmount"
-                    type="number"
-                    min="50"
-                    step="0.01"
-                    placeholder="0.00">
-            </div>
-
-            <div class="quick-amounts">
-                <button onclick="setAmount(200)">₹200</button>
-                <button onclick="setAmount(500)">₹500</button>
-                <button onclick="setAmount(1000)">₹1,000</button>
-            </div>
-
-        </div>
-
-        <div style="display:flex;justify-content:space-between;margin:0 0 17px;font-size:11px">
-            <span style="color:#8995a6">Transfer Fee</span>
-            <strong style="color:var(--green)">FREE · ₹0</strong>
-        </div>
-
-        <button class="transfer-btn" id="continueBtn" onclick="continueTransfer()">
-            CONTINUE TRANSFER →
-        </button>
-
-    </section>
-
-    <div class="security-box">
-        <div class="security-icon">🛡️</div>
-        <div class="security-text">
-            <strong>SECURE MEMBER TRANSFER</strong>
-            <p>
-                Always verify the receiver's Member ID.
-                Never share your transaction PIN or account password.
-            </p>
-        </div>
-    </div>
-
-    <div class="section-title">
-        TRANSFER INFORMATION
-    </div>
-
-    <div class="info-grid">
-
-        <div class="info-item">
-            <span>🔐</span>
-            <strong>Secure Verification</strong>
-            <p>Receiver verification is required before transfer.</p>
-        </div>
-
-        <div class="info-item">
-            <span>⚡</span>
-            <strong>Instant Processing</strong>
-            <p>Server-side wallet processing.</p>
-        </div>
-
-        <div class="info-item">
-            <span>💸</span>
-            <strong>Zero Transfer Fee</strong>
-            <p>Send money without transfer charges.</p>
-        </div>
-
-        <div class="info-item">
-            <span>📊</span>
-            <strong>Transaction Record</strong>
-            <p>Both members get transaction entries.</p>
-        </div>
-
-    </div>
-
-    <div class="section-title">
-        P2P TRANSACTION HISTORY
-        <span>RECENT ACTIVITY</span>
-    </div>
-
-    <div class="history-card" id="historyList">
-        <div class="history-empty">
-            <div>📂</div>
-            <h3>Loading transactions...</h3>
-            <p>Your recent P2P activity will appear here.</p>
-        </div>
-    </div>
-
-    <div class="footer">
-        BRJ EMPIRE · P2P MEMBER SERVICES
-        <br>
-        Secure Member Transfer Portal
-    </div>
-
+<div class="footer">BRJ EMPIRE · P2P MEMBER SERVICES<br>Secure Member Transfer Portal</div>
 </main>
 
-<!-- PIN MODAL -->
+<!-- TRANSFER PIN MODAL -->
 
 <div class="modal" id="pinModal" onclick="backdropClose(event,'pinModal')">
-
-    <div class="modal-box">
-
-        <div class="modal-head">
-            <h2>🔐 Transaction PIN</h2>
-            <button class="close-btn" onclick="closeModal('pinModal')">✕</button>
-        </div>
-
-        <p class="modal-text">
-            Enter your 4-digit transaction PIN to confirm this transfer.
-        </p>
-
-        <input
-            type="password"
-            id="transactionPin"
-            class="pin-input"
-            maxlength="4"
-            inputmode="numeric"
-            placeholder="••••"
-            autocomplete="off">
-
-        <button class="modal-btn" id="confirmBtn" onclick="submitTransfer()">
-            CONFIRM TRANSFER →
-        </button>
-
-        <button class="secondary-btn" onclick="forgotPin()">
-            Forgot Transaction PIN?
-        </button>
-
-    </div>
-
+<div class="modal-box">
+<div class="modal-head">
+<h2>🔐 Transaction PIN</h2>
+<button class="close-btn" onclick="closeModal('pinModal')">✕</button>
+</div>
+<p class="modal-text">Enter your 4-digit transaction PIN to confirm this transfer.</p>
+<input type="password" id="transactionPin" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="off">
+<button class="modal-btn" id="confirmBtn" onclick="submitTransfer()">CONFIRM TRANSFER →</button>
+<button class="secondary-btn" onclick="forgotPin()">Forgot / Create / Change PIN?</button>
+</div>
 </div>
 
-<!-- RECEIPT -->
+<!-- PIN MANAGER MODAL -->
+
+<div class="modal" id="pinManagerModal">
+<div class="modal-box">
+<div class="modal-head">
+<h2>🔐 Secure PIN Manager</h2>
+<button class="close-btn" onclick="closePinManager()">✕</button>
+</div>
+
+<p class="modal-text">
+Verify your current BRJ EMPIRE login password to create a new PIN or recover your forgotten PIN. Email OTP is not required.
+</p>
+
+<div class="form-group">
+<label>LOGIN PASSWORD</label>
+<input type="password" id="pinLoginPassword" placeholder="Enter your current login password" autocomplete="current-password">
+</div>
+
+<div class="form-group">
+<label>NEW 4-DIGIT TRANSACTION PIN</label>
+<input type="password" id="newTransactionPin" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="new-password">
+</div>
+
+<div class="form-group">
+<label>CONFIRM NEW TRANSACTION PIN</label>
+<input type="password" id="confirmNewPin" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="new-password">
+</div>
+
+<button class="modal-btn" id="savePinBtn" onclick="saveNewPin()">VERIFY PASSWORD & SAVE PIN →</button>
+
+<p class="modal-text" style="margin-top:15px;margin-bottom:0">
+Your login password is checked through Supabase Authentication. It is not saved in your database.
+</p>
+</div>
+</div>
+
+<!-- RECEIPT MODAL -->
 
 <div class="modal" id="receiptModal">
-
-    <div class="modal-box">
-
-        <div class="modal-head">
-            <h2>Transfer Receipt</h2>
-            <button class="close-btn" onclick="closeReceipt()">✕</button>
-        </div>
-
-        <div class="receipt">
-
-            <div class="success-icon">✓</div>
-
-            <h2>Transfer Successful</h2>
-
-            <div class="receipt-amount" id="receiptAmount">₹0.00</div>
-
-            <div class="receipt-row">
-                <span>Receiver ID</span>
-                <span id="receiptReceiver">---</span>
-            </div>
-
-            <div class="receipt-row">
-                <span>Transaction ID</span>
-                <span id="receiptTransaction">---</span>
-            </div>
-
-            <div class="receipt-row">
-                <span>Transfer Fee</span>
-                <span style="color:var(--green)">₹0.00</span>
-            </div>
-
-            <div class="receipt-row">
-                <span>Status</span>
-                <span style="color:var(--green)">Successful</span>
-            </div>
-
-            <div class="receipt-row">
-                <span>Date</span>
-                <span id="receiptDate">---</span>
-            </div>
-
-        </div>
-
-        <button class="modal-btn" onclick="closeReceipt()">
-            DONE
-        </button>
-
-    </div>
-
+<div class="modal-box">
+<div class="modal-head">
+<h2>Transfer Receipt</h2>
+<button class="close-btn" onclick="closeReceipt()">✕</button>
 </div>
-
-<!-- FORGOT PIN -->
-
-<div class="modal" id="forgotModal">
-
-    <div class="modal-box">
-
-        <div class="modal-head">
-            <h2>Forgot PIN</h2>
-            <button class="close-btn" onclick="closeModal('forgotModal')">✕</button>
-        </div>
-
-        <p class="modal-text">
-            PIN recovery requires verified email OTP authentication.
-            Please contact support until the secure recovery service is available.
-        </p>
-
-        <button class="modal-btn" onclick="closeModal('forgotModal')">
-            OK
-        </button>
-
-    </div>
-
+<div class="receipt">
+<div class="success-icon">✓</div>
+<h2>Transfer Successful</h2>
+<div class="receipt-amount" id="receiptAmount">₹0.00</div>
+<div class="receipt-row"><span>Receiver ID</span><span id="receiptReceiver">---</span></div>
+<div class="receipt-row"><span>Transaction ID</span><span id="receiptTransaction">---</span></div>
+<div class="receipt-row"><span>Transfer Fee</span><span style="color:var(--green)">₹0.00</span></div>
+<div class="receipt-row"><span>Status</span><span style="color:var(--green)">Successful</span></div>
+<div class="receipt-row"><span>Date</span><span id="receiptDate">---</span></div>
+</div>
+<button class="modal-btn" onclick="closeReceipt()">DONE</button>
+</div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script src="supabase.js"></script>
 
 <script>
-
-/* =====================================
-   BRJ EMPIRE - P2P SYSTEM
-===================================== */
-
 let currentUser=null;
 let currentBalance=0;
 let receiverUser=null;
 let verifiedReceiverId="";
 let transferBusy=false;
+let pinBusy=false;
 
 const db=window.brjSupabase||window.supabaseClient;
 
-/* TOAST */
-
 function showToast(message){
-
-    const toast=document.getElementById("toast");
-
-    toast.textContent=message;
-    toast.classList.add("show");
-
-    clearTimeout(window.toastTimer);
-
-    window.toastTimer=setTimeout(()=>{
-        toast.classList.remove("show");
-    },3000);
-
+const toast=document.getElementById("toast");
+toast.textContent=message;
+toast.classList.add("show");
+clearTimeout(window.toastTimer);
+window.toastTimer=setTimeout(()=>toast.classList.remove("show"),3500);
 }
-
-/* ERROR HANDLING */
 
 function readableError(error){
-
-    const message=error?.message||"Something went wrong.";
-
-    if(message.includes("Incorrect transaction PIN"))
-        return "Incorrect transaction PIN.";
-
-    if(message.includes("Minimum transfer"))
-        return "Minimum transfer amount is ₹50.";
-
-    if(message.includes("Insufficient wallet balance"))
-        return "Insufficient wallet balance.";
-
-    if(message.includes("Receiver Member ID not found"))
-        return "Receiver Member ID not found.";
-
-    if(message.includes("transaction PIN first"))
-        return "Please create your transaction PIN first.";
-
-    if(message.includes("cannot transfer to yourself"))
-        return "You cannot transfer to yourself.";
-
-    if(message.includes("wallet not found"))
-        return "Wallet not available.";
-
-    if(message.includes("rate limit"))
-        return "Too many attempts. Please try later.";
-
-    return message;
-
+const message=error?.message||"Something went wrong.";
+if(message.includes("Incorrect transaction PIN"))return "Incorrect transaction PIN.";
+if(message.includes("Minimum transfer"))return "Minimum transfer amount is ₹50.";
+if(message.includes("Insufficient wallet balance"))return "Insufficient wallet balance.";
+if(message.includes("Receiver Member ID not found"))return "Receiver Member ID not found.";
+if(message.includes("transaction PIN first"))return "Please create your transaction PIN first.";
+if(message.includes("cannot transfer to yourself"))return "You cannot transfer to yourself.";
+if(message.includes("wallet not found"))return "Wallet not available.";
+if(message.toLowerCase().includes("locked"))return "Too many attempts. Please try again later.";
+return message;
 }
 
-/* NAVIGATION */
+function goDashboard(){location.href="dashboard.html";}
 
-function goDashboard(){
-    location.href="dashboard.html";
-}
-
-/* MODALS */
-
-function closeModal(id){
-    document.getElementById(id).classList.remove("show");
-}
-
-function openModal(id){
-    document.getElementById(id).classList.add("show");
-}
+function closeModal(id){document.getElementById(id).classList.remove("show");}
+function openModal(id){document.getElementById(id).classList.add("show");}
 
 function backdropClose(event,id){
-
-    if(event.target.id===id){
-        closeModal(id);
-    }
-
+if(event.target.id===id)closeModal(id);
 }
-
-/* QUICK AMOUNT */
 
 function setAmount(amount){
-
-    document.getElementById("transferAmount").value=amount;
-
-    invalidateReceiverIfNeeded();
-
+document.getElementById("transferAmount").value=amount;
 }
-
-/* RESET VERIFIED RECEIVER */
 
 function invalidateReceiverIfNeeded(){
-
-    receiverUser=null;
-    verifiedReceiverId="";
-
-    document.getElementById("receiverInfo").classList.remove("show");
-
+receiverUser=null;
+verifiedReceiverId="";
+document.getElementById("receiverInfo").classList.remove("show");
 }
-
-/* LOAD USER */
 
 async function loadP2P(){
-
-    if(!db){
-
-        showToast("Database connection unavailable.");
-        return;
-
-    }
-
-    try{
-
-        const {data,error}=await db.auth.getSession();
-
-        if(error||!data.session){
-
-            location.href="index.html";
-            return;
-
-        }
-
-        currentUser=data.session.user;
-
-        await loadWallet();
-        await loadHistory();
-
-    }catch(error){
-
-        console.error(error);
-        showToast("Unable to load account.");
-
-    }
-
+if(!db){
+showToast("Database connection unavailable.");
+return;
 }
-
-/* LOAD WALLET */
+try{
+const {data,error}=await db.auth.getSession();
+if(error||!data.session){
+location.href="index.html";
+return;
+}
+currentUser=data.session.user;
+await loadWallet();
+await loadHistory();
+}catch(error){
+console.error(error);
+showToast("Unable to load account.");
+}
+}
 
 async function loadWallet(){
-
-    if(!currentUser||!db) return;
-
-    const balanceElement=document.getElementById("walletBalance");
-
-    balanceElement.textContent="Loading...";
-
-    try{
-
-        const {data,error}=await db
-            .from("wallets")
-            .select("available_balance,currency")
-            .eq("user_id",currentUser.id)
-            .maybeSingle();
-
-        if(error) throw error;
-
-        if(!data){
-
-            balanceElement.textContent="0.00";
-            showToast("Wallet record not available.");
-            return;
-
-        }
-
-        currentBalance=Number(data.available_balance);
-
-        if(!Number.isFinite(currentBalance)){
-            throw new Error("Invalid wallet balance.");
-        }
-
-        balanceElement.textContent=currentBalance.toFixed(2);
-
-    }catch(error){
-
-        console.error("Wallet error:",error);
-
-        balanceElement.textContent="Unavailable";
-
-        showToast("Wallet could not be loaded. Check wallet permissions.");
-
-    }
-
+if(!currentUser||!db)return;
+const balanceElement=document.getElementById("walletBalance");
+balanceElement.textContent="Loading...";
+try{
+const {data,error}=await db.from("wallets")
+.select("available_balance,currency")
+.eq("user_id",currentUser.id)
+.maybeSingle();
+if(error)throw error;
+if(!data){
+balanceElement.textContent="0.00";
+showToast("Wallet record not available.");
+return;
 }
-
-/* VERIFY RECEIVER */
+currentBalance=Number(data.available_balance);
+if(!Number.isFinite(currentBalance))throw new Error("Invalid wallet balance.");
+balanceElement.textContent=currentBalance.toFixed(2);
+}catch(error){
+console.error("Wallet error:",error);
+balanceElement.textContent="Unavailable";
+showToast("Wallet could not be loaded. Check wallet permissions.");
+}
+}
 
 async function verifyReceiver(){
-
-    if(!currentUser){
-
-        showToast("Please login first.");
-        return;
-
-    }
-
-    const id=document.getElementById("receiverId").value.trim();
-
-    if(!/^[0-9]+$/.test(id)){
-
-        invalidateReceiverIfNeeded();
-        showToast("Enter a valid numeric Member ID.");
-        return;
-
-    }
-
-    const memberId=Number(id);
-
-    if(!Number.isSafeInteger(memberId)||memberId<=0){
-
-        showToast("Invalid Member ID.");
-        return;
-
-    }
-
-    const button=document.getElementById("verifyBtn");
-
-    button.disabled=true;
-    button.textContent="VERIFYING...";
-
-    invalidateReceiverIfNeeded();
-
-    try{
-
-        const {data,error}=await db.rpc(
-            "brj_verify_receiver",
-            {
-                p_member_id:memberId
-            }
-        );
-
-        if(error) throw error;
-
-        if(!data||!data.success){
-
-            throw new Error(data?.message||"Verification failed.");
-
-        }
-
-        receiverUser=data;
-        verifiedReceiverId=String(data.member_id);
-
-        document.getElementById("receiverName").textContent=
-            data.receiver_name+" · ID "+data.member_id;
-
-        document.getElementById("receiverInfo").classList.add("show");
-
-        showToast("Receiver verified successfully ✓");
-
-    }catch(error){
-
-        console.error("Receiver verification:",error);
-
-        invalidateReceiverIfNeeded();
-
-        showToast(readableError(error));
-
-    }finally{
-
-        button.disabled=false;
-        button.textContent="VERIFY RECEIVER →";
-
-    }
-
+if(!currentUser){
+showToast("Please login first.");
+return;
 }
-
-/* CONTINUE TRANSFER */
+const id=document.getElementById("receiverId").value.trim();
+if(!/^[0-9]+$/.test(id)){
+invalidateReceiverIfNeeded();
+showToast("Enter a valid numeric Member ID.");
+return;
+}
+const memberId=Number(id);
+if(!Number.isSafeInteger(memberId)||memberId<=0){
+showToast("Invalid Member ID.");
+return;
+}
+const button=document.getElementById("verifyBtn");
+button.disabled=true;
+button.textContent="VERIFYING...";
+invalidateReceiverIfNeeded();
+try{
+const {data,error}=await db.rpc("brj_verify_receiver",{p_member_id:memberId});
+if(error)throw error;
+if(!data||!data.success)throw new Error(data?.message||"Verification failed.");
+receiverUser=data;
+verifiedReceiverId=String(data.member_id);
+document.getElementById("receiverName").textContent=data.receiver_name+" · ID "+data.member_id;
+document.getElementById("receiverInfo").classList.add("show");
+showToast("Receiver verified successfully ✓");
+}catch(error){
+console.error("Receiver verification:",error);
+invalidateReceiverIfNeeded();
+showToast(readableError(error));
+}finally{
+button.disabled=false;
+button.textContent="VERIFY RECEIVER →";
+}
+}
 
 function continueTransfer(){
-
-    if(!receiverUser||!verifiedReceiverId){
-
-        showToast("Please verify receiver first.");
-        return;
-
-    }
-
-    if(document.getElementById("receiverId").value.trim()!==verifiedReceiverId){
-
-        invalidateReceiverIfNeeded();
-        showToast("Please verify receiver again.");
-        return;
-
-    }
-
-    const amount=Number(
-        document.getElementById("transferAmount").value
-    );
-
-    if(!Number.isFinite(amount)||amount<50){
-
-        showToast("Minimum transfer amount is ₹50.");
-        return;
-
-    }
-
-    if(!Number.isSafeInteger(Math.round(amount*100))){
-
-        showToast("Invalid transfer amount.");
-        return;
-
-    }
-
-    if(amount>currentBalance){
-
-        showToast("Insufficient wallet balance.");
-        return;
-
-    }
-
-    document.getElementById("transactionPin").value="";
-
-    openModal("pinModal");
-
+if(!receiverUser||!verifiedReceiverId){
+showToast("Please verify receiver first.");
+return;
 }
-
-/* SUBMIT TRANSFER */
+if(document.getElementById("receiverId").value.trim()!==verifiedReceiverId){
+invalidateReceiverIfNeeded();
+showToast("Please verify receiver again.");
+return;
+}
+const amount=Number(document.getElementById("transferAmount").value);
+if(!Number.isFinite(amount)||amount<50){
+showToast("Minimum transfer amount is ₹50.");
+return;
+}
+if(!Number.isSafeInteger(Math.round(amount*100))){
+showToast("Invalid transfer amount.");
+return;
+}
+if(amount>currentBalance){
+showToast("Insufficient wallet balance.");
+return;
+}
+document.getElementById("transactionPin").value="";
+openModal("pinModal");
+}
 
 async function submitTransfer(){
-
-    if(transferBusy) return;
-
-    if(!receiverUser||!verifiedReceiverId){
-
-        closeModal("pinModal");
-        showToast("Please verify receiver again.");
-        return;
-
-    }
-
-    const pin=document.getElementById("transactionPin").value;
-
-    if(!/^[0-9]{4}$/.test(pin)){
-
-        showToast("Enter a valid 4-digit PIN.");
-        return;
-
-    }
-
-    const amount=Number(
-        document.getElementById("transferAmount").value
-    );
-
-    if(!Number.isFinite(amount)||amount<50){
-
-        showToast("Minimum transfer amount is ₹50.");
-        return;
-
-    }
-
-    const confirmBtn=document.getElementById("confirmBtn");
-
-    transferBusy=true;
-    confirmBtn.disabled=true;
-    confirmBtn.textContent="PROCESSING SECURELY...";
-
-    try{
-
-        /*
-        SECURE SERVER-SIDE DATABASE FUNCTION.
-        Wallet debit, credit, ledger and history
-        are handled inside one database transaction.
-        */
-
-        const {data,error}=await db.rpc(
-            "brj_p2p_transfer",
-            {
-                p_receiver_member_id:Number(verifiedReceiverId),
-                p_amount:amount,
-                p_pin:pin
-            }
-        );
-
-        if(error) throw error;
-
-        if(!data||!data.success){
-
-            throw new Error(data?.message||"Transfer failed.");
-
-        }
-
-        closeModal("pinModal");
-
-        document.getElementById("receiptAmount").textContent=
-            "₹"+Number(data.amount).toFixed(2);
-
-        document.getElementById("receiptReceiver").textContent=
-            data.receiver_member_id;
-
-        document.getElementById("receiptTransaction").textContent=
-            data.transfer_id;
-
-        document.getElementById("receiptDate").textContent=
-            new Date().toLocaleString("en-IN");
-
-        openModal("receiptModal");
-
-        document.getElementById("transactionPin").value="";
-        document.getElementById("transferAmount").value="";
-        document.getElementById("receiverId").value="";
-
-        invalidateReceiverIfNeeded();
-
-        await loadWallet();
-        await loadHistory();
-
-    }catch(error){
-
-        console.error("Transfer error:",error);
-
-        showToast(readableError(error));
-
-        document.getElementById("transactionPin").value="";
-
-    }finally{
-
-        transferBusy=false;
-        confirmBtn.disabled=false;
-        confirmBtn.textContent="CONFIRM TRANSFER →";
-
-    }
-
+if(transferBusy)return;
+if(!receiverUser||!verifiedReceiverId){
+closeModal("pinModal");
+showToast("Please verify receiver again.");
+return;
+}
+const pin=document.getElementById("transactionPin").value;
+if(!/^[0-9]{4}$/.test(pin)){
+showToast("Enter a valid 4-digit PIN.");
+return;
+}
+const amount=Number(document.getElementById("transferAmount").value);
+if(!Number.isFinite(amount)||amount<50){
+showToast("Minimum transfer amount is ₹50.");
+return;
+}
+const confirmBtn=document.getElementById("confirmBtn");
+transferBusy=true;
+confirmBtn.disabled=true;
+confirmBtn.textContent="PROCESSING SECURELY...";
+try{
+const {data,error}=await db.rpc("brj_p2p_transfer",{
+p_receiver_member_id:Number(verifiedReceiverId),
+p_amount:amount,
+p_pin:pin
+});
+if(error)throw error;
+if(!data||!data.success)throw new Error(data?.message||"Transfer failed.");
+closeModal("pinModal");
+document.getElementById("receiptAmount").textContent="₹"+Number(data.amount).toFixed(2);
+document.getElementById("receiptReceiver").textContent=data.receiver_member_id;
+document.getElementById("receiptTransaction").textContent=data.transfer_id;
+document.getElementById("receiptDate").textContent=new Date().toLocaleString("en-IN");
+openModal("receiptModal");
+document.getElementById("transactionPin").value="";
+document.getElementById("transferAmount").value="";
+document.getElementById("receiverId").value="";
+invalidateReceiverIfNeeded();
+await loadWallet();
+await loadHistory();
+}catch(error){
+console.error("Transfer error:",error);
+showToast(readableError(error));
+document.getElementById("transactionPin").value="";
+}finally{
+transferBusy=false;
+confirmBtn.disabled=false;
+confirmBtn.textContent="CONFIRM TRANSFER →";
+}
 }
 
-/* RECEIPT */
+function closeReceipt(){closeModal("receiptModal");}
 
-function closeReceipt(){
+/* PIN MANAGEMENT */
 
-    closeModal("receiptModal");
-
+function openPinManager(){
+if(!currentUser){
+showToast("Please login first.");
+return;
+}
+document.getElementById("pinLoginPassword").value="";
+document.getElementById("newTransactionPin").value="";
+document.getElementById("confirmNewPin").value="";
+openModal("pinManagerModal");
 }
 
-/* FORGOT PIN */
+function closePinManager(){
+closeModal("pinManagerModal");
+document.getElementById("pinLoginPassword").value="";
+document.getElementById("newTransactionPin").value="";
+document.getElementById("confirmNewPin").value="";
+}
 
 function forgotPin(){
-
-    closeModal("pinModal");
-    openModal("forgotModal");
-
+closeModal("pinModal");
+openPinManager();
 }
 
-/* LOAD TRANSACTION HISTORY */
+async function saveNewPin(){
+if(pinBusy)return;
+if(!currentUser||!db){
+showToast("Please login again.");
+return;
+}
+
+const password=document.getElementById("pinLoginPassword").value;
+const pin=document.getElementById("newTransactionPin").value;
+const confirmPin=document.getElementById("confirmNewPin").value;
+
+if(!password){
+showToast("Enter your current login password.");
+return;
+}
+if(!/^[0-9]{4}$/.test(pin)){
+showToast("New PIN must contain exactly 4 digits.");
+return;
+}
+if(pin!==confirmPin){
+showToast("New PIN and confirmation do not match.");
+return;
+}
+
+const button=document.getElementById("savePinBtn");
+pinBusy=true;
+button.disabled=true;
+button.textContent="VERIFYING & SAVING...";
+
+try{
+const {data,error}=await db.functions.invoke("brj-pin-manager",{
+body:{password:password,pin:pin}
+});
+
+if(error){
+let detail=error.message||"PIN service unavailable.";
+if(error.context&&typeof error.context.json==="function"){
+try{
+const responseBody=await error.context.json();
+if(responseBody.message)detail=responseBody.message;
+}catch(_){}
+}
+throw new Error(detail);
+}
+
+if(!data||!data.success){
+throw new Error(data?.message||"PIN update failed.");
+}
+
+closePinManager();
+showToast("Transaction PIN updated successfully ✓");
+
+}catch(error){
+console.error("PIN manager error:",error);
+showToast(error.message||"PIN update failed. Please try again.");
+}finally{
+pinBusy=false;
+button.disabled=false;
+button.textContent="VERIFY PASSWORD & SAVE PIN →";
+}
+}
+
+/* HISTORY */
 
 async function loadHistory(){
-
-    if(!currentUser||!db) return;
-
-    const list=document.getElementById("historyList");
-
-    try{
-
-        const {data,error}=await db
-            .from("transactions")
-            .select("id,transaction_type,amount,status,reference_number,description,created_at")
-            .eq("user_id",currentUser.id)
-            .in("transaction_type",["p2p_debit","p2p_credit"])
-            .order("created_at",{ascending:false})
-            .limit(20);
-
-        if(error) throw error;
-
-        if(!data||data.length===0){
-
-            list.innerHTML=`
-                <div class="history-empty">
-                    <div>📂</div>
-                    <h3>No transfers available</h3>
-                    <p>Your P2P transaction history will appear here.</p>
-                </div>
-            `;
-
-            return;
-
-        }
-
-        list.innerHTML="";
-
-        data.forEach(item=>{
-
-            const isSent=item.transaction_type==="p2p_debit";
-
-            const amount=Number(item.amount);
-
-            const date=new Date(item.created_at).toLocaleString("en-IN",{
-                day:"2-digit",
-                month:"short",
-                year:"numeric",
-                hour:"2-digit",
-                minute:"2-digit"
-            });
-
-            const row=document.createElement("div");
-
-            row.className="history-item";
-
-            const left=document.createElement("div");
-
-            const title=document.createElement("strong");
-
-            title.textContent=isSent?"↗ P2P Transfer Sent":"↙ P2P Transfer Received";
-
-            const details=document.createElement("small");
-
-            details.textContent=(item.description||"P2P Transfer")+" · "+date;
-
-            const status=document.createElement("small");
-
-            status.textContent="Status: "+(item.status||"Unknown");
-
-            left.append(title,details,status);
-
-            const right=document.createElement("b");
-
-            right.className=isSent?"sent":"received";
-
-            right.textContent=(isSent?"−":"+")+"₹"+amount.toFixed(2);
-
-            row.append(left,right);
-
-            list.appendChild(row);
-
-        });
-
-    }catch(error){
-
-        console.error("History error:",error);
-
-        list.innerHTML=`
-            <div class="history-empty">
-                <div>⚠️</div>
-                <h3>History unavailable</h3>
-                <p>Transaction history permissions need to be checked.</p>
-            </div>
-        `;
-
-    }
-
+if(!currentUser||!db)return;
+const list=document.getElementById("historyList");
+try{
+const {data,error}=await db.from("transactions")
+.select("id,transaction_type,amount,status,reference_number,description,created_at")
+.eq("user_id",currentUser.id)
+.in("transaction_type",["p2p_debit","p2p_credit"])
+.order("created_at",{ascending:false})
+.limit(20);
+if(error)throw error;
+if(!data||data.length===0){
+list.innerHTML='<div class="history-empty"><div>📂</div><h3>No transfers available</h3><p>Your P2P transaction history will appear here.</p></div>';
+return;
+}
+list.innerHTML="";
+data.forEach(item=>{
+const isSent=item.transaction_type==="p2p_debit";
+const amount=Number(item.amount);
+const date=new Date(item.created_at).toLocaleString("en-IN",{
+day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"
+});
+const row=document.createElement("div");
+row.className="history-item";
+const left=document.createElement("div");
+const title=document.createElement("strong");
+title.textContent=isSent?"↗ P2P Transfer Sent":"↙ P2P Transfer Received";
+const details=document.createElement("small");
+details.textContent=(item.description||"P2P Transfer")+" · "+date;
+const status=document.createElement("small");
+status.textContent="Status: "+(item.status||"Unknown");
+left.append(title,details,status);
+const right=document.createElement("b");
+right.className=isSent?"sent":"received";
+right.textContent=(isSent?"−":"+")+"₹"+amount.toFixed(2);
+row.append(left,right);
+list.appendChild(row);
+});
+}catch(error){
+console.error("History error:",error);
+list.innerHTML='<div class="history-empty"><div>⚠️</div><h3>History unavailable</h3><p>Transaction history permissions need to be checked.</p></div>';
+}
 }
 
-/* PREVENT STALE VERIFICATION */
+/* INPUT VALIDATION */
 
 document.getElementById("receiverId").addEventListener("input",()=>{
-    invalidateReceiverIfNeeded();
+invalidateReceiverIfNeeded();
 });
 
-document.getElementById("transferAmount").addEventListener("input",()=>{
-    if(receiverUser){
-        // Receiver verification remains valid when amount changes.
-    }
+["transactionPin","newTransactionPin","confirmNewPin"].forEach(id=>{
+document.getElementById(id).addEventListener("input",function(){
+this.value=this.value.replace(/\D/g,"").slice(0,4);
 });
-
-/* PREVENT PIN NON-DIGITS */
-
-document.getElementById("transactionPin").addEventListener("input",function(){
-
-    this.value=this.value.replace(/\D/g,"").slice(0,4);
-
 });
-
-/* START */
 
 loadP2P();
-
 </script>
 
 </body>
