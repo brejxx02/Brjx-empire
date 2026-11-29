@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a10">
+<title>BRJ EMPIRE | Sub Admin Management</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body{background:#080a10;color:#fff;min-height:100vh}
+:root{--gold:#e6bb58;--light:#ffe29a;--card:#111722;--muted:#9299a8}
+.sidebar{width:250px;background:#0d121c;border-right:1px solid #252b37;position:fixed;inset:0 auto 0 0;padding:25px 17px;z-index:10}
+.logo{font-size:23px;font-weight:900;color:var(--gold);letter-spacing:1px;margin:5px 10px 35px}
+.logo span{display:block;font-size:10px;color:#a9afbb;letter-spacing:3px;margin-top:5px}
+.nav-title{font-size:10px;color:#777f8d;letter-spacing:2px;margin:25px 12px 12px}
+.nav a{display:block;text-decoration:none;color:#aeb5c2;padding:13px 14px;border-radius:9px;margin:5px 0;font-size:13px}
+.nav a:hover,.nav a.active{background:#292316;color:var(--light);border:1px solid #6f592b}
+.main{margin-left:250px;padding:28px;max-width:1500px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
+.topbar h1{font-size:25px}
+.topbar p{color:var(--muted);font-size:12px;margin-top:6px}
+.badge{border:1px solid #65512a;color:var(--light);padding:9px 13px;border-radius:20px;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid #252d3a;border-radius:14px;padding:20px}
+.stat-label{color:var(--muted);font-size:12px}
+.stat-number{font-size:28px;font-weight:800;color:var(--light);margin-top:12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.section-head h2{font-size:17px}
+button{border:0;cursor:pointer;border-radius:8px;padding:11px 15px;font-weight:700}
+.gold-btn{background:linear-gradient(135deg,#e6bb58,#ffe29a);color:#17120a}
+.secondary{background:#202938;color:#fff;border:1px solid #343e4d}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th{text-align:left;color:#9299a8;font-size:11px;padding:14px;border-bottom:1px solid #303746}
+td{padding:15px 14px;border-bottom:1px solid #242c39;font-size:12px}
+.member-id{color:var(--light);font-weight:800}
+.status{padding:6px 10px;border-radius:20px;background:#153a2a;color:#6de0a2;font-size:10px}
+.muted{color:var(--muted)}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+.permissions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.permission{background:#0b111a;border:1px solid #293342;border-radius:10px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.permission span{font-size:12px}
+input[type=checkbox]{width:19px;height:19px;accent-color:#e6bb58}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-box{width:100%;max-width:600px;background:#111722;border:1px solid #594a2a;border-radius:16px;padding:22px;max-height:90vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.close{background:#303746;color:#fff}
+#message{padding:12px;border-radius:8px;margin:15px 0;font-size:12px;display:none}
+#message.error{display:block;background:#401d22;color:#ff9a9a}
+#message.success{display:block;background:#153a2a;color:#8ff0b5}
+.notice{color:#c6ad70;background:#2b2417;border:1px solid #66532e;padding:14px;border-radius:10px;font-size:12px;line-height:1.6;margin-top:18px}
+.loading{padding:30px;text-align:center;color:var(--muted)}
+.mobile-menu{display:none}
+@media(max-width:850px){
+.sidebar{width:100%;height:auto;position:relative;padding:15px}
+.logo{margin:0 5px 12px}
+.nav{display:flex;overflow-x:auto;gap:5px}
+.nav-title{display:none}
+.nav a{white-space:nowrap;padding:10px}
+.main{margin:0;padding:18px}
+.stats{grid-template-columns:1fr 1fr}
+.permissions{grid-template-columns:1fr}
+.topbar h1{font-size:20px}
+}
+@media(max-width:450px){.stats{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+ <div class="logo">BRJ EMPIRE<span>ADMIN CONTROL CENTER</span></div>
+ <div class="nav-title">MAIN MENU</div>
+ <nav class="nav">
+  <a href="admin-dashboard.html">Dashboard</a>
+  <a href="admin-members.html">Members</a>
+  <a href="admin-deposits.html">Deposits</a>
+  <a href="admin-withdrawals.html">Withdrawals</a>
+  <a href="admin-packages.html">Packages</a>
+  <a href="admin-referrals.html">Referrals</a>
+  <a href="admin-transfers.html">P2P Transfers</a>
+  <a href="admin-subadmins.html" class="active">Sub Admins</a>
+ </nav>
+</aside>
+
+<main class="main">
+
+ <div class="topbar">
+  <div>
+   <h1>Sub Admin Management</h1>
+   <p>Manage existing Sub Admin access and permissions.</p>
+  </div>
+  <div class="badge">● MAIN ADMIN ACCESS</div>
+ </div>
+
+ <div id="message"></div>
+
+ <section class="stats">
+  <div class="card">
+   <div class="stat-label">TOTAL SUB ADMINS</div>
+   <div class="stat-number" id="totalAdmins">—</div>
+  </div>
+  <div class="card">
+   <div class="stat-label">ACTIVE PERMISSION RECORDS</div>
+   <div class="stat-number" id="activeAdmins">—</div>
+  </div>
+  <div class="card">
+   <div class="stat-label">YOUR ACCESS</div>
+   <div class="stat-number" style="font-size:19px">MAIN ADMIN</div>
+  </div>
+ </section>
+
+ <section class="card">
+  <div class="section-head">
+   <h2>Existing Sub Admins</h2>
+   <button class="secondary" onclick="loadSubAdmins()">↻ Refresh</button>
+  </div>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>MEMBER ID</th>
+      <th>NAME</th>
+      <th>USER ID</th>
+      <th>PERMISSIONS</th>
+      <th>ACTION</th>
+     </tr>
+    </thead>
+    <tbody id="adminRows">
+     <tr><td colspan="5" class="loading">Loading Sub Admins...</td></tr>
+    </tbody>
+   </table>
+  </div>
+
+  <div class="notice">
+   Security notice: This page only manages permission records for existing Sub Admins.
+   Assigning or removing the actual admin role requires a protected server-side function.
+  </div>
+ </section>
+
+</main>
+
+<div class="modal" id="permissionModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <div>
+    <h2 style="color:var(--light)">Manage Permissions</h2>
+    <p id="selectedName" class="muted" style="font-size:12px;margin-top:6px"></p>
+   </div>
+   <button class="close" onclick="closeModal()">✕</button>
+  </div>
+
+  <div class="permissions">
+   <label class="permission"><span>View Members</span><input type="checkbox" id="can_view_members"></label>
+   <label class="permission"><span>Manage Deposits</span><input type="checkbox" id="can_manage_deposits"></label>
+   <label class="permission"><span>Manage Withdrawals</span><input type="checkbox" id="can_manage_withdrawals"></label>
+   <label class="permission"><span>View Transactions</span><input type="checkbox" id="can_view_transactions"></label>
+   <label class="permission"><span>Manage Notifications</span><input type="checkbox" id="can_manage_notifications"></label>
+   <label class="permission"><span>View Reports</span><input type="checkbox" id="can_view_reports"></label>
+  </div>
+
+  <button class="gold-btn" style="width:100%;margin-top:20px" onclick="savePermissions()">SAVE PERMISSIONS</button>
+ </div>
+</div>
+
+<script>
+const db = window.supabaseClient || window.brjSupabase;
+
+const permissionFields = [
+ "can_view_members",
+ "can_manage_deposits",
+ "can_manage_withdrawals",
+ "can_view_transactions",
+ "can_manage_notifications",
+ "can_view_reports"
+];
+
+let selectedAdmin = null;
+let adminRecords = [];
+
+function showMessage(text,type="error"){
+ const box=document.getElementById("message");
+ box.textContent=text;
+ box.className=type;
+ box.style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function hideMessage(){
+ const box=document.getElementById("message");
+ box.style.display="none";
+}
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[c]));
+}
+
+async function verifyMainAdmin(){
+ if(!db) throw new Error("Supabase client not found. Check supabase.js.");
+
+ const {data:{session},error:sessionError}=await db.auth.getSession();
+
+ if(sessionError || !session) throw new Error("Please login again.");
+
+ const {data:roleRows,error}=await db
+  .from("user_roles")
+  .select("role")
+  .eq("user_id",session.user.id);
+
+ if(error) throw error;
+
+ const roles=(roleRows||[]).map(x=>(x.role||"").toLowerCase());
+
+ if(!roles.includes("main_admin")){
+  throw new Error("Access denied. Main Admin account required.");
+ }
+
+ return session.user;
+}
+
+async function loadSubAdmins(){
+ hideMessage();
+
+ const tbody=document.getElementById("adminRows");
+ tbody.innerHTML='<tr><td colspan="5" class="loading">Loading records...</td></tr>';
+
+ try{
+  await verifyMainAdmin();
+
+  const {data:permissions,error}=await db
+   .from("brj_subadmin_permissions")
+   .select("id,admin_user_id,can_view_members,can_manage_deposits,can_manage_withdrawals,can_view_transactions,can_manage_notifications,can_view_reports,created_at")
+   .order("created_at",{ascending:false});
+
+  if(error) throw error;
+
+  adminRecords=permissions||[];
+
+  if(!adminRecords.length){
+   tbody.innerHTML='<tr><td colspan="5" class="empty">No Sub Admin permission records found.</td></tr>';
+   document.getElementById("totalAdmins").textContent="0";
+   document.getElementById("activeAdmins").textContent="0";
+   return;
+  }
+
+  const userIds=adminRecords.map(x=>x.admin_user_id);
+
+  const [profilesResult,idsResult]=await Promise.all([
+   db.from("profiles")
+    .select("id,full_name,mobile")
+    .in("id",userIds),
+
+   db.from("brj_member_ids")
+    .select("user_id,member_id")
+    .in("user_id",userIds)
+  ]);
+
+  if(profilesResult.error) throw profilesResult.error;
+  if(idsResult.error) throw idsResult.error;
+
+  const profiles={};
+  const memberIds={};
+
+  (profilesResult.data||[]).forEach(x=>profiles[x.id]=x);
+  (idsResult.data||[]).forEach(x=>memberIds[x.user_id]=x.member_id);
+
+  tbody.innerHTML=adminRecords.map((record,index)=>{
+   const profile=profiles[record.admin_user_id]||{};
+   const enabled=permissionFields.filter(k=>record[k]===true).length;
+
+   return `
+    <tr>
+     <td class="member-id">${memberIds[record.admin_user_id] ? escapeHTML(memberIds[record.admin_user_id]) : "NOT MAPPED"}</td>
+     <td>${escapeHTML(profile.full_name||"Unknown Member")}<br><span class="muted">${escapeHTML(profile.mobile||"")}</span></td>
+     <td><span class="muted">${escapeHTML(record.admin_user_id.slice(0,8))}...</span></td>
+     <td><span class="status">${enabled}/6 ENABLED</span></td>
+     <td><button class="gold-btn" onclick="openPermissions(${index})">Manage</button></td>
+    </tr>
+   `;
+  }).join("");
+
+  document.getElementById("totalAdmins").textContent=adminRecords.length;
+  document.getElementById("activeAdmins").textContent=adminRecords.length;
+
+ }catch(error){
+  console.error(error);
+  tbody.innerHTML='<tr><td colspan="5" class="empty">Unable to load records.</td></tr>';
+  showMessage(error.message||"Something went wrong.");
+ }
+}
+
+function openPermissions(index){
+ selectedAdmin=adminRecords[index];
+
+ if(!selectedAdmin) return;
+
+ document.getElementById("selectedName").textContent=
+  "User: "+selectedAdmin.admin_user_id;
+
+ permissionFields.forEach(field=>{
+  document.getElementById(field).checked=selectedAdmin[field]===true;
+ });
+
+ document.getElementById("permissionModal").classList.add("show");
+}
+
+function closeModal(){
+ document.getElementById("permissionModal").classList.remove("show");
+ selectedAdmin=null;
+}
+
+async function savePermissions(){
+ if(!selectedAdmin) return;
+
+ const button=document.querySelector("#permissionModal .gold-btn");
+ button.disabled=true;
+ button.textContent="SAVING...";
+
+ try{
+  await verifyMainAdmin();
+
+  const updated={admin_user_id:selectedAdmin.admin_user_id};
+
+  permissionFields.forEach(field=>{
+   updated[field]=document.getElementById(field).checked;
+  });
+
+  const {error}=await db
+   .from("brj_subadmin_permissions")
+   .upsert(updated,{onConflict:"admin_user_id"});
+
+  if(error) throw error;
+
+  closeModal();
+  showMessage("Permissions updated successfully.","success");
+  await loadSubAdmins();
+
+ }catch(error){
+  console.error(error);
+  showMessage(error.message||"Unable to save permissions.");
+ }finally{
+  button.disabled=false;
+  button.textContent="SAVE PERMISSIONS";
+ }
+}
+
+document.addEventListener("DOMContentLoaded",loadSubAdmins);
+</script>
+
+</body>
+</html>
