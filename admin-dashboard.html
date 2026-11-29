@@ -712,7 +712,6 @@ grid-template-columns:1fr;
 
 <div class="logo-area">
 <div class="logo">BRJ</div>
-
 <div>
 <div class="logo-text">BRJ <span>EMPIRE</span></div>
 <div class="logo-sub">ADMIN CONTROL CENTER</div>
@@ -801,7 +800,6 @@ grid-template-columns:1fr;
 
 <div class="top-left">
 <button class="menu-btn" id="menuBtn">☰</button>
-
 <div>
 <div class="page-title">Admin Dashboard</div>
 <div class="page-sub">BRJ EMPIRE / CONTROL CENTER</div>
@@ -809,15 +807,13 @@ grid-template-columns:1fr;
 </div>
 
 <div class="top-right">
-
 <div class="live-status">
 <span class="live-dot"></span>
 SYSTEM CONNECTED
 </div>
-
 <button class="logout" id="logoutBtn">LOGOUT ↗</button>
-
 </div>
+
 </header>
 
 <div class="content">
@@ -829,7 +825,6 @@ SYSTEM CONNECTED
 <h1>Welcome to <span>BRJ EMPIRE</span></h1>
 <p>Here is your platform overview and management center.</p>
 </div>
-
 <button class="refresh-btn" id="refreshBtn">↻ REFRESH</button>
 </div>
 
@@ -852,7 +847,7 @@ SYSTEM CONNECTED
 <div class="stat-icon green">↗</div>
 </div>
 <div class="stat-number green" id="totalDeposits">—</div>
-<div class="stat-bottom">Deposit records</div>
+<div class="stat-bottom">Deposit request records</div>
 </div>
 
 <div class="stat-card">
@@ -879,7 +874,7 @@ SYSTEM CONNECTED
 <div class="stat-icon blue">↙</div>
 </div>
 <div class="stat-number blue" id="totalWithdrawals">—</div>
-<div class="stat-bottom">Withdrawal records</div>
+<div class="stat-bottom">Withdrawal request records</div>
 </div>
 
 <div class="stat-card">
@@ -916,24 +911,20 @@ SYSTEM CONNECTED
 <div class="grid-two">
 
 <div class="panel">
-
 <div class="panel-header">
 <div>
 <div class="panel-title">Platform Analytics</div>
-<div class="panel-subtitle">Verified registration activity</div>
+<div class="panel-subtitle">Verified registration activity · Last 7 days</div>
 </div>
 </div>
-
 <div class="panel-body">
 <div class="chart-box">
 <canvas id="analyticsChart"></canvas>
 </div>
 </div>
-
 </div>
 
 <div class="panel">
-
 <div class="panel-header">
 <div>
 <div class="panel-title">Quick Management</div>
@@ -942,7 +933,6 @@ SYSTEM CONNECTED
 </div>
 
 <div class="panel-body">
-
 <div class="quick-grid">
 
 <a class="quick-action" data-page="members">
@@ -976,7 +966,6 @@ SYSTEM CONNECTED
 </a>
 
 </div>
-
 </div>
 </div>
 
@@ -998,12 +987,11 @@ VIEW ALL →
 </div>
 
 <div class="table-wrap">
-
 <table>
 <thead>
 <tr>
 <th>MEMBER</th>
-<th>EMAIL</th>
+<th>MOBILE</th>
 <th>MEMBER ID</th>
 <th>STATUS</th>
 </tr>
@@ -1015,7 +1003,6 @@ VIEW ALL →
 </tr>
 </tbody>
 </table>
-
 </div>
 </div>
 
@@ -1026,7 +1013,7 @@ VIEW ALL →
 <div class="panel-header">
 <div>
 <div class="panel-title">Recent Deposits</div>
-<div class="panel-subtitle">Latest deposit requests</div>
+<div class="panel-subtitle">Latest wallet deposit requests</div>
 </div>
 
 <a data-page="deposits" style="color:var(--gold);font-size:11px;cursor:pointer">
@@ -1035,12 +1022,11 @@ VIEW ALL →
 </div>
 
 <div class="table-wrap">
-
 <table>
 <thead>
 <tr>
 <th>REQUEST ID</th>
-<th>MEMBER</th>
+<th>MEMBER ID</th>
 <th>AMOUNT</th>
 <th>STATUS</th>
 </tr>
@@ -1052,11 +1038,10 @@ VIEW ALL →
 </tr>
 </tbody>
 </table>
-
 </div>
 </div>
 
-<!-- MEMBERSHIP MANAGEMENT OVERVIEW -->
+<!-- MEMBERSHIP OVERVIEW -->
 
 <section class="membership-section" id="membershipPanel">
 
@@ -1065,7 +1050,6 @@ VIEW ALL →
 <h2>💎 Membership Management</h2>
 <p>Membership purchase overview and latest records.</p>
 </div>
-
 <div class="membership-tag">DATABASE CONNECTED</div>
 </div>
 
@@ -1114,14 +1098,12 @@ VIEW ALL →
 <div class="panel-header">
 <div>
 <div class="panel-title">Recent Membership Purchases</div>
-<div class="panel-subtitle">Latest activated and cancelled membership records</div>
+<div class="panel-subtitle">Latest membership records</div>
 </div>
-
 <span class="membership-tag">LATEST 10</span>
 </div>
 
 <div class="table-wrap">
-
 <table>
 <thead>
 <tr>
@@ -1139,9 +1121,7 @@ VIEW ALL →
 <td colspan="6" class="empty">Loading membership records...</td>
 </tr>
 </tbody>
-
 </table>
-
 </div>
 </div>
 
@@ -1157,14 +1137,16 @@ BRJ EMPIRE © 2026 · ADMIN CONTROL CENTER
 
 <script>
 
-/* =================================
+/* =========================================
    BRJ EMPIRE ADMIN DASHBOARD
-================================= */
+   DATABASE-CONNECTED VERSION
+========================================= */
 
 const DB=window.supabaseClient;
 const $=id=>document.getElementById(id);
 
 let analyticsChart=null;
+let dashboardLoading=false;
 
 /* NOTICE */
 
@@ -1177,10 +1159,18 @@ box.style.display="block";
 
 function clearNotice(){
 $("notice").style.display="none";
+$("notice").textContent="";
 }
 
 function formatNumber(value){
 return Number(value||0).toLocaleString("en-IN");
+}
+
+function formatMoney(value){
+return "₹"+Number(value||0).toLocaleString("en-IN",{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+});
 }
 
 function setStat(id,value){
@@ -1209,6 +1199,34 @@ return String(value??"").replace(/[&<>"']/g,char=>({
 '"':"&quot;",
 "'":"&#39;"
 }[char]));
+}
+
+function statusBadge(status){
+
+const value=String(status||"pending").toLowerCase();
+
+let badge="pending";
+
+if([
+"approved",
+"completed",
+"success",
+"active",
+"paid"
+].includes(value)){
+badge="approved";
+}
+
+if([
+"rejected",
+"failed",
+"cancelled",
+"canceled"
+].includes(value)){
+badge="rejected";
+}
+
+return `<span class="badge ${badge}">${escapeHTML(value.toUpperCase())}</span>`;
 }
 
 /* AUTHENTICATION */
@@ -1265,20 +1283,24 @@ user.email?.split("@")[0]||
 return true;
 }
 
-/* SAFE COUNT QUERY */
+/* SAFE DATABASE COUNT */
 
-async function getCount(table,filters){
+async function getCount(table,filters=[]){
 
 let query=DB.from(table).select("*",{
 count:"exact",
 head:true
 });
 
-if(filters){
 filters.forEach(filter=>{
+
+if(filter.operator==="ilike"){
+query=query.ilike(filter.column,filter.value);
+}else{
 query=query.eq(filter.column,filter.value);
-});
 }
+
+});
 
 const {count,error}=await query;
 
@@ -1287,19 +1309,31 @@ if(error) throw error;
 return count||0;
 }
 
+/* SAFE INDEPENDENT COUNT */
+
+async function safeCount(table,filters=[]){
+
+try{
+return await getCount(table,filters);
+}catch(error){
+console.error("Count error:",table,error);
+return null;
+}
+}
+
 /* RECENT MEMBERS */
 
 async function loadMembers(){
 
+const tbody=$("recentMembers");
+
 const {data,error}=await DB
 .from("profiles")
-.select("*")
+.select("id,full_name,mobile,created_at,account_status")
 .order("created_at",{ascending:false})
 .limit(5);
 
 if(error) throw error;
-
-const tbody=$("recentMembers");
 
 if(!data||data.length===0){
 tbody.innerHTML=
@@ -1318,7 +1352,9 @@ const {data:idData,error:idError}=await DB
 .select("user_id,member_id")
 .in("user_id",userIds);
 
-if(!idError){
+if(idError){
+console.error("Member ID mapping error:",idError);
+}else{
 (idData||[]).forEach(item=>{
 officialIds[item.user_id]=item.member_id;
 });
@@ -1328,20 +1364,22 @@ officialIds[item.user_id]=item.member_id;
 
 tbody.innerHTML=data.map(member=>{
 
-const name=member.full_name||
-member.name||
-"Member";
+const name=member.full_name||"Member";
+const mobile=member.mobile||"—";
+const officialId=officialIds[member.id]||"NOT ASSIGNED";
 
-const email=member.email||"—";
+const accountStatus=String(
+member.account_status||"ACTIVE"
+).toUpperCase();
 
-const officialId=officialIds[member.id]||"—";
+const badge=accountStatus==="ACTIVE"?"approved":"pending";
 
 return `
 <tr>
 <td class="member-cell">${escapeHTML(name)}</td>
-<td class="muted">${escapeHTML(email)}</td>
+<td class="muted">${escapeHTML(mobile)}</td>
 <td class="member-id">${escapeHTML(officialId)}</td>
-<td><span class="badge approved">REGISTERED</span></td>
+<td><span class="badge ${badge}">${escapeHTML(accountStatus)}</span></td>
 </tr>
 `;
 
@@ -1353,15 +1391,15 @@ return `
 
 async function loadDeposits(){
 
+const tbody=$("recentDeposits");
+
 const {data,error}=await DB
 .from("deposit_requests")
-.select("*")
+.select("id,user_id,amount,status,created_at")
 .order("created_at",{ascending:false})
 .limit(5);
 
 if(error) throw error;
-
-const tbody=$("recentDeposits");
 
 if(!data||data.length===0){
 tbody.innerHTML=
@@ -1369,30 +1407,41 @@ tbody.innerHTML=
 return;
 }
 
+const userIds=[...new Set(
+data.map(item=>item.user_id).filter(Boolean)
+)];
+
+let officialIds={};
+
+if(userIds.length){
+
+const {data:idData,error:idError}=await DB
+.from("brj_member_ids")
+.select("user_id,member_id")
+.in("user_id",userIds);
+
+if(idError){
+console.error("Deposit Member ID mapping error:",idError);
+}else{
+(idData||[]).forEach(item=>{
+officialIds[item.user_id]=item.member_id;
+});
+}
+
+}
+
 tbody.innerHTML=data.map(item=>{
 
-const id=item.id||"—";
-
-const amount=item.amount??item.requested_amount??"—";
-
-const status=String(item.status||"pending").toLowerCase();
-
-let badge="pending";
-
-if(["approved","completed","success"].includes(status)){
-badge="approved";
-}
-
-if(["rejected","failed"].includes(status)){
-badge="rejected";
-}
+const id=String(item.id||"—").slice(0,12);
+const memberId=officialIds[item.user_id]||"NOT ASSIGNED";
+const amount=formatMoney(item.amount);
 
 return `
 <tr>
-<td>${escapeHTML(String(id).slice(0,12))}</td>
-<td class="muted">${escapeHTML(item.member_id||"—")}</td>
-<td class="gold">₹${escapeHTML(String(amount))}</td>
-<td><span class="badge ${badge}">${escapeHTML(status.toUpperCase())}</span></td>
+<td>${escapeHTML(id)}</td>
+<td class="member-id">${escapeHTML(memberId)}</td>
+<td class="gold">${escapeHTML(amount)}</td>
+<td>${statusBadge(item.status)}</td>
 </tr>
 `;
 
@@ -1400,7 +1449,7 @@ return `
 
 }
 
-/* ANALYTICS */
+/* REGISTRATION ANALYTICS */
 
 async function loadAnalytics(){
 
@@ -1408,9 +1457,13 @@ const {data,error}=await DB
 .from("profiles")
 .select("created_at")
 .order("created_at",{ascending:false})
-.limit(1000);
+.limit(2000);
 
 if(error) throw error;
+
+if(typeof Chart==="undefined"){
+throw new Error("Chart.js could not load.");
+}
 
 const labels=[];
 const values=[];
@@ -1449,7 +1502,7 @@ analyticsChart=new Chart($("analyticsChart"),{
 type:"line",
 
 data:{
-labels:labels,
+labels,
 datasets:[{
 label:"Registrations",
 data:values,
@@ -1495,8 +1548,6 @@ async function loadMembershipDashboard(){
 
 const tbody=$("recentMemberships");
 
-try{
-
 const {data,error}=await DB
 .from("member_package_purchases")
 .select(`
@@ -1508,18 +1559,21 @@ activated_at,
 expires_at,
 created_at
 `)
-.order("created_at",{ascending:false});
+.order("created_at",{ascending:false})
+.limit(500);
 
 if(error) throw error;
 
 const records=data||[];
 
 const active=records.filter(item=>
-item.purchase_status==="ACTIVE"
+String(item.purchase_status||"").toUpperCase()==="ACTIVE"
 );
 
 const cancelled=records.filter(item=>
-item.purchase_status==="CANCELLED"
+["CANCELLED","CANCELED"].includes(
+String(item.purchase_status||"").toUpperCase()
+)
 );
 
 const investment=records.reduce((total,item)=>{
@@ -1527,18 +1581,9 @@ return total+Number(item.purchase_amount||0);
 },0);
 
 setStat("totalMemberships",formatNumber(records.length));
-
 setStat("activeMemberships",formatNumber(active.length));
-
 setStat("cancelledMemberships",formatNumber(cancelled.length));
-
-setStat(
-"membershipInvestment",
-"₹"+investment.toLocaleString("en-IN",{
-minimumFractionDigits:2,
-maximumFractionDigits:2
-})
-);
+setStat("membershipInvestment",formatMoney(investment));
 
 if(records.length===0){
 
@@ -1550,9 +1595,7 @@ return;
 
 tbody.innerHTML=records.slice(0,10).map(item=>{
 
-const status=String(item.purchase_status||"").toUpperCase();
-
-const badge=status==="ACTIVE"?"approved":"rejected";
+const status=String(item.purchase_status||"UNKNOWN").toUpperCase();
 
 return `
 <tr>
@@ -1566,16 +1609,11 @@ ${escapeHTML(item.package_name||"—")}
 </td>
 
 <td class="gold">
-₹${Number(item.purchase_amount||0).toLocaleString("en-IN",{
-minimumFractionDigits:2,
-maximumFractionDigits:2
-})}
+${escapeHTML(formatMoney(item.purchase_amount))}
 </td>
 
 <td>
-<span class="badge ${badge}">
-${escapeHTML(status||"UNKNOWN")}
-</span>
+${statusBadge(status)}
 </td>
 
 <td class="date-cell">
@@ -1591,34 +1629,13 @@ ${escapeHTML(formatDate(item.expires_at))}
 
 }).join("");
 
-}catch(error){
-
-console.error("Membership dashboard error:",error);
-
-setStat("totalMemberships","ERROR");
-setStat("activeMemberships","ERROR");
-setStat("cancelledMemberships","ERROR");
-setStat("membershipInvestment","ERROR");
-
-tbody.innerHTML=`
-<tr>
-<td colspan="6" class="empty">
-Membership data could not load: ${escapeHTML(error.message)}
-</td>
-</tr>
-`;
-
 }
 
-}
+/* MAIN DASHBOARD STATISTICS */
 
-/* LOAD DASHBOARD */
+async function loadDashboardStats(){
 
-async function loadDashboard(){
-
-clearNotice();
-
-[
+const statIds=[
 "totalMembers",
 "totalDeposits",
 "pendingDeposits",
@@ -1626,9 +1643,31 @@ clearNotice();
 "totalWithdrawals",
 "totalPackages",
 "totalTransfers"
-].forEach(id=>setStat(id,"—"));
+];
 
-try{
+statIds.forEach(id=>setStat(id,"LOADING"));
+
+const results=await Promise.all([
+
+safeCount("profiles"),
+
+safeCount("deposit_requests"),
+
+safeCount("deposit_requests",[
+{column:"status",operator:"ilike",value:"pending"}
+]),
+
+safeCount("withdrawal_requests",[
+{column:"status",operator:"ilike",value:"pending"}
+]),
+
+safeCount("withdrawal_requests"),
+
+safeCount("brj_packages"),
+
+safeCount("brj_p2p_transfers")
+
+]);
 
 const [
 members,
@@ -1638,51 +1677,46 @@ pendingWithdrawals,
 withdrawals,
 packages,
 transfers
-]=await Promise.all([
+]=results;
 
-getCount("profiles"),
+setStat("totalMembers",members===null?"ERROR":formatNumber(members));
+setStat("totalDeposits",deposits===null?"ERROR":formatNumber(deposits));
+setStat("pendingDeposits",pendingDeposits===null?"ERROR":formatNumber(pendingDeposits));
+setStat("pendingWithdrawals",pendingWithdrawals===null?"ERROR":formatNumber(pendingWithdrawals));
+setStat("totalWithdrawals",withdrawals===null?"ERROR":formatNumber(withdrawals));
+setStat("totalPackages",packages===null?"ERROR":formatNumber(packages));
+setStat("totalTransfers",transfers===null?"ERROR":formatNumber(transfers));
 
-getCount("deposit_requests"),
+const hasErrors=results.some(value=>value===null);
 
-getCount("deposit_requests",[
-{column:"status",value:"pending"}
-]),
+$("systemStatus").textContent=hasErrors?"PARTIAL":"ONLINE";
 
-getCount("withdrawal_requests",[
-{column:"status",value:"pending"}
-]),
-
-getCount("withdrawal_requests"),
-
-getCount("packages"),
-
-getCount("p2p_transfers")
-
-]);
-
-setStat("totalMembers",formatNumber(members));
-setStat("totalDeposits",formatNumber(deposits));
-setStat("pendingDeposits",formatNumber(pendingDeposits));
-setStat("pendingWithdrawals",formatNumber(pendingWithdrawals));
-setStat("totalWithdrawals",formatNumber(withdrawals));
-setStat("totalPackages",formatNumber(packages));
-setStat("totalTransfers",formatNumber(transfers));
-
-$("systemStatus").textContent="ONLINE";
-
-}catch(error){
-
-console.error("Main dashboard statistics error:",error);
-
-$("systemStatus").textContent="ERROR";
-
+if(hasErrors){
 showNotice(
-"Some dashboard statistics could not load. "+error.message
+"Some statistics could not load. Check Supabase table permissions and RLS policies. Other available dashboard sections are still loading."
 );
+}
 
 }
 
-const results=await Promise.allSettled([
+/* LOAD ALL DASHBOARD SECTIONS */
+
+async function loadDashboard(){
+
+if(dashboardLoading) return;
+
+dashboardLoading=true;
+
+clearNotice();
+
+$("refreshBtn").disabled=true;
+$("refreshBtn").style.opacity=".6";
+
+try{
+
+await loadDashboardStats();
+
+const sections=await Promise.allSettled([
 
 loadMembers(),
 loadDeposits(),
@@ -1691,13 +1725,36 @@ loadMembershipDashboard()
 
 ]);
 
-results.forEach((result,index)=>{
+const errors=sections
+.filter(result=>result.status==="rejected")
+.map(result=>result.reason?.message||"Unknown error");
 
-if(result.status==="rejected"){
-console.error("Dashboard section error:",index,result.reason);
+if(errors.length){
+
+console.error("Dashboard section errors:",errors);
+
+showNotice(
+"Some dashboard sections could not load: "+errors.join(" | ")
+);
+
 }
 
-});
+}catch(error){
+
+console.error("Dashboard loading error:",error);
+
+$("systemStatus").textContent="ERROR";
+
+showNotice(error.message||"Dashboard could not load.");
+
+}finally{
+
+dashboardLoading=false;
+
+$("refreshBtn").disabled=false;
+$("refreshBtn").style.opacity="1";
+
+}
 
 }
 
@@ -1736,9 +1793,7 @@ $("menuBtn").addEventListener("click",()=>{
 $("sidebar").classList.toggle("open");
 });
 
-/* =================================
-   ADMIN MODULE NAVIGATION
-================================= */
+/* NAVIGATION */
 
 const ADMIN_PAGES={
 
@@ -1750,7 +1805,12 @@ packages:"admin-packages.html",
 referrals:"admin-referrals.html",
 roi:"admin-roi.html",
 membership:"admin-memberships.html",
-transfers:"admin-transfers.html"
+transfers:"admin-transfers.html",
+subadmins:"admin-subadmins.html",
+notifications:"admin-notifications.html",
+reports:"admin-reports.html",
+settings:"admin-settings.html",
+security:"admin-security.html"
 
 };
 
@@ -1764,29 +1824,6 @@ const page=this.dataset.page;
 
 $("sidebar").classList.remove("open");
 
-/* MEMBERSHIP PAGE */
-
-if(page==="membership"){
-window.location.href="admin-memberships.html";
-return;
-}
-
-/* ROI MANAGEMENT PAGE */
-
-if(page==="roi"){
-window.location.href="admin-roi.html";
-return;
-}
-
-/* DASHBOARD HOME */
-
-if(page==="dashboard"){
-window.location.href="admin-dashboard.html";
-return;
-}
-
-/* EXISTING MODULES */
-
 const target=ADMIN_PAGES[page];
 
 if(target){
@@ -1795,9 +1832,7 @@ window.location.href=target;
 
 }else{
 
-showNotice(
-"Module is not available yet: "+page.toUpperCase()
-);
+showNotice("Module is not available: "+page.toUpperCase());
 
 }
 
@@ -1821,7 +1856,9 @@ await loadDashboard();
 
 console.error(error);
 
-showNotice(error.message);
+showNotice(error.message||"Admin dashboard initialization failed.");
+
+$("systemStatus").textContent="ERROR";
 
 }
 
