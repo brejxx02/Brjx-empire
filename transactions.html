@@ -7,6 +7,10 @@
 
 <title>BRJ EMPIRE | Transaction Center</title>
 
+<!-- SUPABASE CDN MUST LOAD FIRST -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- EXISTING BRJ SUPABASE CONFIGURATION -->
 <script src="supabase.js"></script>
 
 <style>
@@ -20,7 +24,6 @@
 :root{
     --bg:#080a10;
     --card:#111722;
-    --card2:#151e2b;
     --gold:#e6bb58;
     --gold2:#ffe29a;
     --text:#f4f5f7;
@@ -36,13 +39,8 @@ body{
     min-height:100vh;
 }
 
-button,input{
-    font:inherit;
-}
-
-button{
-    cursor:pointer;
-}
+button,input{font:inherit}
+button{cursor:pointer}
 
 .app{
     max-width:1100px;
@@ -50,13 +48,10 @@ button{
     padding:22px 18px 50px;
 }
 
-/* HEADER */
-
 .header{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    gap:15px;
     margin-bottom:28px;
 }
 
@@ -76,7 +71,6 @@ button{
     color:#17120a;
     font-size:21px;
     font-weight:1000;
-    box-shadow:0 5px 25px rgba(230,187,88,.2);
 }
 
 .brand h2{
@@ -101,8 +95,6 @@ button{
     font-weight:700;
 }
 
-/* TITLE */
-
 .heading{
     margin-bottom:23px;
 }
@@ -113,17 +105,13 @@ button{
     letter-spacing:-1px;
 }
 
-.heading h1 span{
-    color:var(--gold);
-}
+.heading h1 span{color:var(--gold)}
 
 .heading p{
     color:var(--muted);
     font-size:13px;
     margin-top:8px;
 }
-
-/* MEMBER */
 
 .member-card{
     background:
@@ -150,7 +138,6 @@ button{
     color:var(--gold2);
     font-size:24px;
     font-weight:900;
-    letter-spacing:1px;
 }
 
 .member-name{
@@ -168,8 +155,6 @@ button{
     font-size:10px;
     font-weight:800;
 }
-
-/* SUMMARY */
 
 .summary{
     display:grid;
@@ -203,15 +188,8 @@ button{
     overflow-wrap:anywhere;
 }
 
-.credit-color{
-    color:var(--green);
-}
-
-.debit-color{
-    color:var(--red);
-}
-
-/* FILTER */
+.credit-color{color:var(--green)}
+.debit-color{color:var(--red)}
 
 .section-title{
     display:flex;
@@ -238,9 +216,7 @@ button{
     scrollbar-width:none;
 }
 
-.filters::-webkit-scrollbar{
-    display:none;
-}
+.filters::-webkit-scrollbar{display:none}
 
 .filter-btn{
     flex-shrink:0;
@@ -251,7 +227,6 @@ button{
     border-radius:30px;
     font-size:11px;
     font-weight:750;
-    transition:.2s;
 }
 
 .filter-btn.active{
@@ -259,8 +234,6 @@ button{
     color:#17120a;
     border-color:transparent;
 }
-
-/* SEARCH */
 
 .search-box{
     display:flex;
@@ -289,11 +262,7 @@ button{
     font-size:13px;
 }
 
-.search-box input::placeholder{
-    color:#687487;
-}
-
-/* TRANSACTIONS */
+.search-box input::placeholder{color:#687487}
 
 .transaction-list{
     display:flex;
@@ -306,11 +275,6 @@ button{
     border:1px solid var(--border);
     border-radius:17px;
     padding:16px;
-    transition:.2s;
-}
-
-.transaction:active{
-    transform:scale(.99);
 }
 
 .tx-top{
@@ -375,17 +339,9 @@ button{
     text-align:right;
 }
 
-.tx-amount.plus{
-    color:var(--green);
-}
-
-.tx-amount.minus{
-    color:var(--red);
-}
-
-.tx-amount.neutral{
-    color:var(--gold2);
-}
+.tx-amount.plus{color:var(--green)}
+.tx-amount.minus{color:var(--red)}
+.tx-amount.neutral{color:var(--gold2)}
 
 .tx-bottom{
     display:flex;
@@ -401,6 +357,7 @@ button{
     color:#8490a3;
     font-size:10px;
     overflow-wrap:anywhere;
+    line-height:1.7;
 }
 
 .badge{
@@ -431,8 +388,6 @@ button{
     background:rgba(150,160,180,.12);
     color:#aab4c4;
 }
-
-/* EMPTY */
 
 .empty{
     text-align:center;
@@ -479,8 +434,6 @@ button{
     to{transform:rotate(360deg)}
 }
 
-/* ERROR */
-
 .error-box{
     display:none;
     background:rgba(255,100,124,.08);
@@ -493,8 +446,6 @@ button{
     margin-bottom:15px;
 }
 
-/* FOOTER */
-
 .footer{
     text-align:center;
     padding:35px 10px 10px;
@@ -503,62 +454,23 @@ button{
     letter-spacing:1px;
 }
 
-.footer span{
-    color:var(--gold);
-}
-
-/* RESPONSIVE */
+.footer span{color:var(--gold)}
 
 @media(max-width:600px){
-
-    .app{
-        padding:17px 13px 35px;
-    }
-
-    .heading h1{
-        font-size:25px;
-    }
-
-    .summary{
-        gap:8px;
-    }
-
-    .stat{
-        padding:13px 10px;
-        border-radius:14px;
-    }
-
-    .stat-value{
-        font-size:16px;
-    }
-
-    .stat-label{
-        font-size:9px;
-    }
-
-    .member-card{
-        padding:16px;
-    }
-
-    .member-id{
-        font-size:21px;
-    }
-
-    .verified{
-        font-size:9px;
-        padding:7px 9px;
-    }
-
-    .tx-amount{
-        font-size:14px;
-    }
-
+    .app{padding:17px 13px 35px}
+    .heading h1{font-size:25px}
+    .summary{gap:8px}
+    .stat{padding:13px 10px;border-radius:14px}
+    .stat-value{font-size:16px}
+    .stat-label{font-size:9px}
+    .member-card{padding:16px}
+    .member-id{font-size:21px}
+    .verified{font-size:9px;padding:7px 9px}
+    .tx-amount{font-size:14px}
 }
 
 @media(max-width:360px){
-    .summary{
-        grid-template-columns:1fr 1fr;
-    }
+    .summary{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -567,216 +479,148 @@ button{
 
 <div class="app">
 
-    <header class="header">
-
-        <div class="brand">
-            <div class="logo">B</div>
-
-            <div>
-                <h2>BRJ EMPIRE</h2>
-                <p>MEMBER PORTAL</p>
-            </div>
-        </div>
-
-        <button class="back" onclick="goBack()">
-            ← Back
-        </button>
-
-    </header>
-
-
-    <section class="heading">
-
-        <h1>Transaction <span>Center</span></h1>
-
-        <p>
-            Your complete financial activity in one place.
-        </p>
-
-    </section>
-
-
-    <section class="member-card">
-
+<header class="header">
+    <div class="brand">
+        <div class="logo">B</div>
         <div>
-            <div class="member-label">OFFICIAL MEMBER ID</div>
-
-            <div class="member-id" id="memberId">
-                Loading...
-            </div>
-
-            <div class="member-name" id="memberName">
-                BRJ EMPIRE Member
-            </div>
+            <h2>BRJ EMPIRE</h2>
+            <p>MEMBER PORTAL</p>
         </div>
-
-        <div class="verified" id="accountStatus">
-            ● VERIFYING
-        </div>
-
-    </section>
-
-
-    <section class="summary">
-
-        <div class="stat">
-            <div class="stat-icon">📊</div>
-            <div class="stat-label">TOTAL RECORDS</div>
-            <div class="stat-value" id="totalRecords">0</div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-icon">↗️</div>
-            <div class="stat-label">WALLET CREDIT</div>
-            <div class="stat-value credit-color" id="totalCredit">₹0</div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-icon">↘️</div>
-            <div class="stat-label">WALLET DEBIT</div>
-            <div class="stat-value debit-color" id="totalDebit">₹0</div>
-        </div>
-
-    </section>
-
-
-    <div class="section-title">
-
-        <h2>Activity History</h2>
-
-        <span id="resultCount">0 records</span>
-
     </div>
 
+    <button class="back" onclick="goBack()">← Back</button>
+</header>
 
-    <div class="filters" id="filters">
+<section class="heading">
+    <h1>Transaction <span>Center</span></h1>
+    <p>Your complete financial activity in one place.</p>
+</section>
 
-        <button class="filter-btn active" data-filter="all">
-            All
-        </button>
+<section class="member-card">
+    <div>
+        <div class="member-label">OFFICIAL MEMBER ID</div>
+        <div class="member-id" id="memberId">Loading...</div>
+        <div class="member-name" id="memberName">BRJ EMPIRE Member</div>
+    </div>
+    <div class="verified" id="accountStatus">● VERIFYING</div>
+</section>
 
-        <button class="filter-btn" data-filter="deposit">
-            Deposits
-        </button>
+<section class="summary">
 
-        <button class="filter-btn" data-filter="withdrawal">
-            Withdrawals
-        </button>
-
-        <button class="filter-btn" data-filter="p2p">
-            P2P
-        </button>
-
-        <button class="filter-btn" data-filter="roi">
-            ROI
-        </button>
-
-        <button class="filter-btn" data-filter="package">
-            Packages
-        </button>
-
-        <button class="filter-btn" data-filter="credit">
-            Credit
-        </button>
-
-        <button class="filter-btn" data-filter="debit">
-            Debit
-        </button>
-
+    <div class="stat">
+        <div class="stat-icon">📊</div>
+        <div class="stat-label">TOTAL RECORDS</div>
+        <div class="stat-value" id="totalRecords">0</div>
     </div>
 
-
-    <div class="search-box">
-
-        <span>⌕</span>
-
-        <input
-            type="search"
-            id="searchInput"
-            placeholder="Search amount, ID, description..."
-        >
-
+    <div class="stat">
+        <div class="stat-icon">↗️</div>
+        <div class="stat-label">WALLET CREDIT</div>
+        <div class="stat-value credit-color" id="totalCredit">₹0</div>
     </div>
 
-
-    <div class="error-box" id="errorBox"></div>
-
-
-    <div id="transactionList" class="transaction-list">
-
-        <div class="loader">
-            <div class="spinner"></div>
-            Loading transactions...
-        </div>
-
+    <div class="stat">
+        <div class="stat-icon">↘️</div>
+        <div class="stat-label">WALLET DEBIT</div>
+        <div class="stat-value debit-color" id="totalDebit">₹0</div>
     </div>
 
+</section>
 
-    <footer class="footer">
-        BRJ EMPIRE <span>◆</span> PREMIUM TRANSACTION CENTER
-    </footer>
+<div class="section-title">
+    <h2>Activity History</h2>
+    <span id="resultCount">0 records</span>
+</div>
+
+<div class="filters" id="filters">
+
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="deposit">Deposits</button>
+    <button class="filter-btn" data-filter="withdrawal">Withdrawals</button>
+    <button class="filter-btn" data-filter="p2p">P2P</button>
+    <button class="filter-btn" data-filter="roi">ROI</button>
+    <button class="filter-btn" data-filter="package">Packages</button>
+    <button class="filter-btn" data-filter="credit">Credit</button>
+    <button class="filter-btn" data-filter="debit">Debit</button>
 
 </div>
 
+<div class="search-box">
+    <span>⌕</span>
+    <input type="search" id="searchInput"
+    placeholder="Search amount, ID, description...">
+</div>
+
+<div class="error-box" id="errorBox"></div>
+
+<div id="transactionList" class="transaction-list">
+    <div class="loader">
+        <div class="spinner"></div>
+        Loading transactions...
+    </div>
+</div>
+
+<footer class="footer">
+    BRJ EMPIRE <span>◆</span> PREMIUM TRANSACTION CENTER
+</footer>
+
+</div>
 
 <script>
 
-"use strict";
+/* ==================================
+   BRJ EMPIRE DATABASE CONNECTION
+================================== */
 
-/* =====================================
-   BRJ EMPIRE TRANSACTION CENTER
-===================================== */
+/*
+  Use the existing initialized client.
+  Do not create another Supabase client here.
+*/
 
-const supabaseClient =
+const brjClient =
     window.brjSupabase ||
     window.supabaseClient;
 
-let currentUser = null;
-let memberId = null;
+let currentUser=null;
+let memberId=null;
+let allTransactions=[];
+let activeFilter="all";
 
-let allTransactions = [];
-let activeFilter = "all";
+const $=id=>document.getElementById(id);
 
 
-const $ = id => document.getElementById(id);
-
+/* ==================================
+   BASIC FUNCTIONS
+================================== */
 
 function money(value){
 
-    return "₹" + Number(value || 0).toLocaleString(
-        "en-IN",
-        {
-            minimumFractionDigits:2,
-            maximumFractionDigits:2
-        }
-    );
+    return "₹"+Number(value||0).toLocaleString("en-IN",{
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+    });
 
 }
-
 
 function safe(value){
 
-    return String(value ?? "").replace(
-        /[&<>"']/g,
-        char => ({
-            "&":"&amp;",
-            "<":"&lt;",
-            ">":"&gt;",
-            '"':"&quot;",
-            "'":"&#039;"
-        })[char]
-    );
+    return String(value??"").replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
 
 }
 
-
 function dateFormat(value){
 
-    if(!value) return "Date unavailable";
+    if(!value)return "Date unavailable";
 
-    const date = new Date(value);
+    const date=new Date(value);
 
-    if(isNaN(date.getTime())) return "Date unavailable";
+    if(isNaN(date.getTime()))return "Date unavailable";
 
     return date.toLocaleString("en-IN",{
         day:"2-digit",
@@ -788,82 +632,39 @@ function dateFormat(value){
 
 }
 
-
 function badgeClass(status){
 
-    const s = String(status || "").toLowerCase();
+    const s=String(status||"").toLowerCase();
 
-    if([
-        "approved",
-        "success",
-        "completed",
-        "active",
-        "claimed"
-    ].includes(s)) return "success";
+    if(["approved","success","completed","active","claimed"].includes(s))
+        return "success";
 
-    if([
-        "pending",
-        "processing"
-    ].includes(s)) return "pending";
+    if(["pending","processing"].includes(s))
+        return "pending";
 
-    if([
-        "rejected",
-        "failed",
-        "cancelled",
-        "declined"
-    ].includes(s)) return "failed";
+    if(["rejected","failed","cancelled","declined"].includes(s))
+        return "failed";
 
     return "neutral";
 
 }
 
-
 function showError(message){
 
-    const box = $("errorBox");
+    const box=$("errorBox");
 
-    box.style.display = "block";
+    box.style.display="block";
 
-    box.textContent = message;
+    box.textContent=message;
 
 }
-
 
 function goBack(){
 
-    if(window.history.length > 1){
-        history.back();
-    }else{
-        location.href = "dashboard.html";
-    }
+    if(history.length>1)history.back();
+    else location.href="dashboard.html";
 
 }
-
-
-/* =====================================
-   DATABASE QUERY
-===================================== */
-
-async function getRows(table, userColumn="user_id"){
-
-    const {data,error} = await supabaseClient
-        .from(table)
-        .select("*")
-        .eq(userColumn,currentUser.id)
-        .order("created_at",{ascending:false});
-
-    if(error){
-        throw new Error(table + ": " + error.message);
-    }
-
-    return data || [];
-
-}
-
-
-/* =====================================
-   ADD TRANSACTION
-===================================== */
 
 function addTransaction(data){
 
@@ -872,42 +673,94 @@ function addTransaction(data){
 }
 
 
-/* =====================================
-   LOAD MEMBER ID
-===================================== */
+/* ==================================
+   AUTHENTICATION
+================================== */
+
+async function checkLogin(){
+
+    if(!brjClient){
+
+        throw new Error(
+            "BRJ Supabase client initialize nahi hua. Check supabase.js and CDN loading."
+        );
+
+    }
+
+    const {data,error}=await brjClient.auth.getUser();
+
+    if(error)throw error;
+
+    if(!data.user){
+
+        location.href="index.html";
+
+        return false;
+
+    }
+
+    currentUser=data.user;
+
+    return true;
+
+}
+
+
+/* ==================================
+   OFFICIAL MEMBER ID
+================================== */
 
 async function loadMember(){
 
-    const {data,error} = await supabaseClient
+    const {data,error}=await brjClient
         .from("brj_member_ids")
         .select("member_id")
         .eq("user_id",currentUser.id)
         .maybeSingle();
 
-    if(error){
-        throw new Error("Member ID: " + error.message);
-    }
+    if(error)throw error;
 
     if(!data){
+
         throw new Error("Official Member ID not assigned.");
+
     }
 
-    memberId = data.member_id;
+    memberId=data.member_id;
 
-    $("memberId").textContent = memberId;
+    $("memberId").textContent=memberId;
 
-    $("accountStatus").textContent = "● VERIFIED";
+    $("accountStatus").textContent="● VERIFIED";
 
 }
 
 
-/* =====================================
-   LOAD DEPOSITS + PACKAGES
-===================================== */
+/* ==================================
+   DATABASE READ
+================================== */
+
+async function getRows(table){
+
+    const {data,error}=await brjClient
+        .from(table)
+        .select("*")
+        .eq("user_id",currentUser.id)
+        .order("created_at",{ascending:false});
+
+    if(error)throw new Error(table+": "+error.message);
+
+    return data||[];
+
+}
+
+
+/* ==================================
+   DEPOSITS + PACKAGES
+================================== */
 
 async function loadDepositsAndPackages(){
 
-    const [deposits,packages] = await Promise.all([
+    const [deposits,packages]=await Promise.all([
 
         getRows("payment_requests"),
 
@@ -915,36 +768,27 @@ async function loadDepositsAndPackages(){
 
     ]);
 
-
-    const linkedDepositIds = new Set(
+    const linkedDepositIds=new Set(
         packages
-        .map(p => p.payment_request_id)
+        .map(p=>p.payment_request_id)
         .filter(Boolean)
     );
 
 
-    /* PACKAGE PURCHASES */
+    /* PACKAGE HISTORY */
 
     packages.forEach(p=>{
 
         addTransaction({
 
             id:p.id,
-
             type:"package",
-
-            title:(p.package_name || "Package") + " Package Purchase",
-
+            title:(p.package_name||"Package")+" Package Purchase",
             amount:p.purchase_amount,
-
             status:p.purchase_status,
-
             reference:p.payment_request_id,
-
-            date:p.activated_at || p.created_at,
-
-            description:p.package_name || "Package purchase",
-
+            date:p.activated_at||p.created_at,
+            description:p.package_name||"Package purchase",
             direction:"neutral"
 
         });
@@ -952,32 +796,22 @@ async function loadDepositsAndPackages(){
     });
 
 
-    /* STANDALONE DEPOSITS */
+    /* ONLY UNLINKED DEPOSITS */
 
     deposits.forEach(d=>{
 
-        if(linkedDepositIds.has(d.id)){
-            return;
-        }
+        if(linkedDepositIds.has(d.id))return;
 
         addTransaction({
 
             id:d.id,
-
             type:"deposit",
-
             title:"Deposit",
-
             amount:d.amount,
-
             status:d.status,
-
             reference:d.utr_number,
-
             date:d.created_at,
-
             description:"Deposit request",
-
             direction:"plus"
 
         });
@@ -987,38 +821,30 @@ async function loadDepositsAndPackages(){
 }
 
 
-/* =====================================
-   LOAD WALLET LEDGER
-===================================== */
+/* ==================================
+   WALLET LEDGER
+================================== */
 
 async function loadWallet(){
 
-    const rows = await getRows("wallet_ledger");
+    const rows=await getRows("wallet_ledger");
 
     rows.forEach(row=>{
 
-        const isCredit =
-            String(row.entry_type).toLowerCase() === "credit";
+        const isCredit=
+            String(row.entry_type).toLowerCase()==="credit";
 
         addTransaction({
 
             id:row.id,
-
-            type:isCredit ? "credit" : "debit",
-
-            title:isCredit ? "Wallet Credit" : "Wallet Debit",
-
+            type:isCredit?"credit":"debit",
+            title:isCredit?"Wallet Credit":"Wallet Debit",
             amount:row.amount,
-
             status:"COMPLETED",
-
-            reference:row.adjustment_id || row.transfer_id,
-
+            reference:row.adjustment_id||row.transfer_id||row.id,
             date:row.created_at,
-
-            description:row.description || "Wallet transaction",
-
-            direction:isCredit ? "plus" : "minus"
+            description:row.description||"Wallet transaction",
+            direction:isCredit?"plus":"minus"
 
         });
 
@@ -1027,34 +853,26 @@ async function loadWallet(){
 }
 
 
-/* =====================================
-   LOAD WITHDRAWALS
-===================================== */
+/* ==================================
+   WITHDRAWALS
+================================== */
 
 async function loadWithdrawals(){
 
-    const rows = await getRows("withdrawal_requests");
+    const rows=await getRows("withdrawal_requests");
 
     rows.forEach(row=>{
 
         addTransaction({
 
             id:row.id,
-
             type:"withdrawal",
-
             title:"Withdrawal Request",
-
             amount:row.amount,
-
             status:row.status,
-
             reference:row.id,
-
             date:row.created_at,
-
-            description:row.payout_method || "Withdrawal",
-
+            description:row.payout_method||"Withdrawal",
             direction:"minus"
 
         });
@@ -1064,53 +882,40 @@ async function loadWithdrawals(){
 }
 
 
-/* =====================================
-   LOAD P2P
-===================================== */
+/* ==================================
+   P2P TRANSFERS
+================================== */
 
 async function loadP2P(){
 
-    const {data,error} = await supabaseClient
+    const {data,error}=await brjClient
         .from("brj_p2p_transfers")
         .select("*")
         .or(
-            "sender_user_id.eq." + currentUser.id +
-            ",receiver_user_id.eq." + currentUser.id
+            "sender_user_id.eq."+currentUser.id+
+            ",receiver_user_id.eq."+currentUser.id
         )
         .order("created_at",{ascending:false});
 
-    if(error){
-        throw new Error("P2P: " + error.message);
-    }
+    if(error)throw new Error("P2P: "+error.message);
 
-    (data || []).forEach(row=>{
+    (data||[]).forEach(row=>{
 
-        const sent = row.sender_user_id === currentUser.id;
-
-        const amount = Number(row.amount || 0);
+        const sent=row.sender_user_id===currentUser.id;
 
         addTransaction({
 
             id:row.id,
-
             type:"p2p",
-
-            title:sent ? "P2P Transfer Sent" : "P2P Transfer Received",
-
-            amount:amount,
-
+            title:sent?"P2P Transfer Sent":"P2P Transfer Received",
+            amount:row.amount,
             status:row.status,
-
             reference:row.id,
-
             date:row.created_at,
-
-            description:
-                sent
-                ? "To Member #" + row.receiver_member_id
-                : "From Member #" + row.sender_member_id,
-
-            direction:sent ? "minus" : "plus"
+            description:sent
+                ?"To Member #"+row.receiver_member_id
+                :"From Member #"+row.sender_member_id,
+            direction:sent?"minus":"plus"
 
         });
 
@@ -1119,34 +924,26 @@ async function loadP2P(){
 }
 
 
-/* =====================================
-   LOAD ROI
-===================================== */
+/* ==================================
+   ROI HISTORY
+================================== */
 
 async function loadROI(){
 
-    const rows = await getRows("brj_roi_claims");
+    const rows=await getRows("brj_roi_claims");
 
     rows.forEach(row=>{
 
         addTransaction({
 
             id:row.id,
-
             type:"roi",
-
             title:"ROI Reward",
-
             amount:row.amount,
-
             status:"CLAIMED",
-
             reference:row.purchase_id,
-
             date:row.created_at,
-
             description:"Package ROI reward",
-
             direction:"plus"
 
         });
@@ -1156,63 +953,47 @@ async function loadROI(){
 }
 
 
-/* =====================================
+/* ==================================
    GENERIC TRANSACTIONS
-===================================== */
+================================== */
 
 async function loadGenericTransactions(){
 
-    const rows = await getRows("transactions");
+    const rows=await getRows("transactions");
 
     rows.forEach(row=>{
 
-        const ref = String(row.reference_number || "");
+        const ref=String(row.reference_number||"");
 
-        /*
-          Exact reference matches are suppressed
-          to avoid obvious cross-table duplicates.
-        */
+        const duplicate=allTransactions.some(t=>{
 
-        const alreadyExists = allTransactions.some(t=>{
-
-            return (
-                String(t.id) === ref ||
-                String(t.reference || "") === ref
-            );
+            return String(t.id)===ref ||
+                   String(t.reference||"")===ref;
 
         });
 
-        if(alreadyExists) return;
+        if(duplicate)return;
 
-        const type = String(
-            row.transaction_type || ""
-        ).toLowerCase();
+        const type=String(row.transaction_type||"").toLowerCase();
 
-        const direction =
-            ["credit","deposit","roi","received"].includes(type)
-            ? "plus"
-            : ["debit","withdrawal","sent"].includes(type)
-            ? "minus"
-            : "neutral";
+        let direction="neutral";
+
+        if(["credit","deposit","roi","received"].includes(type))
+            direction="plus";
+
+        if(["debit","withdrawal","sent"].includes(type))
+            direction="minus";
 
         addTransaction({
 
             id:row.id,
-
             type:"generic",
-
-            title:row.transaction_type || "Transaction",
-
+            title:row.transaction_type||"Transaction",
             amount:row.amount,
-
             status:row.status,
-
-            reference:row.reference_number || row.id,
-
+            reference:row.reference_number||row.id,
             date:row.created_at,
-
-            description:row.description || row.payment_method || "Transaction",
-
+            description:row.description||row.payment_method||"Transaction",
             direction:direction
 
         });
@@ -1222,215 +1003,83 @@ async function loadGenericTransactions(){
 }
 
 
-/* =====================================
-   LOAD EVERYTHING
-===================================== */
-
-async function loadAllTransactions(){
-
-    if(!supabaseClient){
-
-        throw new Error(
-            "Supabase client not found. Check supabase.js."
-        );
-
-    }
-
-
-    const {data,error} = await supabaseClient.auth.getUser();
-
-    if(error || !data.user){
-
-        location.href = "index.html";
-
-        return;
-
-    }
-
-
-    currentUser = data.user;
-
-
-    await loadMember();
-
-
-    const modules = [
-
-        loadDepositsAndPackages(),
-
-        loadWallet(),
-
-        loadWithdrawals(),
-
-        loadP2P(),
-
-        loadROI()
-
-    ];
-
-
-    const results = await Promise.allSettled(modules);
-
-    const failedModules = results.filter(
-        r => r.status === "rejected"
-    );
-
-
-    /*
-      Do not hide database errors.
-      A failed module is reported explicitly.
-    */
-
-    failedModules.forEach(r=>{
-
-        console.error(r.reason);
-
-        showError(
-            "Some history modules could not load: " +
-            r.reason.message
-        );
-
-    });
-
-
-    /*
-      Generic transactions are loaded after
-      primary sources for duplicate checking.
-    */
-
-    try{
-
-        await loadGenericTransactions();
-
-    }catch(error){
-
-        console.error(error);
-
-        showError(
-            "Generic transactions: " + error.message
-        );
-
-    }
-
-
-    allTransactions.sort((a,b)=>{
-
-        return new Date(b.date) - new Date(a.date);
-
-    });
-
-
-    renderSummary();
-
-    renderTransactions();
-
-}
-
-
-/* =====================================
+/* ==================================
    SUMMARY
-===================================== */
+================================== */
 
 function renderSummary(){
 
-    const credits = allTransactions
+    const credits=allTransactions
         .filter(t=>t.type==="credit")
-        .reduce((sum,t)=>sum+Number(t.amount || 0),0);
+        .reduce((sum,t)=>sum+Number(t.amount||0),0);
 
-    const debits = allTransactions
+    const debits=allTransactions
         .filter(t=>t.type==="debit")
-        .reduce((sum,t)=>sum+Number(t.amount || 0),0);
+        .reduce((sum,t)=>sum+Number(t.amount||0),0);
 
+    $("totalRecords").textContent=allTransactions.length;
 
-    $("totalRecords").textContent =
-        allTransactions.length;
+    $("totalCredit").textContent=money(credits);
 
-    $("totalCredit").textContent =
-        money(credits);
-
-    $("totalDebit").textContent =
-        money(debits);
+    $("totalDebit").textContent=money(debits);
 
 }
 
 
-/* =====================================
-   FILTERS
-===================================== */
+/* ==================================
+   FILTER
+================================== */
 
 function matchesFilter(t){
 
-    if(activeFilter==="all") return true;
-
-    if(activeFilter==="credit"){
-        return t.type==="credit";
-    }
-
-    if(activeFilter==="debit"){
-        return t.type==="debit";
-    }
+    if(activeFilter==="all")return true;
 
     return t.type===activeFilter;
 
 }
 
 
+/* ==================================
+   RENDER TRANSACTIONS
+================================== */
+
 function renderTransactions(){
 
-    const search = $("searchInput")
-        .value
-        .trim()
-        .toLowerCase();
+    const search=$("searchInput")
+        .value.trim().toLowerCase();
 
+    const filtered=allTransactions.filter(t=>{
 
-    const filtered = allTransactions.filter(t=>{
+        if(!matchesFilter(t))return false;
 
-        if(!matchesFilter(t)) return false;
-
-        const text = [
-
+        const text=[
             t.title,
-
             t.description,
-
             t.reference,
-
             t.amount,
-
             t.status,
-
             t.id
-
         ].join(" ").toLowerCase();
-
 
         return text.includes(search);
 
     });
 
+    $("resultCount").textContent=filtered.length+" records";
 
-    $("resultCount").textContent =
-        filtered.length + " records";
-
-
-    const list = $("transactionList");
-
+    const list=$("transactionList");
 
     if(!filtered.length){
 
-        list.innerHTML = `
+        list.innerHTML=`
 
             <div class="empty">
-
                 <div class="empty-icon">📂</div>
-
                 <h3>No Transactions Found</h3>
-
                 <p>
                     There are no records in this category.
                     Your new transactions will appear here.
                 </p>
-
             </div>
 
         `;
@@ -1439,46 +1088,28 @@ function renderTransactions(){
 
     }
 
+    const icons={
+        deposit:"↓",
+        withdrawal:"↑",
+        p2p:"⇄",
+        roi:"◆",
+        package:"♛",
+        credit:"+",
+        debit:"−",
+        generic:"↔"
+    };
 
-    list.innerHTML = filtered.map(t=>{
+    list.innerHTML=filtered.map(t=>{
 
-        const icons = {
+        const amountClass=
+            t.direction==="plus"?"plus":
+            t.direction==="minus"?"minus":"neutral";
 
-            deposit:"↓",
+        const sign=
+            t.direction==="plus"?"+":
+            t.direction==="minus"?"−":"";
 
-            withdrawal:"↑",
-
-            p2p:"⇄",
-
-            roi:"◆",
-
-            package:"♛",
-
-            credit:"+",
-
-            debit:"−",
-
-            generic:"↔"
-
-        };
-
-
-        const amountClass =
-            t.direction==="plus" ? "plus" :
-            t.direction==="minus" ? "minus" :
-            "neutral";
-
-
-        const sign =
-            t.direction==="plus" ? "+" :
-            t.direction==="minus" ? "−" :
-            "";
-
-
-        const reference = t.reference
-            ? String(t.reference)
-            : String(t.id);
-
+        const reference=t.reference||t.id;
 
         return `
 
@@ -1489,9 +1120,7 @@ function renderTransactions(){
                     <div class="tx-left">
 
                         <div class="tx-icon ${safe(t.type)}">
-
-                            ${icons[t.type] || "↔"}
-
+                            ${icons[t.type]||"↔"}
                         </div>
 
                         <div>
@@ -1508,21 +1137,17 @@ function renderTransactions(){
 
                     </div>
 
-
                     <div class="tx-amount ${amountClass}">
-
                         ${sign}${money(t.amount)}
-
                     </div>
 
                 </div>
-
 
                 <div class="tx-bottom">
 
                     <div class="tx-reference">
 
-                        ${safe(t.description || "Transaction")}
+                        ${safe(t.description)}
 
                         <br>
 
@@ -1530,11 +1155,8 @@ function renderTransactions(){
 
                     </div>
 
-
                     <div class="badge ${badgeClass(t.status)}">
-
-                        ${safe(t.status || "RECORDED")}
-
+                        ${safe(t.status||"RECORDED")}
                     </div>
 
                 </div>
@@ -1548,24 +1170,90 @@ function renderTransactions(){
 }
 
 
-/* =====================================
-   EVENTS
-===================================== */
+/* ==================================
+   LOAD ALL DATA
+================================== */
+
+async function loadAllTransactions(){
+
+    allTransactions=[];
+
+    $("transactionList").innerHTML=`
+        <div class="loader">
+            <div class="spinner"></div>
+            Loading transactions...
+        </div>
+    `;
+
+    await loadMember();
+
+    const modules=[
+
+        {name:"Deposits & Packages",run:loadDepositsAndPackages},
+        {name:"Wallet Ledger",run:loadWallet},
+        {name:"Withdrawals",run:loadWithdrawals},
+        {name:"P2P Transfers",run:loadP2P},
+        {name:"ROI History",run:loadROI},
+        {name:"Generic Transactions",run:loadGenericTransactions}
+
+    ];
+
+    const errors=[];
+
+    for(const module of modules){
+
+        try{
+
+            await module.run();
+
+        }catch(error){
+
+            console.error(module.name,error);
+
+            errors.push(module.name+": "+error.message);
+
+        }
+
+    }
+
+    allTransactions.sort((a,b)=>{
+
+        return new Date(b.date)-new Date(a.date);
+
+    });
+
+    renderSummary();
+
+    renderTransactions();
+
+    if(errors.length){
+
+        showError(
+            "Some modules could not load:\n"+
+            errors.join("\n")
+        );
+
+    }
+
+}
+
+
+/* ==================================
+   FILTER EVENTS
+================================== */
 
 $("filters").addEventListener("click",event=>{
 
-    const button = event.target.closest(".filter-btn");
+    const button=event.target.closest(".filter-btn");
 
-    if(!button) return;
-
+    if(!button)return;
 
     document.querySelectorAll(".filter-btn")
         .forEach(b=>b.classList.remove("active"));
 
-
     button.classList.add("active");
 
-    activeFilter = button.dataset.filter;
+    activeFilter=button.dataset.filter;
 
     renderTransactions();
 
@@ -1578,31 +1266,45 @@ $("searchInput").addEventListener(
 );
 
 
-/* =====================================
-   INITIALIZE
-===================================== */
+/* ==================================
+   START APPLICATION
+================================== */
 
-loadAllTransactions().catch(error=>{
+async function initialize(){
 
-    console.error(error);
+    try{
 
-    $("transactionList").innerHTML = `
+        const loggedIn=await checkLogin();
 
-        <div class="empty">
+        if(!loggedIn)return;
 
-            <div class="empty-icon">⚠️</div>
+        await loadAllTransactions();
 
-            <h3>Unable to Load History</h3>
+    }catch(error){
 
-            <p>${safe(error.message)}</p>
+        console.error("BRJ Transaction Center:",error);
 
-        </div>
+        $("transactionList").innerHTML=`
 
-    `;
+            <div class="empty">
 
-    showError(error.message);
+                <div class="empty-icon">⚠️</div>
 
-});
+                <h3>Unable to Load History</h3>
+
+                <p>${safe(error.message)}</p>
+
+            </div>
+
+        `;
+
+        showError(error.message);
+
+    }
+
+}
+
+initialize();
 
 </script>
 
