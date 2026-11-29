@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -8,1028 +7,912 @@
 <title>BRJ EMPIRE | ROI Command Center</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 <script src="supabase.js"></script>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 :root{
---bg:#080a10;--panel:#111823;--panel2:#151f2d;
---gold:#e6bb58;--light:#ffe29a;--text:#f5f6f8;
---muted:#8994a6;--border:#263244;
---green:#4cda9a;--red:#ff6d78;--blue:#66aaff;
+ --bg:#07090e;
+ --panel:#10141d;
+ --panel2:#151b26;
+ --gold:#e6bb58;
+ --gold2:#ffe7a3;
+ --muted:#8993a5;
+ --white:#f7f8fb;
+ --green:#36d399;
+ --red:#ff647c;
+ --blue:#6ca8ff;
+ --border:rgba(230,187,88,.15);
+ --shadow:0 20px 60px rgba(0,0,0,.35);
 }
-body{background:radial-gradient(ellipse at top,#172233 0%,#080a10 55%);color:var(--text);min-height:100vh}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:
+ radial-gradient(ellipse at 15% -10%,rgba(230,187,88,.12),transparent 35%),
+ radial-gradient(ellipse at 100% 20%,rgba(67,105,170,.08),transparent 30%),
+ var(--bg);
+ color:var(--white);
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ min-height:100vh;
+}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.app{max-width:1600px;margin:auto;padding:22px}
 .topbar{
-min-height:76px;background:#0b111aee;border-bottom:1px solid var(--border);
-display:flex;align-items:center;justify-content:space-between;
-padding:14px 25px;gap:15px;position:sticky;top:0;z-index:50;
-backdrop-filter:blur(16px)
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;flex-wrap:wrap;margin-bottom:25px;
+ padding:18px 20px;border:1px solid var(--border);
+ border-radius:20px;background:rgba(16,20,29,.88);
+ backdrop-filter:blur(20px);box-shadow:var(--shadow);
 }
-.brand{font-size:19px;font-weight:950;letter-spacing:1px}
-.brand span{color:var(--gold)}
-.subtitle{font-size:9px;color:var(--muted);margin-top:5px;letter-spacing:1.5px}
-.top-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-mark{
+ width:48px;height:48px;border-radius:15px;
+ display:grid;place-items:center;
+ color:#17120a;font-weight:1000;font-size:21px;
+ background:linear-gradient(145deg,var(--gold2),#b98224);
+ box-shadow:0 5px 25px rgba(230,187,88,.22);
+}
+.brand-title{font-weight:900;letter-spacing:1.7px;font-size:17px}
+.brand-sub{font-size:10px;color:var(--gold);letter-spacing:2.5px;margin-top:4px}
+.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.status-pill{
+ display:flex;align-items:center;gap:8px;padding:10px 13px;
+ background:rgba(54,211,153,.08);border:1px solid rgba(54,211,153,.2);
+ border-radius:30px;color:var(--green);font-size:11px;font-weight:800;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
 .btn{
-border:1px solid #e6bb5840;border-radius:9px;padding:11px 14px;
-background:#e6bb5810;color:var(--gold);font-size:10px;font-weight:900;
-text-decoration:none;white-space:nowrap
+ border:1px solid var(--border);background:var(--panel2);
+ color:var(--white);padding:11px 15px;border-radius:11px;
+ font-size:12px;font-weight:800;transition:.2s;
 }
-.btn.primary{background:linear-gradient(120deg,#d7a83f,#ffe29a);color:#17130a;border:0}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.container{max-width:1550px;margin:auto;padding:25px}
-.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
-.heading h1{font-size:27px;font-weight:950}
-.heading h1 span{color:var(--gold)}
-.heading p{font-size:11px;color:var(--muted);margin-top:7px}
-.mode{padding:10px 13px;border:1px solid #e6bb5840;background:#e6bb5810;color:var(--gold);border-radius:9px;font-size:9px;font-weight:900;letter-spacing:1px}
-.notice{padding:14px 16px;border-radius:11px;background:#e6bb580c;border:1px solid #e6bb5830;color:#e9cc85;font-size:10px;line-height:1.8;margin-bottom:20px}
-.notice strong{color:var(--light)}
-#message{display:none;padding:13px;margin-bottom:17px;border-radius:9px;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
-#message.error{display:block;background:#ff6d7812;border:1px solid #ff6d7840;color:#ff929a}
-#message.success{display:block;background:#4cda9a12;border:1px solid #4cda9a40;color:var(--green)}
-.loading-line{font-size:10px;color:var(--gold);margin-bottom:14px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.btn:hover{transform:translateY(-2px);border-color:var(--gold);color:var(--gold2)}
+.btn-gold{
+ color:#1b1508;border:0;
+ background:linear-gradient(135deg,var(--gold2),#c99437);
+ box-shadow:0 5px 20px rgba(230,187,88,.15);
+}
+.btn-gold:hover{color:#090909;filter:brightness(1.08)}
+.btn-danger{border-color:rgba(255,100,124,.3);color:var(--red)}
+.hero{
+ position:relative;overflow:hidden;padding:28px;
+ border:1px solid var(--border);border-radius:23px;
+ background:linear-gradient(120deg,rgba(230,187,88,.11),rgba(16,20,29,.96) 48%,rgba(20,31,48,.8));
+ box-shadow:var(--shadow);margin-bottom:22px;
+}
+.hero:after{
+ content:"";position:absolute;width:300px;height:300px;
+ right:-100px;top:-150px;border-radius:50%;
+ border:1px solid rgba(230,187,88,.18);
+ box-shadow:0 0 0 25px rgba(230,187,88,.025),0 0 0 55px rgba(230,187,88,.02);
+}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:3px;font-weight:900}
+.hero h1{font-size:clamp(25px,4vw,39px);margin:11px 0 8px;letter-spacing:-1px}
+.hero h1 span{color:var(--gold2)}
+.hero p{font-size:13px;color:#aab2c0;max-width:620px;line-height:1.7}
+.hero-bottom{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.tag{
+ padding:8px 11px;border-radius:9px;font-size:10px;font-weight:800;
+ color:var(--gold2);background:rgba(230,187,88,.08);
+ border:1px solid var(--border);
+}
+.section-head{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;flex-wrap:wrap;margin:27px 2px 14px;
+}
+.section-head h2{font-size:16px;letter-spacing:.3px}
+.section-head p{font-size:11px;color:var(--muted);margin-top:5px}
+.section-label{font-size:10px;color:var(--gold);letter-spacing:2px;font-weight:900}
+.stats{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
+}
 .card{
-background:linear-gradient(145deg,#151f2d,#0e141e);
-border:1px solid var(--border);border-radius:15px;padding:19px;min-width:0;
-box-shadow:0 10px 30px #0002
+ background:linear-gradient(145deg,rgba(21,27,38,.96),rgba(13,17,25,.98));
+ border:1px solid var(--border);border-radius:18px;
+ padding:19px;box-shadow:0 12px 35px rgba(0,0,0,.2);
+ min-width:0;transition:.25s;
 }
-.stat-label{font-size:9px;font-weight:900;color:var(--muted);letter-spacing:.8px}
-.stat-value{font-size:26px;font-weight:950;margin-top:14px;overflow-wrap:anywhere}
-.stat-note{font-size:9px;color:var(--muted);margin-top:7px}
-.gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}
-.section{margin-top:28px}
-.section-heading{margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
-.section-heading h2{font-size:17px;font-weight:950}
-.section-heading p{font-size:10px;color:var(--muted);margin-top:5px}
-.section-tag{font-size:9px;color:var(--gold);letter-spacing:1px;font-weight:900}
-.grid-two{display:grid;grid-template-columns:1.3fr 1fr;gap:15px}
-.panel{background:linear-gradient(145deg,#121b28,#0d131d);border:1px solid var(--border);border-radius:15px;overflow:hidden;min-width:0}
-.panel-title{padding:17px 19px;border-bottom:1px solid var(--border);font-size:12px;font-weight:900;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.panel-title small{font-size:9px;color:var(--muted);font-weight:600}
-.chart-box{height:260px;padding:18px;position:relative}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:700px}
-th{padding:14px;text-align:left;font-size:9px;color:var(--muted);letter-spacing:.8px;border-bottom:1px solid var(--border);white-space:nowrap}
-td{padding:13px 14px;font-size:10px;border-bottom:1px solid #ffffff08;white-space:nowrap}
-tr:last-child td{border-bottom:0}
-.badge{display:inline-block;padding:6px 9px;border-radius:7px;font-size:9px;font-weight:900}
-.active{color:var(--green);background:#4cda9a15}
-.inactive{color:var(--red);background:#ff6d7815}
-.pending{color:var(--gold);background:#e6bb5815}
-.package{color:var(--light);font-weight:900}
-.member-id{color:var(--gold);font-weight:950}
-.empty{padding:25px;text-align:center;color:var(--muted);font-size:11px}
-.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card:hover{transform:translateY(-3px);border-color:rgba(230,187,88,.35)}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stat-icon{
+ width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+ background:rgba(230,187,88,.1);color:var(--gold2);font-size:17px;
+}
+.stat-label{font-size:11px;color:var(--muted);font-weight:700}
+.stat-value{font-size:clamp(20px,2.3vw,28px);font-weight:900;margin:17px 0 7px;letter-spacing:-.7px;overflow-wrap:anywhere}
+.stat-foot{font-size:10px;color:#758093}
+.gold{color:var(--gold2)}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.blue{color:var(--blue)}
+.grid-2{display:grid;grid-template-columns:1.25fr 1fr;gap:15px}
+.panel{
+ background:rgba(16,20,29,.92);border:1px solid var(--border);
+ border-radius:19px;padding:20px;min-width:0;box-shadow:var(--shadow);
+}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+.panel-title h3{font-size:14px}
+.panel-title span{font-size:10px;color:var(--muted)}
+.chart-wrap{height:260px;position:relative}
+.package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.package-card{
+ padding:19px;border-radius:17px;
+ background:linear-gradient(145deg,#191f2b,#0e121a);
+ border:1px solid var(--border);position:relative;overflow:hidden;
+}
+.package-card:before{
+ content:"";position:absolute;right:-30px;top:-40px;width:110px;height:110px;
+ border-radius:50%;background:rgba(230,187,88,.07);
+}
+.package-name{font-size:12px;color:var(--gold2);font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
+.package-price{font-size:25px;font-weight:950;margin:14px 0 5px}
+.package-meta{font-size:11px;color:var(--muted);line-height:1.9}
+.package-rate{font-size:12px;color:var(--green);font-weight:900;margin:12px 0}
+.package-actions{display:flex;gap:8px;margin-top:14px;position:relative}
+.package-actions button{flex:1}
+.table-tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
 .field{
-background:#090f18;border:1px solid var(--border);color:var(--text);
-border-radius:8px;padding:10px 12px;font-size:10px;outline:none;min-width:150px
+ background:#090d14;border:1px solid rgba(255,255,255,.1);
+ color:var(--white);padding:11px 12px;border-radius:10px;
+ outline:none;font-size:12px;min-width:0;
 }
 .field:focus{border-color:var(--gold)}
-.field::placeholder{color:#687386}
-.small-btn{padding:7px 10px;border:1px solid #e6bb5840;background:#e6bb5810;color:var(--gold);border-radius:7px;font-size:9px;font-weight:900}
-.small-btn.danger{border-color:#ff6d7840;color:var(--red);background:#ff6d7810}
-.small-btn:disabled{opacity:.4;cursor:not-allowed}
-.claim-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:15px;border-bottom:1px solid var(--border)}
-.mini-stat{background:#ffffff05;border:1px solid #ffffff0c;border-radius:10px;padding:12px}
-.mini-stat small{display:block;color:var(--muted);font-size:9px}
-.mini-stat strong{display:block;margin-top:8px;font-size:16px;color:var(--gold)}
-.footer{text-align:center;padding:30px;color:#566174;font-size:9px;line-height:1.8}
+.search{flex:1;min-width:180px}
+.table-wrap{overflow:auto;border:1px solid rgba(255,255,255,.07);border-radius:13px}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{
+ text-align:left;padding:13px 14px;background:#151b26;
+ color:var(--gold);font-size:10px;letter-spacing:1px;
+ text-transform:uppercase;white-space:nowrap;
+}
+td{padding:13px 14px;border-top:1px solid rgba(255,255,255,.055);font-size:11px;color:#dce0e8;white-space:nowrap}
+tbody tr:hover{background:rgba(230,187,88,.035)}
+.muted{color:var(--muted)}
+.badge{
+ display:inline-flex;padding:6px 9px;border-radius:20px;
+ font-size:9px;font-weight:900;letter-spacing:.5px;
+ background:rgba(54,211,153,.1);color:var(--green);
+ border:1px solid rgba(54,211,153,.17);
+}
+.badge.off{background:rgba(255,100,124,.09);color:var(--red);border-color:rgba(255,100,124,.2)}
+.badge.pending{background:rgba(230,187,88,.1);color:var(--gold2);border-color:var(--border)}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:12px}
+.notice{
+ margin:18px 0;padding:15px 17px;border:1px solid rgba(108,168,255,.18);
+ background:rgba(108,168,255,.055);border-radius:13px;
+ color:#b9c8e0;font-size:11px;line-height:1.8;
+}
+.notice strong{color:var(--blue)}
+.footer{
+ text-align:center;color:#667084;font-size:10px;padding:28px 10px 12px;
+ letter-spacing:1px;
+}
+.loader{
+ position:fixed;inset:0;background:rgba(5,7,11,.9);z-index:1000;
+ display:flex;align-items:center;justify-content:center;flex-direction:column;gap:13px;
+ backdrop-filter:blur(10px);
+}
+.spinner{
+ width:42px;height:42px;border:3px solid rgba(230,187,88,.15);
+ border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
 .modal{
-display:none;position:fixed;inset:0;background:#000b;z-index:100;
-align-items:center;justify-content:center;padding:15px;backdrop-filter:blur(7px)
+ display:none;position:fixed;inset:0;z-index:900;
+ background:rgba(0,0,0,.78);backdrop-filter:blur(8px);
+ align-items:center;justify-content:center;padding:15px;
 }
 .modal.show{display:flex}
 .modal-box{
-width:100%;max-width:560px;max-height:92vh;overflow-y:auto;
-background:#111a26;border:1px solid #e6bb5850;border-radius:17px;
-box-shadow:0 25px 100px #0009
+ width:min(520px,100%);max-height:90vh;overflow:auto;
+ background:#111722;border:1px solid rgba(230,187,88,.3);
+ border-radius:20px;padding:23px;box-shadow:0 30px 100px #000;
 }
-.modal-head{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-.modal-head h3{font-size:16px;color:var(--gold)}
-.close{background:none;border:0;color:var(--muted);font-size:24px}
-.modal-body{padding:20px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.form-group{display:flex;flex-direction:column;gap:7px}
-.form-group.full{grid-column:1/-1}
-.form-group label{font-size:9px;color:var(--muted);font-weight:900;letter-spacing:.6px}
-.form-group input,.form-group textarea{
-width:100%;background:#080e17;border:1px solid var(--border);color:white;
-border-radius:8px;padding:12px;font-size:11px;outline:none
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-head h3{font-size:17px}
+.close{border:0;background:transparent;color:var(--muted);font-size:24px}
+.form-group{margin:13px 0}
+.form-group label{display:block;font-size:10px;color:var(--gold2);font-weight:800;margin-bottom:7px;letter-spacing:.5px}
+.form-group input,.form-group textarea,.form-group select{width:100%}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-actions{display:flex;gap:9px;margin-top:20px}
+.modal-actions button{flex:1}
+.toast{
+ position:fixed;right:18px;bottom:18px;z-index:1200;
+ max-width:min(380px,calc(100% - 36px));
+ padding:14px 17px;border-radius:12px;
+ background:#182131;border:1px solid var(--border);
+ color:var(--white);font-size:12px;box-shadow:var(--shadow);
+ display:none;line-height:1.5;
 }
-.form-group input:focus,.form-group textarea:focus{border-color:var(--gold)}
-.form-group textarea{min-height:75px;resize:vertical}
-.check-row{display:flex;align-items:center;gap:9px;font-size:10px;color:var(--gold);margin-top:15px}
-.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
-.readonly-note{font-size:9px;color:var(--muted);line-height:1.7;margin-top:14px}
-#roleBadge{color:var(--gold)}
-@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid-two{grid-template-columns:1fr}}
-@media(max-width:600px){
-.container{padding:16px 12px}.topbar{padding:12px}
-.heading{align-items:flex-start;flex-direction:column}
-.heading h1{font-size:22px}.stats{gap:9px}
-.card{padding:14px}.stat-value{font-size:21px}
-.claim-summary{grid-template-columns:1fr 1fr}
-.form-grid{grid-template-columns:1fr}
-.form-group.full{grid-column:auto}
-.top-actions{gap:6px}.btn{padding:9px;font-size:9px}
+.toast.show{display:block;animation:toastIn .25s ease}
+@keyframes toastIn{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+.error-box{
+ display:none;margin:15px 0;padding:13px;border-radius:10px;
+ background:rgba(255,100,124,.08);border:1px solid rgba(255,100,124,.2);
+ color:#ff9cab;font-size:11px;line-height:1.6;
+}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.grid-2{grid-template-columns:1fr}}
+@media(max-width:650px){
+ .app{padding:12px}.topbar{padding:14px;border-radius:16px}
+ .brand-title{font-size:14px}.brand-mark{width:42px;height:42px}
+ .hero{padding:21px}.stats{gap:9px}.card{padding:14px}
+ .stat-value{font-size:21px}.package-grid{grid-template-columns:1fr}
+ .panel{padding:14px}.chart-wrap{height:220px}
+ .form-grid{grid-template-columns:1fr}
+ .top-actions{width:100%}.top-actions .btn{flex:1}
 }
 </style>
-
 </head>
 
 <body>
 
+<div class="loader" id="loader">
+ <div class="spinner"></div>
+ <div style="font-size:11px;color:#ffe7a3;letter-spacing:2px;font-weight:900">BRJ EMPIRE SECURE ACCESS</div>
+ <div style="font-size:10px;color:#8993a5" id="loaderText">Verifying administrator...</div>
+</div>
+
+<div class="app" id="app" style="display:none">
+
 <header class="topbar">
-<div>
-<div class="brand">BRJ <span>EMPIRE</span></div>
-<div class="subtitle">PREMIUM FINANCIAL ADMINISTRATION</div>
-</div>
-<div class="top-actions">
-<span id="roleBadge" class="badge pending">VERIFYING</span>
-<button class="btn primary" id="refreshBtn">↻ REFRESH</button>
-<a href="admin-dashboard.html" class="btn">← DASHBOARD</a>
-</div>
+ <div class="brand">
+  <div class="brand-mark">B</div>
+  <div>
+   <div class="brand-title">BRJ EMPIRE</div>
+   <div class="brand-sub">ROI COMMAND CENTER</div>
+  </div>
+ </div>
+ <div class="top-actions">
+  <div class="status-pill"><span class="dot"></span> SECURE SYSTEM</div>
+  <button class="btn" onclick="loadDashboard()">↻ Refresh</button>
+  <button class="btn" onclick="goDashboard()">Dashboard ↗</button>
+ </div>
 </header>
 
-<main class="container">
+<section class="hero">
+ <div class="eyebrow">◆ FINANCIAL INTELLIGENCE / ROI CONTROL</div>
+ <h1>ROI <span>Command Center</span></h1>
+ <p>Monitor package performance, member investments, ROI claims and platform activity from one secure administration workspace.</p>
+ <div class="hero-bottom">
+  <span class="tag">● LIVE DATABASE</span>
+  <span class="tag">SUPABASE SECURED</span>
+  <span class="tag" id="roleTag">ADMINISTRATOR</span>
+  <span class="tag" id="lastUpdated">LAST SYNC — --</span>
+ </div>
+</section>
 
-<div id="message"></div>
-<div class="loading-line" id="loadingStatus">Verifying administrator access...</div>
-
-<div class="heading">
-<div>
-<h1>ROI <span>Command Center</span></h1>
-<p>Advanced package management, membership analytics and verified earnings intelligence.</p>
+<div class="section-head">
+ <div><h2>Financial Overview</h2><p>Platform-wide ROI and investment statistics</p></div>
+ <span class="section-label">01 / OVERVIEW</span>
 </div>
-<div class="mode">● LIVE DATABASE MONITORING</div>
-</div>
-
-<div class="notice">
-<strong>SECURE FINANCIAL CONTROL</strong><br>
-All financial records are read from Supabase. Package changes use secure server-side RPC.
-Existing member purchases retain their saved ROI rate and duration. This dashboard does not
-approve ROI claims or directly credit member wallets.
-</div>
-
-<!-- STATISTICS -->
 
 <section class="stats">
-<div class="card">
-<div class="stat-label">TOTAL MEMBERSHIPS</div>
-<div class="stat-value gold" id="totalMemberships">—</div>
-<div class="stat-note">All recorded purchases</div>
-</div>
-<div class="card">
-<div class="stat-label">ACTIVE MEMBERSHIPS</div>
-<div class="stat-value green" id="activeMemberships">—</div>
-<div class="stat-note">Active purchase records</div>
-</div>
-<div class="card">
-<div class="stat-label">TOTAL INVESTMENT</div>
-<div class="stat-value gold" id="totalAmount">—</div>
-<div class="stat-note">Recorded purchase value</div>
-</div>
-<div class="card">
-<div class="stat-label">EXPIRING IN 3 DAYS</div>
-<div class="stat-value blue" id="expiringSoon">—</div>
-<div class="stat-note">Active memberships</div>
-</div>
-<div class="card">
-<div class="stat-label">TOTAL ROI CLAIMS</div>
-<div class="stat-value blue" id="totalClaims">—</div>
-<div class="stat-note">Recorded claim transactions</div>
-</div>
-<div class="card">
-<div class="stat-label">TOTAL ROI CREDITED</div>
-<div class="stat-value green" id="totalROI">—</div>
-<div class="stat-note">Recorded ROI claim amounts</div>
-</div>
-<div class="card">
-<div class="stat-label">TODAY'S ROI CLAIMS</div>
-<div class="stat-value gold" id="todayClaims">—</div>
-<div class="stat-note">India calendar date</div>
-</div>
-<div class="card">
-<div class="stat-label">ACTIVE ROI PACKAGES</div>
-<div class="stat-value green" id="enabledPackages">—</div>
-<div class="stat-note">Active package and ROI settings</div>
-</div>
+ <div class="card">
+  <div class="stat-top"><span class="stat-label">Total Memberships</span><span class="stat-icon">♙</span></div>
+  <div class="stat-value" id="totalMemberships">—</div>
+  <div class="stat-foot">All recorded package purchases</div>
+ </div>
+ <div class="card">
+  <div class="stat-top"><span class="stat-label">Active Memberships</span><span class="stat-icon">◈</span></div>
+  <div class="stat-value green" id="activeMemberships">—</div>
+  <div class="stat-foot">Currently active purchases</div>
+ </div>
+ <div class="card">
+  <div class="stat-top"><span class="stat-label">Total Investment</span><span class="stat-icon">₹</span></div>
+  <div class="stat-value gold" id="totalInvestment">—</div>
+  <div class="stat-foot">Recorded purchase value</div>
+ </div>
+ <div class="card">
+  <div class="stat-top"><span class="stat-label">ROI Claims</span><span class="stat-icon">↗</span></div>
+  <div class="stat-value" id="totalClaims">—</div>
+  <div class="stat-foot">Recorded claim transactions</div>
+ </div>
+ <div class="card">
+  <div class="stat-top"><span class="stat-label">Total ROI Paid</span><span class="stat-icon">✦</span></div>
+  <div class="stat-value green" id="totalRoiPaid">—</div>
+  <div class="stat-foot">Sum of recorded ROI claims</div>
+ </div>
+ <div class="card">
+  <div class="stat-top"><span class="stat-label">Active Packages</span><span class="stat-icon">▣</span></div>
+  <div class="stat-value" id="activePackages">—</div>
+  <div class="stat-foot">Available package configurations</div>
+ </div>
+ <div class="card">
+  <div class="stat-top"><span class="stat-label">Completed Memberships</span><span class="stat-icon">✓</span></div>
+  <div class="stat-value" id="completedMemberships">—</div>
+  <div class="stat-foot">Completed or expired purchases</div>
+ </div>
+ <div class="card">
+  <div class="stat-top"><span class="stat-label">Today's ROI Claims</span><span class="stat-icon">◷</span></div>
+  <div class="stat-value blue" id="todayClaims">—</div>
+  <div class="stat-foot">Claims recorded today (IST)</div>
+ </div>
 </section>
 
-<!-- ANALYTICS -->
-
-<section class="section">
-<div class="section-heading">
-<div>
-<h2>◈ Financial Analytics</h2>
-<p>Live summary of membership and ROI activity.</p>
-</div>
-<span class="section-tag">ANALYTICS ENGINE</span>
+<div class="section-head">
+ <div><h2>Performance Analytics</h2><p>Visual overview of investment and ROI activity</p></div>
+ <span class="section-label">02 / ANALYTICS</span>
 </div>
 
-<div class="grid-two">
-<div class="panel">
-<div class="panel-title"><span>Membership Investment</span><small>Package-wise distribution</small></div>
-<div class="chart-box"><canvas id="investmentChart"></canvas></div>
-</div>
-<div class="panel">
-<div class="panel-title"><span>ROI Distribution</span><small>Verified claims by package</small></div>
-<div class="chart-box"><canvas id="roiChart"></canvas></div>
-</div>
-</div>
+<section class="grid-2">
+ <div class="panel">
+  <div class="panel-title"><h3>Investment Distribution</h3><span>By package</span></div>
+  <div class="chart-wrap"><canvas id="investmentChart"></canvas></div>
+ </div>
+ <div class="panel">
+  <div class="panel-title"><h3>ROI Claims Activity</h3><span>Recent records</span></div>
+  <div class="chart-wrap"><canvas id="claimsChart"></canvas></div>
+ </div>
 </section>
 
-<!-- PACKAGE MANAGEMENT -->
-
-<section class="section">
-<div class="section-heading">
-<div>
-<h2>▣ Package ROI Management</h2>
-<p>Configure package pricing, daily ROI and duration.</p>
-</div>
-<div class="tools">
-<span class="section-tag">MAIN ADMIN CONTROL</span>
-<button class="btn primary" id="addPackageBtn" style="display:none">＋ NEW PACKAGE</button>
-</div>
+<div class="section-head">
+ <div><h2>Package Configuration</h2><p>Manage package pricing and daily ROI settings</p></div>
+ <span class="section-label">03 / PACKAGES</span>
 </div>
 
-<div class="panel">
-<div class="panel-title">
-<span>Package Configuration</span>
-<small id="packagePermission">Loading permissions...</small>
-</div>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>PACKAGE</th><th>PRICE</th><th>DURATION</th>
-<th>DAILY ROI</th><th>MAX ROI</th>
-<th>ROI STATUS</th><th>PACKAGE STATUS</th><th>ACTION</th>
-</tr>
-</thead>
-<tbody id="packageRows">
-<tr><td colspan="8" class="empty">Loading packages...</td></tr>
-</tbody>
-</table>
-</div>
-</div>
+<section class="panel">
+ <div class="panel-title">
+  <h3>Package Management</h3>
+  <button class="btn btn-gold" id="addPackageBtn" onclick="openPackageModal()">＋ Create Package</button>
+ </div>
+ <div class="package-grid" id="packageGrid">
+  <div class="empty">Loading package configurations...</div>
+ </div>
 </section>
 
-<!-- MEMBERSHIP -->
-
-<section class="section">
-<div class="section-heading">
-<div>
-<h2>♙ Membership Intelligence</h2>
-<p>All member package purchases and their saved ROI terms.</p>
-</div>
-<div class="tools">
-<input id="membershipSearch" class="field" placeholder="Search member / package...">
-<select id="membershipFilter" class="field">
-<option value="ALL">All Status</option>
-<option value="ACTIVE">Active</option>
-<option value="CANCELLED">Cancelled</option>
-</select>
-<button class="btn" id="exportMemberships">↓ EXPORT CSV</button>
-</div>
+<div class="section-head">
+ <div><h2>Member Investments</h2><p>Purchase records with official BRJ Member IDs</p></div>
+ <span class="section-label">04 / MEMBERSHIPS</span>
 </div>
 
-<div class="panel">
-<div class="panel-title">
-<span>Membership Records</span>
-<small id="membershipCount">0 records</small>
-</div>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>MEMBER ID</th><th>PACKAGE</th><th>INVESTMENT</th>
-<th>DAILY ROI SNAPSHOT</th><th>DURATION</th>
-<th>STATUS</th><th>ACTIVATED</th><th>EXPIRES</th>
-</tr>
-</thead>
-<tbody id="membershipRows">
-<tr><td colspan="8" class="empty">Loading memberships...</td></tr>
-</tbody>
-</table>
-</div>
-</div>
+<section class="panel">
+ <div class="table-tools">
+  <input class="field search" id="purchaseSearch" placeholder="Search Member ID or package..." oninput="renderPurchases()">
+  <select class="field" id="purchaseFilter" onchange="renderPurchases()">
+   <option value="ALL">All Status</option>
+   <option value="ACTIVE">Active</option>
+   <option value="COMPLETED">Completed</option>
+   <option value="CANCELLED">Cancelled</option>
+  </select>
+  <button class="btn" onclick="exportCSV('purchases')">↓ Export CSV</button>
+ </div>
+ <div class="table-wrap">
+  <table>
+   <thead><tr>
+    <th>Member ID</th><th>Package</th><th>Investment</th>
+    <th>Daily ROI</th><th>Duration</th><th>Status</th>
+    <th>Activated</th><th>Expires</th>
+   </tr></thead>
+   <tbody id="purchaseRows"><tr><td colspan="8" class="empty">Loading...</td></tr></tbody>
+  </table>
+ </div>
 </section>
 
-<!-- CLAIMS -->
-
-<section class="section">
-<div class="section-heading">
-<div>
-<h2>◉ Verified ROI Claim Ledger</h2>
-<p>Previously credited daily ROI transactions. Read-only monitoring.</p>
-</div>
-<div class="tools">
-<input id="claimSearch" class="field" placeholder="Search member / purchase...">
-<button class="btn" id="exportClaims">↓ EXPORT CSV</button>
-</div>
+<div class="section-head">
+ <div><h2>ROI Claim Records</h2><p>Member ROI claim history from verified database records</p></div>
+ <span class="section-label">05 / CLAIMS</span>
 </div>
 
-<div class="panel">
-<div class="claim-summary">
-<div class="mini-stat"><small>Total Claims</small><strong id="claimCountMini">—</strong></div>
-<div class="mini-stat"><small>Total Credited</small><strong id="claimAmountMini">—</strong></div>
-<div class="mini-stat"><small>Today's Claims</small><strong id="claimTodayMini">—</strong></div>
-</div>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>MEMBER ID</th><th>PACKAGE</th><th>CLAIM ID</th>
-<th>CLAIM DATE</th><th>AMOUNT</th><th>RECORDED AT</th><th>STATUS</th>
-</tr>
-</thead>
-<tbody id="claimRows">
-<tr><td colspan="7" class="empty">Loading claims...</td></tr>
-</tbody>
-</table>
-</div>
-</div>
+<section class="panel">
+ <div class="table-tools">
+  <input class="field search" id="claimSearch" placeholder="Search Member ID or package..." oninput="renderClaims()">
+  <button class="btn" onclick="exportCSV('claims')">↓ Export CSV</button>
+ </div>
+ <div class="table-wrap">
+  <table>
+   <thead><tr>
+    <th>Member ID</th><th>Package</th><th>ROI Amount</th>
+    <th>Claim Date</th><th>Recorded At</th>
+   </tr></thead>
+   <tbody id="claimRows"><tr><td colspan="5" class="empty">Loading...</td></tr></tbody>
+  </table>
+ </div>
 </section>
 
-<!-- RECENT ACTIVITY -->
+<div class="section-head">
+ <div><h2>Recent Membership Activity</h2><p>Latest purchase records</p></div>
+ <span class="section-label">06 / ACTIVITY</span>
+</div>
 
-<section class="section">
-<div class="section-heading">
-<div>
-<h2>◷ Recent Membership Activity</h2>
-<p>Latest 10 membership records.</p>
-</div>
-<span class="section-tag">RECENT ACTIVITY</span>
-</div>
-<div class="panel">
-<div class="table-wrap">
-<table>
-<thead><tr>
-<th>MEMBER ID</th><th>PACKAGE</th><th>AMOUNT</th><th>STATUS</th><th>CREATED</th>
-</tr></thead>
-<tbody id="recentRows">
-<tr><td colspan="5" class="empty">Loading...</td></tr>
-</tbody>
-</table>
-</div>
-</div>
+<section class="panel">
+ <div class="table-wrap">
+  <table>
+   <thead><tr><th>Member ID</th><th>Package</th><th>Amount</th><th>Status</th><th>Purchase Date</th></tr></thead>
+   <tbody id="recentRows"><tr><td colspan="5" class="empty">Loading...</td></tr></tbody>
+  </table>
+ </div>
 </section>
 
-<div class="footer">
-BRJ EMPIRE © 2026 · ROI COMMAND CENTER<br>
-SECURE DATABASE MONITORING · AUTHORIZED ACCESS ONLY
+<div class="notice">
+ <strong>SECURITY & FINANCIAL INTEGRITY</strong><br>
+ This dashboard reads financial records from Supabase. Package changes are processed through the secure server-side RPC <b>brj_admin_save_package</b>. Existing member purchases retain their saved ROI rate and duration. This dashboard does not directly approve ROI claims or credit member wallets.
 </div>
-</main>
 
-<!-- PACKAGE EDITOR -->
+<footer class="footer">BRJ EMPIRE · PREMIUM ADMINISTRATION SYSTEM · SECURE ROI CONTROL</footer>
+</div>
 
 <div class="modal" id="packageModal">
-<div class="modal-box">
-<div class="modal-head">
-<h3 id="modalTitle">CREATE PACKAGE</h3>
-<button class="close" id="closeModal">×</button>
-</div>
-<div class="modal-body">
-<form id="packageForm">
-<input type="hidden" id="packageId">
-
-<div class="form-grid">
-<div class="form-group full">
-<label>PACKAGE NAME</label>
-<input id="packageName" maxlength="60" required placeholder="Example: Premium">
-</div>
-<div class="form-group">
-<label>PACKAGE PRICE (₹)</label>
-<input id="packagePrice" type="number" min="1" step="0.01" required>
-</div>
-<div class="form-group">
-<label>DAILY ROI (₹)</label>
-<input id="dailyRate" type="number" min="0.01" step="0.01" required>
-</div>
-<div class="form-group">
-<label>ROI DURATION (DAYS)</label>
-<input id="durationDays" type="number" min="1" max="3650" step="1" required>
-</div>
-<div class="form-group">
-<label>MAXIMUM ROI (CALCULATED)</label>
-<input id="maxROI" readonly>
-</div>
-<div class="form-group full">
-<label>DESCRIPTION</label>
-<textarea id="packageDescription" maxlength="1000"></textarea>
-</div>
-<div class="form-group full">
-<label>TERMS & CONDITIONS</label>
-<textarea id="packageTerms" maxlength="5000"></textarea>
-</div>
-</div>
-
-<label class="check-row">
-<input type="checkbox" id="packageActive" checked>
-Package is active and available for new purchases
-</label>
-
-<div class="readonly-note">
-Important: Changes apply to future purchases. Existing memberships continue
-with their previously saved daily ROI and duration. Deactivation does not delete
-historical purchases or claims.
+ <div class="modal-box">
+  <div class="modal-head">
+   <h3 id="modalTitle">Create Package</h3>
+   <button class="close" onclick="closePackageModal()">×</button>
+  </div>
+  <div class="error-box" id="modalError"></div>
+  <input type="hidden" id="packageId">
+  <div class="form-group">
+   <label>PACKAGE NAME</label>
+   <input class="field" id="packageName" placeholder="Example: VIP">
+  </div>
+  <div class="form-grid">
+   <div class="form-group">
+    <label>PACKAGE PRICE (₹)</label>
+    <input class="field" id="packagePrice" type="number" min="1" step="0.01" placeholder="1000">
+   </div>
+   <div class="form-group">
+    <label>DAILY ROI (₹)</label>
+    <input class="field" id="dailyRate" type="number" min="0.01" step="0.01" placeholder="10">
+   </div>
+  </div>
+  <div class="form-group">
+   <label>ROI DURATION (DAYS)</label>
+   <input class="field" id="packageDuration" type="number" min="1" max="3650" placeholder="25">
+  </div>
+  <div class="form-group">
+   <label>DESCRIPTION</label>
+   <textarea class="field" id="packageDescription" rows="3" placeholder="Package description..."></textarea>
+  </div>
+  <div class="form-group">
+   <label>TERMS & CONDITIONS</label>
+   <textarea class="field" id="packageTerms" rows="3" placeholder="Package terms..."></textarea>
+  </div>
+  <div class="form-group">
+   <label>PACKAGE STATUS</label>
+   <select class="field" id="packageActive">
+    <option value="true">ACTIVE</option>
+    <option value="false">INACTIVE</option>
+   </select>
+  </div>
+  <div class="modal-actions">
+   <button class="btn" onclick="closePackageModal()">Cancel</button>
+   <button class="btn btn-gold" id="savePackageBtn" onclick="savePackage()">Save Package</button>
+  </div>
+ </div>
 </div>
 
-<div class="modal-actions">
-<button type="button" class="btn" id="cancelModal">CANCEL</button>
-<button type="submit" class="btn primary" id="savePackageBtn">SAVE PACKAGE</button>
-</div>
-</form>
-</div>
-</div>
-</div>
+<div class="toast" id="toast"></div>
 
 <script>
 "use strict";
 
-const DB=window.brjSupabase||window.supabaseClient||null;
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
+const money = value => "₹" + Number(value || 0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const number = value => Number(value || 0).toLocaleString("en-IN");
+const dateText = value => {
+ if(!value) return "—";
+ const d = new Date(value);
+ return isNaN(d) ? "—" : d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kolkata"});
+};
+const dateTime = value => {
+ if(!value) return "—";
+ const d = new Date(value);
+ return isNaN(d) ? "—" : d.toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"});
+};
+const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-let currentUser=null;
-let currentRole="";
-let adminVerified=false;
-let loading=false;
+let supabase = null;
+let adminRole = "";
+let overview = {};
+let packages = [];
+let purchases = [];
+let claims = [];
+let investmentChart = null;
+let claimsChart = null;
 
-let packageRecords=[];
-let membershipRecords=[];
-let claimRecords=[];
-let statistics={};
-
-let investmentChart=null;
-let roiChart=null;
-
-const canManagePackages=()=>currentRole==="main_admin";
-
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+function getClient(){
+ return window.brjSupabase || window.supabaseClient || null;
 }
 
-function money(value){
-return "₹"+Number(value||0).toLocaleString("en-IN",{
-minimumFractionDigits:2,maximumFractionDigits:2
-});
+function toast(message){
+ const el=$("toast");
+ el.textContent=message;
+ el.classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.classList.remove("show"),3500);
 }
 
-function dateFormat(value){
-if(!value)return "—";
-const d=new Date(value);
-if(Number.isNaN(d.getTime()))return "—";
-return d.toLocaleDateString("en-IN",{
-day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kolkata"
-});
+function showLoader(message){
+ $("loaderText").textContent=message || "Loading...";
+ $("loader").style.display="flex";
 }
+function hideLoader(){ $("loader").style.display="none"; }
 
-function dateTimeFormat(value){
-if(!value)return "—";
-const d=new Date(value);
-if(Number.isNaN(d.getTime()))return "—";
-return d.toLocaleString("en-IN",{
-day:"2-digit",month:"short",year:"numeric",
-hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"
-});
+function showFatal(message){
+ hideLoader();
+ $("app").style.display="block";
+ $("app").innerHTML=`
+ <section class="hero">
+  <div class="eyebrow">BRJ EMPIRE / ACCESS CONTROL</div>
+  <h1>Access <span>Unavailable</span></h1>
+  <p>${esc(message)}</p>
+  <div class="hero-bottom">
+   <button class="btn btn-gold" onclick="location.reload()">Try Again</button>
+   <button class="btn" onclick="location.href='admin-dashboard.html'">Admin Dashboard</button>
+  </div>
+ </section>`;
 }
-
-function todayIndia(){
-return new Intl.DateTimeFormat("en-CA",{
-timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"
-}).format(new Date());
-}
-
-function showError(message){
-$("message").className="error";
-$("message").textContent=message;
-$("message").style.display="block";
-}
-
-function showSuccess(message){
-$("message").className="success";
-$("message").textContent=message;
-$("message").style.display="block";
-}
-
-function setValue(id,value){
-$(id).textContent=value;
-}
-
-function officialMemberId(value){
-return value==null?"NOT ASSIGNED":String(value);
-}
-
-/* AUTHENTICATION */
 
 async function verifyAdmin(){
-if(!DB?.auth)throw new Error("Supabase connection missing. Check supabase.js.");
+ supabase=getClient();
+ if(!supabase) throw new Error("Supabase client not found. Check supabase.js loading and configuration.");
 
-const {data,error}=await DB.auth.getSession();
-if(error)throw error;
+ const {data:{session},error:sessionError}=await supabase.auth.getSession();
+ if(sessionError) throw sessionError;
+ if(!session) {
+  location.href="admin.login.html";
+  return false;
+ }
 
-if(!data.session){
-location.replace("admin.login.html");
-return false;
+ const {data:roleRows,error}=await supabase
+  .from("user_roles")
+  .select("role")
+  .eq("user_id",session.user.id);
+
+ if(error) throw new Error("Administrator role verification failed: "+error.message);
+
+ const roles=(roleRows||[]).map(x=>String(x.role||"").toLowerCase());
+ if(!roles.some(r=>["main_admin","admin","sub_admin"].includes(r))){
+  throw new Error("Access denied. Your account does not have an authorized administrator role.");
+ }
+
+ adminRole=roles.includes("main_admin")?"main_admin":roles.includes("admin")?"admin":"sub_admin";
+ $("roleTag").textContent=adminRole.replace("_"," ").toUpperCase();
+ $("addPackageBtn").style.display=adminRole==="main_admin"?"inline-block":"none";
+ return true;
 }
 
-currentUser=data.session.user;
-
-const {data:roles,error:roleError}=await DB
-.from("user_roles")
-.select("role")
-.eq("user_id",currentUser.id);
-
-if(roleError)throw new Error("Role verification failed: "+roleError.message);
-
-const roleList=(roles||[]).map(x=>String(x.role||"").toLowerCase());
-
-if(roleList.includes("main_admin"))currentRole="main_admin";
-else if(roleList.includes("admin"))currentRole="admin";
-else if(roleList.includes("sub_admin")||roleList.includes("subadmin"))currentRole="sub_admin";
-else{
-await DB.auth.signOut();
-location.replace("admin.login.html");
-return false;
+function normalizeOverview(data){
+ if(Array.isArray(data)) return data[0] || {};
+ return data || {};
 }
 
-adminVerified=true;
+async function loadDashboard(){
+ showLoader("Syncing secure financial records...");
+ try{
+  const {data,error}=await supabase.rpc("brj_admin_roi_overview");
+  if(error) throw error;
 
-$("roleBadge").textContent=currentRole.replace("_"," ").toUpperCase();
-$("roleBadge").className="badge active";
+  overview=normalizeOverview(data);
+  packages=Array.isArray(overview.packages)?overview.packages:[];
+  purchases=Array.isArray(overview.purchases)?overview.purchases:[];
+  claims=Array.isArray(overview.claims)?overview.claims:[];
 
-if(canManagePackages()){
-$("addPackageBtn").style.display="inline-block";
-$("packagePermission").textContent="MAIN ADMIN · FULL PACKAGE CONTROL";
-}else{
-$("packagePermission").textContent="READ ONLY · PACKAGE MANAGEMENT RESTRICTED";
+  renderAll();
+  $("lastUpdated").textContent="LAST SYNC — "+new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
+  hideLoader();
+ }catch(error){
+  hideLoader();
+  console.error(error);
+  toast("Dashboard load failed: "+(error.message||"Unknown error"));
+  $("purchaseRows").innerHTML=`<tr><td colspan="8" class="empty">Unable to load purchase records.</td></tr>`;
+  $("claimRows").innerHTML=`<tr><td colspan="5" class="empty">Unable to load claim records.</td></tr>`;
+  $("packageGrid").innerHTML=`<div class="empty">Unable to load package configurations.</div>`;
+ }
 }
 
-return true;
+function getStats(){
+ const s=overview.statistics || overview.stats || {};
+ const totalPurchases=purchases.length;
+ const active=purchases.filter(p=>String(p.status||p.purchase_status||"").toUpperCase()==="ACTIVE").length;
+ const completed=purchases.filter(p=>["COMPLETED","CANCELLED","EXPIRED"].includes(String(p.status||p.purchase_status||"").toUpperCase())).length;
+ const totalInvestment=purchases.reduce((sum,p)=>sum+Number(p.amount??p.purchase_amount??0),0);
+ const totalPaid=claims.reduce((sum,c)=>sum+Number(c.amount||0),0);
+
+ const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date());
+ const todayCount=claims.filter(c=>{
+  const d=c.claim_date || c.created_at;
+  if(!d) return false;
+  return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date(d))===today;
+ }).length;
+
+ return {
+  totalMemberships:Number(s.total_purchases ?? s.total_memberships ?? totalPurchases),
+  activeMemberships:Number(s.active_purchases ?? s.active_memberships ?? active),
+  totalInvestment:Number(s.total_investment ?? totalInvestment),
+  totalClaims:Number(s.total_roi_claims ?? s.total_claims ?? claims.length),
+  totalRoiPaid:Number(s.total_roi_paid ?? totalPaid),
+  activePackages:Number(s.active_packages ?? packages.filter(p=>p.is_active && p.roi_active!==false).length),
+  completedMemberships:Number(s.completed_purchases ?? completed),
+  todayClaims:Number(s.today_claims ?? todayCount)
+ };
 }
 
-/* MAIN DATA SOURCE: SECURE RPC */
+function renderAll(){
+ const s=getStats();
+ $("totalMemberships").textContent=number(s.totalMemberships);
+ $("activeMemberships").textContent=number(s.activeMemberships);
+ $("totalInvestment").textContent=money(s.totalInvestment);
+ $("totalClaims").textContent=number(s.totalClaims);
+ $("totalRoiPaid").textContent=money(s.totalRoiPaid);
+ $("activePackages").textContent=number(s.activePackages);
+ $("completedMemberships").textContent=number(s.completedMemberships);
+ $("todayClaims").textContent=number(s.todayClaims);
 
-async function loadOverview(){
-const {data,error}=await DB.rpc("brj_admin_roi_overview");
-if(error)throw new Error("ROI overview RPC failed: "+error.message);
-if(!data||typeof data!=="object")throw new Error("Invalid ROI overview response.");
-
-packageRecords=Array.isArray(data.packages)?data.packages:[];
-membershipRecords=Array.isArray(data.purchases)?data.purchases:[];
-claimRecords=Array.isArray(data.claims)?data.claims:[];
-statistics=data.statistics||{};
-
-renderStatistics();
-renderPackages();
-renderMemberships();
-renderClaims();
-renderRecent();
-renderCharts();
+ renderPackages();
+ renderPurchases();
+ renderClaims();
+ renderRecent();
+ renderCharts();
 }
 
-function renderStatistics(){
-const now=Date.now();
-const threeDays=now+3*86400000;
-
-const active=membershipRecords.filter(x=>
-String(x.status||"").toUpperCase()==="ACTIVE"&&
-(!x.expires_at||new Date(x.expires_at).getTime()>now)
-);
-
-const expiring=active.filter(x=>{
-if(!x.expires_at)return false;
-const time=new Date(x.expires_at).getTime();
-return time>=now&&time<=threeDays;
-});
-
-const today=claimRecords.filter(x=>
-String(x.claim_date||"").slice(0,10)===todayIndia()
-);
-
-const enabled=packageRecords.filter(x=>
-x.is_active===true&&x.roi_active===true&&Number(x.daily_rate)>0
-);
-
-const totalInvestment=Number(statistics.total_investment||
-membershipRecords.reduce((s,x)=>s+Number(x.amount||0),0));
-
-const totalPaid=Number(statistics.total_roi_paid||
-claimRecords.reduce((s,x)=>s+Number(x.amount||0),0));
-
-setValue("totalMemberships",membershipRecords.length.toLocaleString("en-IN"));
-setValue("activeMemberships",active.length.toLocaleString("en-IN"));
-setValue("totalAmount",money(totalInvestment));
-setValue("expiringSoon",expiring.length.toLocaleString("en-IN"));
-setValue("totalClaims",claimRecords.length.toLocaleString("en-IN"));
-setValue("totalROI",money(totalPaid));
-setValue("todayClaims",today.length.toLocaleString("en-IN"));
-setValue("enabledPackages",enabled.length.toLocaleString("en-IN"));
-
-setValue("claimCountMini",claimRecords.length.toLocaleString("en-IN"));
-setValue("claimAmountMini",money(totalPaid));
-setValue("claimTodayMini",today.length.toLocaleString("en-IN"));
+function packageRate(p){
+ return Number(p.daily_rate ?? p.roi_daily_rate ?? p.daily_roi ?? 0);
 }
-
-/* PACKAGE TABLE */
+function packageDuration(p){
+ return Number(p.roi_duration ?? p.duration_days ?? p.roi_duration_days ?? 0);
+}
+function packageIsActive(p){
+ return p.roi_active===false || p.is_active===false ? false : true;
+}
 
 function renderPackages(){
-if(!packageRecords.length){
-$("packageRows").innerHTML='<tr><td colspan="8" class="empty">No package records found.</td></tr>';
-return;
+ const grid=$("packageGrid");
+ if(!packages.length){
+  grid.innerHTML='<div class="empty">No package configurations found.</div>';
+  return;
+ }
+ grid.innerHTML=packages.map(p=>{
+  const active=packageIsActive(p);
+  const id=p.id || p.package_id || "";
+  return `
+  <article class="package-card">
+   <div class="package-name">${esc(p.package_name||"Unnamed Package")}</div>
+   <div class="package-price">${money(p.package_price)}</div>
+   <div class="package-meta">
+    Duration: <b>${number(packageDuration(p))} Days</b><br>
+    Package Status: <b class="${active?"green":"red"}">${active?"ACTIVE":"INACTIVE"}</b>
+   </div>
+   <div class="package-rate">Daily ROI: ${money(packageRate(p))}</div>
+   <div class="package-actions">
+    ${adminRole==="main_admin"?`<button class="btn btn-gold" onclick="editPackage('${esc(id)}')">Edit Settings</button>`:`<span class="badge">READ ONLY</span>`}
+   </div>
+  </article>`;
+ }).join("");
 }
 
-$("packageRows").innerHTML=packageRecords.map(pkg=>{
-const daily=Number(pkg.daily_rate||0);
-const duration=Number(pkg.roi_duration||pkg.duration_days||0);
-const max=daily*duration;
-
-return `<tr>
-<td class="package">${escapeHTML(pkg.package_name)}</td>
-<td class="gold">${money(pkg.package_price)}</td>
-<td>${duration} Days</td>
-<td class="green">${money(daily)}</td>
-<td class="gold">${money(max)}</td>
-<td><span class="badge ${pkg.roi_active?"active":"inactive"}">${pkg.roi_active?"ACTIVE":"INACTIVE"}</span></td>
-<td><span class="badge ${pkg.is_active?"active":"inactive"}">${pkg.is_active?"AVAILABLE":"DISABLED"}</span></td>
-<td>
-${canManagePackages()
-?`<button class="small-btn" data-edit-package="${escapeHTML(pkg.id)}">EDIT</button>`
-:'<span class="badge pending">READ ONLY</span>'}
-</td>
-</tr>`;
-}).join("");
-
-document.querySelectorAll("[data-edit-package]").forEach(button=>{
-button.addEventListener("click",()=>{
-const pkg=packageRecords.find(x=>String(x.id)===button.dataset.editPackage);
-if(pkg)openPackageModal(pkg);
-});
-});
+function statusBadge(status){
+ const s=String(status||"UNKNOWN").toUpperCase();
+ const good=s==="ACTIVE";
+ const bad=["CANCELLED","REJECTED","INACTIVE"].includes(s);
+ return `<span class="badge ${good?"":bad?"off":"pending"}">${esc(s)}</span>`;
 }
 
-/* MEMBERSHIP TABLE */
-
-function membershipStatus(item){
-const status=String(item.status||"UNKNOWN").toUpperCase();
-return status;
-}
-
-function filteredMemberships(){
-const query=$("membershipSearch").value.trim().toLowerCase();
-const filter=$("membershipFilter").value;
-
-return membershipRecords.filter(x=>{
-const status=membershipStatus(x);
-const matchesStatus=filter==="ALL"||status===filter;
-const text=[
-x.member_id,x.package_name,x.id,x.amount,status
-].join(" ").toLowerCase();
-return matchesStatus&&text.includes(query);
-});
-}
-
-function renderMemberships(){
-const records=filteredMemberships();
-setValue("membershipCount",records.length+" records");
-
-if(!records.length){
-$("membershipRows").innerHTML='<tr><td colspan="8" class="empty">No matching membership records.</td></tr>';
-return;
-}
-
-$("membershipRows").innerHTML=records.map(x=>{
-const status=membershipStatus(x);
-const badge=status==="ACTIVE"?"active":"inactive";
-
-return `<tr>
-<td class="member-id">${escapeHTML(officialMemberId(x.member_id))}</td>
-<td class="package">${escapeHTML(x.package_name)}</td>
-<td class="gold">${money(x.amount)}</td>
-<td class="green">${money(x.daily_rate)}</td>
-<td>${escapeHTML(x.duration_days??"—")} Days</td>
-<td><span class="badge ${badge}">${escapeHTML(status)}</span></td>
-<td>${dateFormat(x.activated_at)}</td>
-<td>${dateFormat(x.expires_at)}</td>
-</tr>`;
-}).join("");
-}
-
-/* CLAIM TABLE */
-
-function filteredClaims(){
-const query=$("claimSearch").value.trim().toLowerCase();
-return claimRecords.filter(x=>[
-x.member_id,x.package_name,x.purchase_id,x.id,x.amount
-].join(" ").toLowerCase().includes(query));
+function renderPurchases(){
+ const q=$("purchaseSearch").value.trim().toLowerCase();
+ const filter=$("purchaseFilter").value;
+ const rows=purchases.filter(p=>{
+  const id=String(p.member_id??p.official_member_id??"").toLowerCase();
+  const name=String(p.package_name||"").toLowerCase();
+  const status=String(p.status||p.purchase_status||"").toUpperCase();
+  return (!q || id.includes(q)||name.includes(q)) && (filter==="ALL"||status===filter);
+ });
+ $("purchaseRows").innerHTML=rows.length?rows.map(p=>{
+  const status=p.status||p.purchase_status;
+  return `<tr>
+   <td class="gold">BRJ-${esc(p.member_id??p.official_member_id??"—")}</td>
+   <td>${esc(p.package_name||"—")}</td>
+   <td>${money(p.amount??p.purchase_amount)}</td>
+   <td class="green">${money(p.daily_rate??p.roi_daily_rate)}</td>
+   <td>${number(p.duration_days??p.roi_duration_days)} Days</td>
+   <td>${statusBadge(status)}</td>
+   <td>${dateText(p.activated_at)}</td>
+   <td>${dateText(p.expires_at)}</td>
+  </tr>`;
+ }).join(""):`<tr><td colspan="8" class="empty">No matching membership records.</td></tr>`;
 }
 
 function renderClaims(){
-const records=filteredClaims();
-
-if(!records.length){
-$("claimRows").innerHTML='<tr><td colspan="7" class="empty">No matching ROI claims found.</td></tr>';
-return;
+ const q=$("claimSearch").value.trim().toLowerCase();
+ const rows=claims.filter(c=>{
+  const id=String(c.member_id??c.official_member_id??"").toLowerCase();
+  const name=String(c.package_name||"").toLowerCase();
+  return !q || id.includes(q)||name.includes(q);
+ });
+ $("claimRows").innerHTML=rows.length?rows.map(c=>`
+  <tr>
+   <td class="gold">BRJ-${esc(c.member_id??c.official_member_id??"—")}</td>
+   <td>${esc(c.package_name||"—")}</td>
+   <td class="green">${money(c.amount)}</td>
+   <td>${dateText(c.claim_date)}</td>
+   <td>${dateTime(c.created_at)}</td>
+  </tr>`).join(""):`<tr><td colspan="5" class="empty">No matching ROI claim records.</td></tr>`;
 }
-
-$("claimRows").innerHTML=records.map(x=>`
-<tr>
-<td class="member-id">${escapeHTML(officialMemberId(x.member_id))}</td>
-<td class="package">${escapeHTML(x.package_name||"—")}</td>
-<td>${escapeHTML(String(x.id||"").slice(0,8).toUpperCase())}</td>
-<td>${dateFormat(x.claim_date)}</td>
-<td class="green">${money(x.amount)}</td>
-<td>${dateTimeFormat(x.created_at)}</td>
-<td><span class="badge active">CREDITED</span></td>
-</tr>
-`).join("");
-}
-
-/* RECENT ACTIVITY */
 
 function renderRecent(){
-const records=membershipRecords.slice(0,10);
-
-if(!records.length){
-$("recentRows").innerHTML='<tr><td colspan="5" class="empty">No records found.</td></tr>';
-return;
+ const rows=[...purchases].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,8);
+ $("recentRows").innerHTML=rows.length?rows.map(p=>`
+  <tr>
+   <td class="gold">BRJ-${esc(p.member_id??p.official_member_id??"—")}</td>
+   <td>${esc(p.package_name||"—")}</td>
+   <td>${money(p.amount??p.purchase_amount)}</td>
+   <td>${statusBadge(p.status||p.purchase_status)}</td>
+   <td>${dateTime(p.created_at)}</td>
+  </tr>`).join(""):`<tr><td colspan="5" class="empty">No recent activity.</td></tr>`;
 }
-
-$("recentRows").innerHTML=records.map(x=>{
-const status=membershipStatus(x);
-return `<tr>
-<td class="member-id">${escapeHTML(officialMemberId(x.member_id))}</td>
-<td class="package">${escapeHTML(x.package_name)}</td>
-<td class="gold">${money(x.amount)}</td>
-<td><span class="badge ${status==="ACTIVE"?"active":"inactive"}">${escapeHTML(status)}</span></td>
-<td>${dateTimeFormat(x.created_at)}</td>
-</tr>`;
-}).join("");
-}
-
-/* CHARTS */
 
 function renderCharts(){
-if(typeof Chart==="undefined")return;
+ if(typeof Chart==="undefined") return;
 
-const labels=packageRecords.map(x=>x.package_name);
+ const labels=packages.map(p=>p.package_name||"Package");
+ const values=packages.map(p=>{
+  const name=String(p.package_name||"").toLowerCase();
+  return purchases.filter(x=>String(x.package_name||"").toLowerCase()===name)
+   .reduce((sum,x)=>sum+Number(x.amount??x.purchase_amount??0),0);
+ });
 
-const investments=labels.map(name=>
-membershipRecords
-.filter(x=>x.package_name===name)
-.reduce((sum,x)=>sum+Number(x.amount||0),0)
-);
+ if(investmentChart) investmentChart.destroy();
+ investmentChart=new Chart($("investmentChart"),{
+  type:"doughnut",
+  data:{labels,datasets:[{data:values,backgroundColor:["#e6bb58","#6ca8ff","#36d399","#b48aff","#ff8c9f","#8b9aaa"],borderColor:"#10141d",borderWidth:4,hoverOffset:8}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{color:"#aeb7c6",padding:16,usePointStyle:true,font:{size:10}}}}}
+ });
 
-const roiValues=labels.map(name=>
-claimRecords
-.filter(x=>x.package_name===name)
-.reduce((sum,x)=>sum+Number(x.amount||0),0)
-);
-
-if(investmentChart)investmentChart.destroy();
-if(roiChart)roiChart.destroy();
-
-const commonOptions={
-responsive:true,maintainAspectRatio:false,
-plugins:{legend:{labels:{color:"#aab4c4",font:{size:10}}}},
-scales:{
-x:{ticks:{color:"#8994a6"},grid:{color:"#ffffff08"}},
-y:{ticks:{color:"#8994a6"},grid:{color:"#ffffff10"},beginAtZero:true}
+ const lastClaims=[...claims].sort((a,b)=>new Date(a.claim_date||a.created_at||0)-new Date(b.claim_date||b.created_at||0)).slice(-7);
+ if(claimsChart) claimsChart.destroy();
+ claimsChart=new Chart($("claimsChart"),{
+  type:"bar",
+  data:{labels:lastClaims.map(c=>dateText(c.claim_date||c.created_at)),datasets:[{label:"ROI Claims (₹)",data:lastClaims.map(c=>Number(c.amount||0)),backgroundColor:"rgba(230,187,88,.7)",borderColor:"#ffe7a3",borderWidth:1,borderRadius:7}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
+   x:{ticks:{color:"#8993a5",font:{size:9}},grid:{display:false}},
+   y:{ticks:{color:"#8993a5",font:{size:9}},grid:{color:"rgba(255,255,255,.06)"}}
+  }}
+ });
 }
-};
 
-investmentChart=new Chart($("investmentChart"),{
-type:"bar",
-data:{labels,datasets:[{
-label:"Investment (₹)",data:investments,
-backgroundColor:"#e6bb58aa",borderColor:"#e6bb58",borderWidth:1,borderRadius:7
-}]},
-options:commonOptions
+function openPackageModal(){
+ if(adminRole!=="main_admin"){toast("Only Main Admin can manage packages.");return;}
+ $("modalTitle").textContent="Create New Package";
+ $("packageId").value="";
+ $("packageName").value="";
+ $("packagePrice").value="";
+ $("dailyRate").value="";
+ $("packageDuration").value="";
+ $("packageDescription").value="";
+ $("packageTerms").value="";
+ $("packageActive").value="true";
+ $("modalError").style.display="none";
+ $("packageModal").classList.add("show");
+}
+
+function editPackage(id){
+ if(adminRole!=="main_admin"){toast("Only Main Admin can edit packages.");return;}
+ const p=packages.find(x=>String(x.id||x.package_id)===String(id));
+ if(!p){toast("Package not found.");return;}
+ $("modalTitle").textContent="Edit Package Settings";
+ $("packageId").value=p.id||p.package_id||"";
+ $("packageName").value=p.package_name||"";
+ $("packagePrice").value=p.package_price??"";
+ $("dailyRate").value=packageRate(p)||"";
+ $("packageDuration").value=packageDuration(p)||"";
+ $("packageDescription").value=p.description||"";
+ $("packageTerms").value=p.terms_conditions||"";
+ $("packageActive").value=packageIsActive(p)?"true":"false";
+ $("modalError").style.display="none";
+ $("packageModal").classList.add("show");
+}
+
+function closePackageModal(){ $("packageModal").classList.remove("show"); }
+
+async function savePackage(){
+ if(adminRole!=="main_admin"){toast("Main Admin permission required.");return;}
+
+ const id=$("packageId").value.trim()||null;
+ const name=$("packageName").value.trim();
+ const price=Number($("packagePrice").value);
+ const rate=Number($("dailyRate").value);
+ const duration=parseInt($("packageDuration").value,10);
+ const description=$("packageDescription").value.trim();
+ const terms=$("packageTerms").value.trim();
+ const active=$("packageActive").value==="true";
+
+ const err=$("modalError");
+ err.style.display="none";
+
+ if(!name){err.textContent="Package name is required.";err.style.display="block";return;}
+ if(!Number.isFinite(price)||price<=0){err.textContent="Enter a valid package price.";err.style.display="block";return;}
+ if(!Number.isFinite(rate)||rate<=0){err.textContent="Daily ROI must be greater than zero.";err.style.display="block";return;}
+ if(!Number.isInteger(duration)||duration<1||duration>3650){err.textContent="Duration must be between 1 and 3650 days.";err.style.display="block";return;}
+
+ const btn=$("savePackageBtn");
+ btn.disabled=true;btn.textContent="Saving Securely...";
+
+ try{
+  const {data,error}=await supabase.rpc("brj_admin_save_package",{
+   p_package_id:id,
+   p_package_name:name,
+   p_package_price:price,
+   p_duration_days:duration,
+   p_daily_rate:rate,
+   p_description:description,
+   p_terms_conditions:terms,
+   p_is_active:active
+  });
+  if(error) throw error;
+
+  closePackageModal();
+  toast("Package saved successfully.");
+  await loadDashboard();
+ }catch(error){
+  console.error(error);
+  err.textContent=error.message||"Package could not be saved.";
+  err.style.display="block";
+ }finally{
+  btn.disabled=false;btn.textContent="Save Package";
+ }
+}
+
+function csvDownload(filename,rows){
+ if(!rows.length){toast("No records available to export.");return;}
+ const headers=Object.keys(rows[0]);
+ const csv=[headers.join(","),...rows.map(row=>headers.map(h=>{
+  const value=String(row[h]??"").replace(/"/g,'""');
+  return `"${value}"`;
+ }).join(","))].join("\r\n");
+
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download=filename;a.click();
+ URL.revokeObjectURL(url);
+ toast("CSV export generated.");
+}
+
+function exportCSV(type){
+ if(type==="purchases"){
+  csvDownload("BRJ_EMPIRE_Memberships.csv",purchases.map(p=>({
+   member_id:p.member_id??p.official_member_id??"",
+   package:p.package_name||"",
+   investment:p.amount??p.purchase_amount??"",
+   daily_roi:p.daily_rate??p.roi_daily_rate??"",
+   duration_days:p.duration_days??p.roi_duration_days??"",
+   status:p.status??p.purchase_status??"",
+   activated_at:p.activated_at||"",
+   expires_at:p.expires_at||"",
+   created_at:p.created_at||""
+  })));
+ }else{
+  csvDownload("BRJ_EMPIRE_ROI_Claims.csv",claims.map(c=>({
+   member_id:c.member_id??c.official_member_id??"",
+   package:c.package_name||"",
+   amount:c.amount||"",
+   claim_date:c.claim_date||"",
+   created_at:c.created_at||""
+  })));
+ }
+}
+
+function goDashboard(){location.href="admin-dashboard.html";}
+
+async function init(){
+ try{
+  const ok=await verifyAdmin();
+  if(!ok)return;
+  $("app").style.display="block";
+  await loadDashboard();
+ }catch(error){
+  console.error(error);
+  showFatal(error.message||"Unable to verify administrator access.");
+ }
+}
+
+$("packageModal").addEventListener("click",e=>{
+ if(e.target===$("packageModal"))closePackageModal();
 });
 
-roiChart=new Chart($("roiChart"),{
-type:"doughnut",
-data:{labels,datasets:[{
-data:roiValues,
-backgroundColor:["#e6bb58","#4cda9a","#66aaff","#bd8aff","#ff8b79","#6bd4d1"],
-borderColor:"#111823",borderWidth:3
-}]},
-options:{
-responsive:true,maintainAspectRatio:false,
-plugins:{legend:{position:"bottom",labels:{color:"#aab4c4",padding:14,font:{size:10}}}}
-}
-});
-}
-
-/* PACKAGE EDITOR */
-
-function openPackageModal(pkg=null){
-if(!canManagePackages()){
-showError("Only Main Admin can manage package configuration.");
-return;
-}
-
-$("packageForm").reset();
-$("packageId").value=pkg?.id||"";
-$("modalTitle").textContent=pkg?"EDIT PACKAGE":"CREATE PACKAGE";
-
-$("packageName").value=pkg?.package_name||"";
-$("packagePrice").value=pkg?.package_price??"";
-$("dailyRate").value=pkg?.daily_rate??"";
-$("durationDays").value=pkg?.roi_duration??pkg?.duration_days??25;
-$("packageDescription").value=pkg?.description||"";
-$("packageTerms").value=pkg?.terms_conditions||"";
-$("packageActive").checked=pkg?pkg.is_active===true:true;
-
-updateMaxROI();
-$("packageModal").classList.add("show");
-}
-
-function closePackageModal(){
-$("packageModal").classList.remove("show");
-}
-
-function updateMaxROI(){
-const rate=Number($("dailyRate").value||0);
-const days=Number($("durationDays").value||0);
-$("maxROI").value=money(rate*days);
-}
-
-async function savePackage(event){
-event.preventDefault();
-
-if(!canManagePackages())throw new Error("Main Admin permission required.");
-
-const id=$("packageId").value||null;
-const name=$("packageName").value.trim();
-const price=Number($("packagePrice").value);
-const daily=Number($("dailyRate").value);
-const duration=Number($("durationDays").value);
-
-if(!name)throw new Error("Package name is required.");
-if(!Number.isFinite(price)||price<=0)throw new Error("Enter a valid package price.");
-if(!Number.isFinite(daily)||daily<=0)throw new Error("Enter a valid daily ROI.");
-if(!Number.isInteger(duration)||duration<1||duration>3650)throw new Error("Duration must be between 1 and 3650 days.");
-
-const button=$("savePackageBtn");
-button.disabled=true;
-button.textContent="SAVING...";
-
-try{
-const {data,error}=await DB.rpc("brj_admin_save_package",{
-p_package_id:id,
-p_package_name:name,
-p_package_price:price,
-p_duration_days:duration,
-p_daily_rate:daily,
-p_description:$("packageDescription").value.trim(),
-p_terms_conditions:$("packageTerms").value.trim(),
-p_is_active:$("packageActive").checked
-});
-
-if(error)throw error;
-
-closePackageModal();
-showSuccess("Package configuration saved successfully.");
-await loadOverview();
-
-}catch(error){
-throw error;
-}finally{
-button.disabled=false;
-button.textContent="SAVE PACKAGE";
-}
-}
-
-/* CSV EXPORT */
-
-function exportCSV(filename,rows){
-if(!rows.length){
-showError("No records available to export.");
-return;
-}
-
-const keys=Object.keys(rows[0]);
-const quote=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
-const csv=[
-keys.map(quote).join(","),
-...rows.map(row=>keys.map(k=>quote(row[k])).join(","))
-].join("\r\n");
-
-const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download=filename;
-a.click();
-URL.revokeObjectURL(url);
-}
-
-function exportMembershipData(){
-exportCSV("BRJ_EMPIRE_Memberships.csv",filteredMemberships().map(x=>({
-member_id:x.member_id,
-package:x.package_name,
-investment:x.amount,
-daily_roi_snapshot:x.daily_rate,
-duration_days:x.duration_days,
-status:x.status,
-activated_at:x.activated_at,
-expires_at:x.expires_at,
-created_at:x.created_at
-})));
-}
-
-function exportClaimData(){
-exportCSV("BRJ_EMPIRE_ROI_Claims.csv",filteredClaims().map(x=>({
-member_id:x.member_id,
-package:x.package_name,
-claim_id:x.id,
-purchase_id:x.purchase_id,
-claim_date:x.claim_date,
-amount:x.amount,
-created_at:x.created_at,
-status:"CREDITED"
-})));
-}
-
-/* REFRESH */
-
-async function loadDashboard(){
-if(loading)return;
-if(!adminVerified)throw new Error("Administrator verification required.");
-
-loading=true;
-$("refreshBtn").disabled=true;
-$("refreshBtn").textContent="LOADING...";
-$("message").style.display="none";
-$("loadingStatus").textContent="Synchronizing secure ROI records...";
-
-try{
-await loadOverview();
-$("loadingStatus").textContent="Last synchronized: "+dateTimeFormat(new Date());
-showSuccess("ROI Command Center synchronized successfully.");
-}catch(error){
-console.error("BRJ ROI ERROR:",error);
-$("loadingStatus").textContent="Data synchronization failed.";
-showError("ROI dashboard: "+(error.message||"Unknown error"));
-}finally{
-loading=false;
-$("refreshBtn").disabled=false;
-$("refreshBtn").textContent="↻ REFRESH";
-}
-}
-
-/* EVENTS */
-
-$("refreshBtn").addEventListener("click",loadDashboard);
-$("addPackageBtn").addEventListener("click",()=>openPackageModal());
-$("closeModal").addEventListener("click",closePackageModal);
-$("cancelModal").addEventListener("click",closePackageModal);
-$("packageForm").addEventListener("submit",async event=>{
-try{await savePackage(event);}
-catch(error){
-console.error(error);
-showError("Package save failed: "+(error.message||"Unknown error"));
-}
-});
-
-$("packageModal").addEventListener("click",event=>{
-if(event.target===$("packageModal"))closePackageModal();
-});
-
-$("dailyRate").addEventListener("input",updateMaxROI);
-$("durationDays").addEventListener("input",updateMaxROI);
-
-$("membershipSearch").addEventListener("input",renderMemberships);
-$("membershipFilter").addEventListener("change",renderMemberships);
-$("claimSearch").addEventListener("input",renderClaims);
-
-$("exportMemberships").addEventListener("click",exportMembershipData);
-$("exportClaims").addEventListener("click",exportClaimData);
-
-/* INITIALIZATION */
-
-(async()=>{
-try{
-const verified=await verifyAdmin();
-if(!verified)return;
-await loadDashboard();
-}catch(error){
-console.error("BRJ ROI INITIALIZATION ERROR:",error);
-$("loadingStatus").textContent="Administrator verification failed.";
-showError(error.message||"Unable to initialize ROI Command Center.");
-}
-})();
+init();
 </script>
-
 </body>
 </html>
