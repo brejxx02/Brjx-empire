@@ -55,7 +55,7 @@ header{position:sticky;top:0;z-index:100;background:rgba(8,10,16,.94);backdrop-f
 .package-price{font-size:31px;font-weight:950;color:var(--gold2);margin-top:17px}
 .package-info{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:20px}
 .package-info small{font-size:10px;color:var(--muted)}
-.package-info strong{display:block;font-size:13px;margin-top:7px}
+.package-info strong{display:block;font-size:13px;margin-top:7px;overflow-wrap:anywhere}
 .claim-info{padding:13px;margin-top:18px;background:#101722;border:1px solid #344050;border-radius:11px;font-size:10px;line-height:1.8;color:#aab4c4}
 .claim-btn{width:100%;margin-top:15px;padding:15px;border-radius:11px;border:1px solid #80632b;background:linear-gradient(120deg,#e6bb58,#ffe29a);color:#17130a;font-size:12px;font-weight:1000;letter-spacing:1px}
 .claim-btn:disabled{opacity:.55;cursor:not-allowed}
@@ -93,7 +93,6 @@ td{padding:15px 12px;border-top:1px solid #273140;font-size:11px;white-space:now
 </head>
 
 <body>
-
 <header>
 <div class="header-inner">
 <div class="brand-area">
@@ -105,7 +104,6 @@ td{padding:15px 12px;border-top:1px solid #273140;font-size:11px;white-space:now
 </header>
 
 <main class="wrapper">
-
 <div class="heading">
 <small>BRJ EMPIRE · MEMBER SERVICES</small>
 <h1>ROI Overview</h1>
@@ -171,19 +169,13 @@ td{padding:15px 12px;border-top:1px solid #273140;font-size:11px;white-space:now
 <strong>IMPORTANT INFORMATION</strong>
 <p>Only verified database records are displayed. Claim requests are processed by secure server-side verification. The dashboard does not create or guarantee earnings. All payouts remain subject to applicable terms and regulatory requirements.</p>
 </div>
-
 <div class="footer">BRJ EMPIRE · PREMIUM ROI CENTER<br>Official Member Services</div>
-
 </main>
 
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
-
-/* =================================
-   BRJ EMPIRE ROI SYSTEM
-================================= */
 
 let db=null;
 let currentUser=null;
@@ -195,12 +187,12 @@ let roiSettings=[];
 let packageSettings={};
 let loading=false;
 
-function el(id){
-    return document.getElementById(id);
-}
+const ROI_CYCLE_DAYS=25;
+
+function el(id){return document.getElementById(id);}
 
 function getDatabase(){
-    return window.brjSupabase || window.supabaseClient || null;
+    return window.brjSupabase||window.supabaseClient||null;
 }
 
 function setStatus(message){
@@ -222,9 +214,7 @@ function showToast(message){
     toast.textContent=message;
     toast.classList.add("show");
     clearTimeout(window.toastTimer);
-    window.toastTimer=setTimeout(()=>{
-        toast.classList.remove("show");
-    },3500);
+    window.toastTimer=setTimeout(()=>toast.classList.remove("show"),3500);
 }
 
 function money(value){
@@ -247,13 +237,28 @@ function formatDate(value){
     });
 }
 
-function todayIndia(){
+function indiaDateFromValue(value){
+    if(!value)return null;
+    const d=new Date(value);
+    if(Number.isNaN(d.getTime()))return null;
     return new Intl.DateTimeFormat("en-CA",{
         timeZone:"Asia/Kolkata",
         year:"numeric",
         month:"2-digit",
         day:"2-digit"
-    }).format(new Date());
+    }).format(d);
+}
+
+function todayIndia(){
+    return indiaDateFromValue(new Date());
+}
+
+function dateDifferenceDays(start,end){
+    if(!start||!end)return null;
+    const a=new Date(start+"T00:00:00Z");
+    const b=new Date(end+"T00:00:00Z");
+    if(Number.isNaN(a.getTime())||Number.isNaN(b.getTime()))return null;
+    return Math.round((b-a)/86400000);
 }
 
 function showEmpty(emptyId,tableId,hasData){
@@ -267,12 +272,9 @@ function addCell(row,value){
     row.appendChild(td);
 }
 
-/* =================================
-   ROI SETTINGS
-================================= */
+/* PACKAGE AND ROI SETTINGS */
 
 async function loadROISettings(){
-
     const {data:settings,error:settingsError}=await db
         .from("brj_roi_settings")
         .select("package_id,daily_rate,duration_days,is_active");
@@ -281,7 +283,7 @@ async function loadROISettings(){
 
     const {data:packages,error:packageError}=await db
         .from("brj_packages")
-        .select("id,package_name,package_price,duration_days");
+        .select("id,package_name,package_price,duration_days,is_active");
 
     if(packageError)throw packageError;
 
@@ -289,30 +291,27 @@ async function loadROISettings(){
     packageSettings={};
 
     (packages||[]).forEach(pkg=>{
-
         const setting=roiSettings.find(item=>
             String(item.package_id)===String(pkg.id)
         );
 
         if(!setting)return;
 
-        packageSettings[String(pkg.package_name).trim().toLowerCase()]={
+        const key=String(pkg.package_name||"").trim().toLowerCase();
+
+        packageSettings[key]={
             dailyRate:Number(setting.daily_rate||0),
-            duration:Number(setting.duration_days||pkg.duration_days||25),
-            active:setting.is_active===true,
+            duration:Number(setting.duration_days||pkg.duration_days||0),
+            roiActive:setting.is_active===true,
+            packageActive:pkg.is_active===true,
             price:Number(pkg.package_price||0)
         };
-
     });
-
 }
 
-/* =================================
-   INVESTMENTS
-================================= */
+/* INVESTMENT RECORDS */
 
 async function loadMemberships(){
-
     const {data,error}=await db
         .from("member_package_purchases")
         .select(`
@@ -337,26 +336,20 @@ async function loadMemberships(){
     let active=0;
     let completed=0;
 
-    const activeItems=[];
-    const now=new Date();
+    const now=Date.now();
 
     memberPackages.forEach(item=>{
-
         const amount=Number(item.purchase_amount||0);
         const status=String(item.purchase_status||"").toUpperCase();
-
-        const expired=item.expires_at&&new Date(item.expires_at)<=now;
+        const expired=item.expires_at&&new Date(item.expires_at).getTime()<=now;
 
         total+=amount;
 
         if(status==="ACTIVE"&&!expired){
             active+=amount;
-            activeItems.push(item);
-        }
-        else if(status==="COMPLETED"||status==="EXPIRED"||expired){
+        }else if(status==="COMPLETED"||status==="EXPIRED"||expired){
             completed+=amount;
         }
-
     });
 
     el("totalInvestment").textContent="₹"+money(total);
@@ -364,19 +357,93 @@ async function loadMemberships(){
     el("completedInvestment").textContent="₹"+money(completed);
 
     renderInvestmentHistory();
-    renderActivePackages(activeItems);
-
 }
 
-/* =================================
-   PACKAGE CARDS
-================================= */
+/* CLAIM ELIGIBILITY */
 
-function renderActivePackages(items){
+function getClaimState(item){
+    const key=String(item.package_name||"").trim().toLowerCase();
+    const setting=packageSettings[key];
 
+    const claims=roiClaims.filter(claim=>
+        String(claim.purchase_id)===String(item.id)
+    );
+
+    const today=todayIndia();
+    const todayClaimed=claims.some(claim=>
+        String(claim.claim_date).slice(0,10)===today
+    );
+
+    const count=claims.length;
+    const startDate=indiaDateFromValue(item.activated_at);
+    const endDate=indiaDateFromValue(item.expires_at);
+
+    let cycleValid=false;
+    let cycleDay=null;
+
+    if(startDate&&today){
+        const elapsed=dateDifferenceDays(startDate,today);
+        if(elapsed!==null&&elapsed>=0&&elapsed<ROI_CYCLE_DAYS){
+            cycleValid=true;
+            cycleDay=elapsed+1;
+        }
+    }
+
+    const purchaseActive=
+        String(item.purchase_status||"").toUpperCase()==="ACTIVE"&&
+        !!item.activated_at&&
+        !!item.expires_at&&
+        new Date(item.activated_at).getTime()<=Date.now()&&
+        new Date(item.expires_at).getTime()>Date.now();
+
+    const settingsActive=!!setting&&
+        setting.roiActive&&
+        setting.packageActive&&
+        setting.dailyRate>0&&
+        setting.duration===ROI_CYCLE_DAYS;
+
+    let reason="";
+
+    if(!purchaseActive){
+        reason="This investment is not currently active.";
+    }else if(!settingsActive){
+        reason="ROI is inactive or package settings are not enabled.";
+    }else if(!cycleValid){
+        reason="The 25-day ROI claim period is not currently active.";
+    }else if(count>=ROI_CYCLE_DAYS){
+        reason="All 25 daily claims have been used.";
+    }else if(todayClaimed){
+        reason="Today's claim has already been recorded.";
+    }else{
+        reason="Daily claim rate: ₹"+money(setting.dailyRate)+". Server verification is required.";
+    }
+
+    return{
+        setting,
+        claims,
+        count,
+        todayClaimed,
+        cycleValid,
+        cycleDay,
+        purchaseActive,
+        settingsActive,
+        canClaim:purchaseActive&&settingsActive&&cycleValid&&count<ROI_CYCLE_DAYS&&!todayClaimed,
+        reason
+    };
+}
+
+/* ACTIVE PACKAGE CARDS */
+
+function renderActivePackages(){
     const box=el("activePackageList");
 
-    if(!items.length){
+    const activeItems=memberPackages.filter(item=>
+        String(item.purchase_status||"").toUpperCase()==="ACTIVE"&&
+        item.expires_at&&
+        new Date(item.expires_at).getTime()>Date.now()
+    );
+
+    if(!activeItems.length){
         box.innerHTML=`
         <div class="empty">
         <div class="empty-icon">💼</div>
@@ -388,28 +455,17 @@ function renderActivePackages(items){
 
     box.innerHTML="";
 
-    items.forEach(item=>{
+    activeItems.forEach(item=>{
+        const state=getClaimState(item);
+        const setting=state.setting;
+        const rate=setting?setting.dailyRate:0;
+
+        const claimedTotal=state.claims.reduce((sum,claim)=>
+            sum+Number(claim.amount||0),0
+        );
 
         const card=document.createElement("div");
         card.className="package-card";
-
-        const key=String(item.package_name||"").trim().toLowerCase();
-        const setting=packageSettings[key];
-
-        const rate=setting?setting.dailyRate:0;
-        const roiActive=!!setting&&setting.active&&rate>0;
-
-        const claims=roiClaims.filter(claim=>
-            String(claim.purchase_id)===String(item.id)
-        );
-
-        const claimedToday=claims.some(claim=>
-            String(claim.claim_date).slice(0,10)===todayIndia()
-        );
-
-        const claimedTotal=claims.reduce((sum,claim)=>
-            sum+Number(claim.amount||0),0
-        );
 
         const top=document.createElement("div");
         top.className="package-top";
@@ -418,9 +474,8 @@ function renderActivePackages(items){
         name.textContent=item.package_name||"Membership";
 
         const badge=document.createElement("span");
-        badge.className=roiActive?"status":"status inactive";
-        badge.textContent=roiActive?"ROI ACTIVE":"ROI INACTIVE";
-
+        badge.className=state.canClaim||state.settingsActive?"status":"status inactive";
+        badge.textContent=state.settingsActive?"ROI ACTIVE":"ROI INACTIVE";
         top.append(name,badge);
 
         const amount=document.createElement("div");
@@ -435,8 +490,8 @@ function renderActivePackages(items){
             ["End Date",formatDate(item.expires_at)],
             ["Daily Rate","₹"+money(rate)],
             ["Claimed ROI","₹"+money(claimedTotal)],
-            ["Duration",getDuration(item.activated_at,item.expires_at)],
-            ["Claimed Days",claims.length]
+            ["Cycle Day",state.cycleDay?state.cycleDay+" / 25":"--"],
+            ["Claimed Days",state.count+" / 25"]
         ];
 
         details.forEach(([label,value])=>{
@@ -451,24 +506,16 @@ function renderActivePackages(items){
 
         const notice=document.createElement("div");
         notice.className="claim-info";
-
-        if(!roiActive){
-            notice.textContent="ROI is currently inactive. Please wait for authorized activation.";
-        }
-        else if(claimedToday){
-            notice.textContent="Today's claim has already been recorded for this package.";
-        }
-        else{
-            notice.textContent="Daily claim rate: ₹"+money(rate)+". Server verification is required.";
-        }
+        notice.textContent=state.reason;
 
         const button=document.createElement("button");
-        button.className=roiActive&&!claimedToday?"claim-btn":"claim-btn not-ready";
+        button.className=state.canClaim?"claim-btn":"claim-btn not-ready";
+        button.textContent=state.canClaim?"CLAIM ROI":
+            state.todayClaimed?"ALREADY CLAIMED TODAY":
+            state.count>=ROI_CYCLE_DAYS?"25 CLAIMS COMPLETED":
+            !state.settingsActive?"ROI NOT ACTIVE":"CLAIM NOT AVAILABLE";
 
-        button.textContent=!roiActive?"ROI NOT ACTIVE":
-            claimedToday?"ALREADY CLAIMED TODAY":"CLAIM ROI";
-
-        button.disabled=!roiActive||claimedToday;
+        button.disabled=!state.canClaim;
 
         button.addEventListener("click",()=>{
             claimROI(item.id,button);
@@ -476,55 +523,30 @@ function renderActivePackages(items){
 
         card.append(top,amount,info,notice,button);
         box.appendChild(card);
-
     });
-
 }
 
-function getDuration(start,end){
-
-    if(!start||!end)return "--";
-
-    const difference=new Date(end).getTime()-new Date(start).getTime();
-
-    if(!Number.isFinite(difference))return "--";
-
-    return Math.max(0,Math.round(difference/86400000))+" Days";
-
-}
-
-/* =================================
-   INVESTMENT HISTORY
-================================= */
+/* INVESTMENT HISTORY */
 
 function renderInvestmentHistory(){
-
     const tbody=el("investmentRecords");
     tbody.innerHTML="";
 
     showEmpty("investmentEmpty","investmentTable",memberPackages.length>0);
 
     memberPackages.forEach(item=>{
-
         const row=document.createElement("tr");
-
         addCell(row,item.package_name);
         addCell(row,"₹"+money(item.purchase_amount));
         addCell(row,formatDate(item.activated_at||item.created_at));
         addCell(row,item.purchase_status);
-
         tbody.appendChild(row);
-
     });
-
 }
 
-/* =================================
-   VERIFIED ROI LEDGER
-================================= */
+/* VERIFIED ROI CLAIMS */
 
 async function loadROILedger(){
-
     const {data,error}=await db
         .from("brj_roi_claims")
         .select(`
@@ -533,6 +555,7 @@ async function loadROILedger(){
             user_id,
             claim_date,
             amount,
+            wallet_balance_after,
             created_at
         `)
         .eq("user_id",currentUser.id)
@@ -552,62 +575,44 @@ async function loadROILedger(){
     calendarRecords={};
 
     roiClaims.forEach(item=>{
-
         const amount=Number(item.amount||0);
-
         if(!Number.isFinite(amount))return;
 
         totalROI+=amount;
 
-        const key=String(item.claim_date).slice(0,10);
-        calendarRecords[key]="credited";
+        const key=String(item.claim_date||"").slice(0,10);
+        if(key)calendarRecords[key]="credited";
 
         const dailyRow=document.createElement("tr");
-
         addCell(dailyRow,formatDate(item.claim_date));
         addCell(dailyRow,"₹"+money(amount));
         addCell(dailyRow,"CREDITED");
-
         dailyBody.appendChild(dailyRow);
 
         const transactionRow=document.createElement("tr");
-
-        addCell(transactionRow,String(item.id).substring(0,8).toUpperCase());
+        addCell(transactionRow,String(item.id||"").substring(0,8).toUpperCase());
         addCell(transactionRow,formatDate(item.created_at));
         addCell(transactionRow,"₹"+money(amount));
         addCell(transactionRow,"CREDITED");
-
         transactionBody.appendChild(transactionRow);
-
     });
 
     el("totalROI").textContent=money(totalROI);
 
-    /* No pending amount is invented. */
+    /* Pending ROI is not calculated because no pending-earnings
+       database source has been configured. */
     el("pendingROI").textContent="₹0.00";
 
     showEmpty("dailyEmpty","dailyTable",roiClaims.length>0);
     showEmpty("transactionEmpty","transactionTable",roiClaims.length>0);
 
-    el("accountStatus").textContent="CONNECTED";
-
     renderCalendar();
-
-    renderActivePackages(
-        memberPackages.filter(item=>
-            String(item.purchase_status).toUpperCase()==="ACTIVE"&&
-            (!item.expires_at||new Date(item.expires_at)>new Date())
-        )
-    );
-
+    renderActivePackages();
 }
 
-/* =================================
-   SECURE ROI CLAIM RPC
-================================= */
+/* SECURE SERVER-SIDE CLAIM */
 
 async function claimROI(purchaseId,button){
-
     if(!purchaseId){
         showToast("Package record unavailable.");
         return;
@@ -620,17 +625,13 @@ async function claimROI(purchaseId,button){
 
     if(button.disabled)return;
 
+    button.disabled=true;
+    button.textContent="VERIFYING...";
+
     try{
-
-        button.disabled=true;
-        button.textContent="VERIFYING...";
-
-        const {data,error}=await db.rpc(
-            "brj_claim_daily_roi",
-            {
-                p_purchase_id:purchaseId
-            }
-        );
+        const {data,error}=await db.rpc("brj_claim_daily_roi",{
+            p_purchase_id:purchaseId
+        });
 
         if(error)throw error;
 
@@ -642,48 +643,47 @@ async function claimROI(purchaseId,button){
             }catch(e){}
         }
 
-        if(!result||result.success!==true){
+        if(Array.isArray(result)){
+            result=result[0];
+        }
 
+        if(!result||result.success!==true){
             throw new Error(
                 result&&result.message
                 ?result.message
                 :"Claim verification failed."
             );
-
         }
 
         showToast("ROI ₹"+money(result.amount)+" credited successfully.");
 
         await loadROI();
 
-    }
-    catch(error){
-
+    }catch(error){
         console.error("BRJ ROI CLAIM ERROR:",error);
 
         showToast(error.message||"ROI claim failed.");
 
-        button.disabled=false;
-        button.textContent="CLAIM ROI";
-
+        try{
+            await loadROI();
+        }catch(refreshError){
+            console.error(refreshError);
+            button.disabled=false;
+            button.textContent="CLAIM ROI";
+        }
     }
-
 }
 
-/* =================================
-   CALENDAR
-================================= */
+/* CALENDAR */
 
 function renderCalendar(){
-
     const year=calendarDate.getFullYear();
     const month=calendarDate.getMonth();
 
-    el("calendarMonth").textContent=
-        calendarDate.toLocaleDateString("en-IN",{
-            month:"long",
-            year:"numeric"
-        });
+    el("calendarMonth").textContent=calendarDate.toLocaleDateString("en-IN",{
+        month:"long",
+        year:"numeric"
+    });
 
     const grid=el("calendarGrid");
     grid.innerHTML="";
@@ -705,7 +705,6 @@ function renderCalendar(){
     }
 
     for(let day=1;day<=totalDays;day++){
-
         const cell=document.createElement("div");
         cell.className="calendar-date";
         cell.textContent=day;
@@ -716,38 +715,30 @@ function renderCalendar(){
 
         if(calendarRecords[key]==="credited"){
             cell.classList.add("credited");
+            cell.title="ROI credited";
         }
 
         grid.appendChild(cell);
-
     }
-
 }
 
 function changeMonth(value){
-
     calendarDate.setMonth(calendarDate.getMonth()+value);
     renderCalendar();
-
 }
 
-/* =================================
-   MAIN LOADER
-================================= */
+/* MAIN LOADER */
 
 async function loadROI(){
-
     if(loading)return;
 
     loading=true;
 
     const button=el("refreshBtn");
-
     button.disabled=true;
     button.textContent="LOADING...";
 
     try{
-
         hideError();
 
         db=getDatabase();
@@ -759,14 +750,11 @@ async function loadROI(){
         setStatus("Checking login...");
 
         const {data,error}=await db.auth.getSession();
-
         if(error)throw error;
 
         if(!data||!data.session){
-
             location.href="index.html";
             return;
-
         }
 
         currentUser=data.session.user;
@@ -785,44 +773,31 @@ async function loadROI(){
         await loadROILedger();
 
         setStatus("Account data loaded successfully.");
-
         el("accountStatus").textContent="CONNECTED";
 
-    }
-    catch(error){
-
+    }catch(error){
         console.error("BRJ ROI ERROR:",error);
 
         setStatus("Account loading failed.");
 
-        showError(
-            error&&error.message
+        showError(error&&error.message
             ?error.message
             :"Unknown database error."
         );
 
         el("accountStatus").textContent="ERROR";
-
         showToast("Unable to load ROI account.");
 
-    }
-    finally{
-
+    }finally{
         loading=false;
-
         button.disabled=false;
         button.textContent="↻ REFRESH";
-
     }
-
 }
 
-/* =================================
-   AUTH
-================================= */
+/* AUTH */
 
 window.addEventListener("load",loadROI);
-
 </script>
 
 </body>
