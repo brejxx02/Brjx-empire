@@ -104,9 +104,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   border-radius:12px;
   font-size:17px;
 }
-.page-heading{
-  margin:27px 0 19px;
-}
+.page-heading{margin:27px 0 19px}
 .eyebrow{
   color:var(--gold);
   font-size:10px;
@@ -202,10 +200,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   border-radius:16px;
   padding:17px;
 }
-.stat-icon{
-  font-size:18px;
-  margin-bottom:13px;
-}
+.stat-icon{font-size:18px;margin-bottom:13px}
 .stat-label{
   font-size:10px;
   color:var(--muted);
@@ -238,10 +233,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   gap:12px;
   margin-bottom:16px;
 }
-.panel-title{
-  font-size:15px;
-  font-weight:900;
-}
+.panel-title{font-size:15px;font-weight:900}
 .panel-subtitle{
   font-size:10px;
   color:var(--muted);
@@ -304,10 +296,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   background:#202a38;
   border:1px solid var(--border);
 }
-.btn:disabled{
-  opacity:.45;
-  cursor:not-allowed;
-}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .referral-actions{
   display:flex;
   gap:9px;
@@ -367,12 +356,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-size:12px;
   font-weight:950;
 }
-.level-count{
-  color:var(--muted);
+.level-rate{
+  color:var(--gold);
   font-size:10px;
+  font-weight:900;
+  margin-top:5px;
 }
+.level-count{color:var(--muted);font-size:10px}
 .level-stats{
   display:flex;
+  flex-wrap:wrap;
   gap:13px;
   margin:12px 0;
   font-size:10px;
@@ -387,9 +380,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   padding:12px 0;
   border-top:1px solid rgba(255,255,255,.055);
 }
-.member-main{
-  min-width:0;
-}
+.member-main{min-width:0}
 .member-name{
   font-size:11px;
   font-weight:850;
@@ -401,19 +392,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   margin-top:5px;
   line-height:1.5;
 }
-.member-right{
-  flex-shrink:0;
-  text-align:right;
-}
-.status{
-  font-size:9px;
-  font-weight:950;
-}
-.view-btn{
-  margin-top:7px;
-  padding:6px 9px;
-  font-size:9px;
-}
+.member-right{flex-shrink:0;text-align:right}
+.status{font-size:9px;font-weight:950}
+.view-btn{margin-top:7px;padding:6px 9px;font-size:9px}
 .empty{
   padding:22px 10px;
   text-align:center;
@@ -421,10 +402,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-size:11px;
   line-height:1.7;
 }
-.table-wrap{
-  overflow-x:auto;
-  -webkit-overflow-scrolling:touch;
-}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{
   width:100%;
   min-width:520px;
@@ -443,10 +421,7 @@ th{
   font-weight:900;
 }
 td{color:#dce1e8}
-.amount{
-  color:var(--gold2);
-  font-weight:900;
-}
+.amount{color:var(--gold2);font-weight:900}
 .notice{
   color:var(--muted);
   background:#0b111a;
@@ -457,9 +432,7 @@ td{color:#dce1e8}
   font-size:10px;
   line-height:1.7;
 }
-.notice strong{
-  color:var(--gold2);
-}
+.notice strong{color:var(--gold2)}
 .loading{
   text-align:center;
   padding:25px;
@@ -476,9 +449,7 @@ td{color:#dce1e8}
   font-size:11px;
   line-height:1.6;
 }
-.success{
-  color:var(--green);
-}
+.success{color:var(--green)}
 .modal{
   display:none;
   position:fixed;
@@ -506,10 +477,7 @@ td{color:#dce1e8}
   align-items:center;
   margin-bottom:14px;
 }
-.modal-head h3{
-  color:var(--gold2);
-  font-size:16px;
-}
+.modal-head h3{color:var(--gold2);font-size:16px}
 .close-btn{
   background:none;
   border:0;
@@ -583,229 +551,239 @@ td{color:#dce1e8}
 
 <main class="container">
 
-  <header class="header">
-    <div class="brand">
-      BRJ EMPIRE
-      <small>MEMBER PORTAL</small>
+<header class="header">
+  <div class="brand">
+    BRJ EMPIRE
+    <small>MEMBER PORTAL</small>
+  </div>
+
+  <div class="header-right">
+    <button class="back-btn" type="button"
+      onclick="goBack()" aria-label="Go back">←</button>
+
+    <div class="header-id" id="memberId">Member ID: Loading</div>
+
+    <button class="icon-btn" id="refreshBtn"
+      type="button" aria-label="Refresh data"
+      onclick="refreshData()">↻</button>
+  </div>
+</header>
+
+<section class="page-heading">
+  <div class="eyebrow">BRJ EMPIRE · NETWORK</div>
+  <h1 class="page-title">My Team</h1>
+  <div class="subtitle">
+    Your verified referral network, team activity and account records.
+  </div>
+</section>
+
+<section class="hero">
+  <div class="hero-top">
+    <div class="hero-label">TOTAL VERIFIED TEAM</div>
+    <div class="live-badge">● DATABASE CONNECTED</div>
+  </div>
+
+  <div class="hero-value" id="totalTeam">--</div>
+
+  <div class="hero-note">
+    Verified members in your referral network · Level 1–10
+  </div>
+
+  <div class="hero-bottom">
+    <div class="hero-chip">
+      Direct referrals: <strong id="directCount">--</strong>
     </div>
-
-    <div class="header-right">
-
-      <button class="back-btn" type="button"
-        onclick="goBack()"
-        aria-label="Go back">←</button>
-
-      <div class="header-id" id="memberId">Member ID: Loading</div>
-
-      <button class="icon-btn" id="refreshBtn" type="button"
-        aria-label="Refresh data" onclick="refreshData()">↻</button>
-
+    <div class="hero-chip">
+      Active packages: <strong id="heroActive">--</strong>
     </div>
-  </header>
+  </div>
+</section>
 
-  <section class="page-heading">
-    <div class="eyebrow">BRJ EMPIRE · NETWORK</div>
-    <h1 class="page-title">My Team</h1>
-    <div class="subtitle">
-      Your verified referral network, team activity and account records.
+<section class="stats-grid">
+
+  <div class="stat">
+    <div class="stat-icon">♙</div>
+    <div class="stat-label">TOTAL TEAM</div>
+    <div class="stat-value" id="totalMembers">--</div>
+    <div class="stat-sub">Verified referral records</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-icon">✦</div>
+    <div class="stat-label">ACTIVE TEAM</div>
+    <div class="stat-value" id="activeMembers">--</div>
+    <div class="stat-sub">Successfully activated packages</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-icon">◌</div>
+    <div class="stat-label">INACTIVE TEAM</div>
+    <div class="stat-value" id="inactiveMembers">--</div>
+    <div class="stat-sub">No currently active package</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-icon">₹</div>
+    <div class="stat-label">RECORDED COMMISSION</div>
+    <div class="stat-value" id="commissionTotal">₹0.00</div>
+    <div class="stat-sub">Existing database entries only</div>
+  </div>
+
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <div class="panel-title">My Referral Link</div>
+      <div class="panel-subtitle">Your personal signup invitation</div>
     </div>
-  </section>
+    <span class="badge">PERSONAL</span>
+  </div>
 
-  <section class="hero">
-    <div class="hero-top">
-      <div class="hero-label">TOTAL VERIFIED TEAM</div>
-      <div class="live-badge">● DATABASE CONNECTED</div>
+  <div class="referral-code">
+    <div>
+      <small>YOUR REFERRAL CODE</small>
+      <strong id="referralCode">Loading...</strong>
     </div>
+    <button class="btn btn-secondary" id="copyCodeBtn"
+      type="button" onclick="copyReferralCode()" disabled>
+      COPY CODE
+    </button>
+  </div>
 
-    <div class="hero-value" id="totalTeam">--</div>
+  <input class="referral-link" id="referralLink"
+    readonly placeholder="Loading your referral link...">
 
-    <div class="hero-note">
-      Verified members in your referral network · Level 1–10
-    </div>
+  <div class="referral-actions">
+    <button class="btn" id="copyLinkBtn"
+      type="button" onclick="copyReferralLink()" disabled>
+      COPY LINK
+    </button>
 
-    <div class="hero-bottom">
-      <div class="hero-chip">
-        Direct referrals: <strong id="directCount">--</strong>
+    <button class="btn btn-secondary" id="shareBtn"
+      type="button" onclick="shareReferral()" disabled>
+      SHARE
+    </button>
+  </div>
+
+  <div class="referral-note" id="referralMessage">
+    Your referral information will load from your account profile.
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <div class="panel-title">Team Members</div>
+      <div class="panel-subtitle">
+        Explore your verified network across ten levels
       </div>
-      <div class="hero-chip">
-        Active packages: <strong id="heroActive">--</strong>
+    </div>
+    <span class="badge">LEVEL 1–10</span>
+  </div>
+
+  <div class="notice">
+    <strong>Package Status:</strong>
+    Only members with a successfully purchased and currently active
+    package are counted as ACTIVE. Members without an active package
+    are counted as INACTIVE.
+  </div>
+
+  <div class="toolbar" style="margin-top:14px">
+    <input class="search" id="teamSearch"
+      type="search"
+      placeholder="Search name or official Member ID..."
+      autocomplete="off">
+
+    <select class="select" id="levelFilter">
+      <option value="all">All Levels</option>
+      <option value="1">Level 1</option>
+      <option value="2">Level 2</option>
+      <option value="3">Level 3</option>
+      <option value="4">Level 4</option>
+      <option value="5">Level 5</option>
+      <option value="6">Level 6</option>
+      <option value="7">Level 7</option>
+      <option value="8">Level 8</option>
+      <option value="9">Level 9</option>
+      <option value="10">Level 10</option>
+    </select>
+  </div>
+
+  <div id="levelsContainer" class="levels">
+    <div class="loading">Loading verified team...</div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <div class="panel-title">My Package History</div>
+      <div class="panel-subtitle">
+        Your own package purchase records
       </div>
     </div>
-  </section>
+    <span class="badge">MY ACCOUNT</span>
+  </div>
 
-  <section class="stats-grid">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Package</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Purchase Date</th>
+        </tr>
+      </thead>
+      <tbody id="packageHistory">
+        <tr><td colspan="4" class="empty">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
-    <div class="stat">
-      <div class="stat-icon">♙</div>
-      <div class="stat-label">TOTAL TEAM</div>
-      <div class="stat-value" id="totalMembers">--</div>
-      <div class="stat-sub">Verified referral records</div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-icon">✦</div>
-      <div class="stat-label">ACTIVE TEAM</div>
-      <div class="stat-value" id="activeMembers">--</div>
-      <div class="stat-sub">Active package records</div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-icon">◌</div>
-      <div class="stat-label">INACTIVE TEAM</div>
-      <div class="stat-value" id="inactiveMembers">--</div>
-      <div class="stat-sub">No active package</div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-icon">₹</div>
-      <div class="stat-label">RECORDED COMMISSION</div>
-      <div class="stat-value" id="commissionTotal">₹0.00</div>
-      <div class="stat-sub">Database entries only</div>
-    </div>
-
-  </section>
-
-  <section class="panel">
-    <div class="panel-head">
-      <div>
-        <div class="panel-title">My Referral Link</div>
-        <div class="panel-subtitle">Your personal signup invitation</div>
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <div class="panel-title">Commission History</div>
+      <div class="panel-subtitle">
+        Recorded commission entries only
       </div>
-      <span class="badge">PERSONAL</span>
     </div>
+    <span class="badge">RECORDS</span>
+  </div>
 
-    <div class="referral-code">
-      <div>
-        <small>YOUR REFERRAL CODE</small>
-        <strong id="referralCode">Loading...</strong>
-      </div>
-      <button class="btn btn-secondary" id="copyCodeBtn"
-        type="button" onclick="copyReferralCode()" disabled>
-        COPY CODE
-      </button>
-    </div>
+  <div class="notice">
+    <strong>Important:</strong> The percentages displayed in the team
+    levels are the configured display rates. Actual commission
+    calculation and payouts depend on verified backend commission
+    settings and records. This page does not generate commissions.
+  </div>
 
-    <input class="referral-link" id="referralLink"
-      readonly placeholder="Loading your referral link...">
+  <div class="table-wrap" style="margin-top:13px">
+    <table>
+      <thead>
+        <tr>
+          <th>Level</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="commissionHistory">
+        <tr><td colspan="4" class="empty">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
-    <div class="referral-actions">
-      <button class="btn" id="copyLinkBtn"
-        type="button" onclick="copyReferralLink()" disabled>
-        COPY LINK
-      </button>
+<div id="pageMessage" aria-live="polite"></div>
 
-      <button class="btn btn-secondary" id="shareBtn"
-        type="button" onclick="shareReferral()" disabled>
-        SHARE
-      </button>
-    </div>
-
-    <div class="referral-note" id="referralMessage">
-      Your referral information will load from your account profile.
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-head">
-      <div>
-        <div class="panel-title">Team Members</div>
-        <div class="panel-subtitle">
-          Explore your verified network across ten levels
-        </div>
-      </div>
-      <span class="badge">LEVEL 1–10</span>
-    </div>
-
-    <div class="toolbar">
-      <input class="search" id="teamSearch"
-        type="search"
-        placeholder="Search name or official Member ID..."
-        autocomplete="off">
-
-      <select class="select" id="levelFilter">
-        <option value="all">All Levels</option>
-        <option value="1">Level 1</option>
-        <option value="2">Level 2</option>
-        <option value="3">Level 3</option>
-        <option value="4">Level 4</option>
-        <option value="5">Level 5</option>
-        <option value="6">Level 6</option>
-        <option value="7">Level 7</option>
-        <option value="8">Level 8</option>
-        <option value="9">Level 9</option>
-        <option value="10">Level 10</option>
-      </select>
-    </div>
-
-    <div id="levelsContainer" class="levels">
-      <div class="loading">Loading verified team...</div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-head">
-      <div>
-        <div class="panel-title">My Package History</div>
-        <div class="panel-subtitle">Your own package purchase records</div>
-      </div>
-      <span class="badge">MY ACCOUNT</span>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Package</th>
-            <th>Amount</th>
-            <th>Status</th>
-            <th>Purchase Date</th>
-          </tr>
-        </thead>
-        <tbody id="packageHistory">
-          <tr><td colspan="4" class="empty">Loading...</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-head">
-      <div>
-        <div class="panel-title">Commission History</div>
-        <div class="panel-subtitle">Recorded commission entries only</div>
-      </div>
-      <span class="badge">RECORDS</span>
-    </div>
-
-    <div class="notice">
-      <strong>Important:</strong> This section displays existing database
-      records only. It does not generate commissions, approve payouts,
-      or promise any income.
-    </div>
-
-    <div class="table-wrap" style="margin-top:13px">
-      <table>
-        <thead>
-          <tr>
-            <th>Level</th>
-            <th>Amount</th>
-            <th>Status</th>
-            <th>Date</th>
-          </tr>
-        </thead>
-        <tbody id="commissionHistory">
-          <tr><td colspan="4" class="empty">Loading...</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <div id="pageMessage" aria-live="polite"></div>
-
-  <footer class="footer">
-    BRJ EMPIRE · OFFICIAL MEMBER SERVICES<br>
-    Secure account data · Verified records
-  </footer>
+<footer class="footer">
+  BRJ EMPIRE · OFFICIAL MEMBER SERVICES<br>
+  Secure account data · Verified records
+</footer>
 
 </main>
 
@@ -836,6 +814,20 @@ let teamMembers = [];
 let commissionRecords = [];
 let packageRecords = [];
 let isLoading = false;
+
+/* LEVEL COMMISSION DISPLAY RATES */
+const LEVEL_COMMISSION_RATES = {
+  1:"2.00%",
+  2:"1.00%",
+  3:"0.50%",
+  4:"0.30%",
+  5:"0.20%",
+  6:"0.10%",
+  7:"0.10%",
+  8:"0.05%",
+  9:"0.05%",
+  10:"0.05%"
+};
 
 /* BACK BUTTON */
 function goBack(){
@@ -883,6 +875,27 @@ function formatDate(value){
   });
 }
 
+/*
+  ACTIVE PACKAGE RULE
+
+  Only ACTIVE package status with a valid package name
+  and positive purchase amount is counted as active.
+
+  Pending, expired, completed and missing packages
+  are counted as inactive.
+*/
+function isPackageActive(member){
+  const status = normalize(member.package_status);
+  const amount = Number(member.package_amount || 0);
+  const packageName = String(member.package_name || "").trim();
+
+  return (
+    status === "active" &&
+    amount > 0 &&
+    packageName.length > 0
+  );
+}
+
 function showToast(message){
   const toast = $("toast");
 
@@ -905,15 +918,7 @@ function clearPageError(){
   $("pageMessage").innerHTML = "";
 }
 
-function isPackageActive(member){
-  const status = normalize(member.package_status);
-  const amount = Number(member.package_amount || 0);
-
-  return status === "active" &&
-    amount > 0 &&
-    Boolean(member.package_name);
-}
-
+/* INITIALIZE */
 async function initialize(){
   try{
     db = window.brjSupabase ||
@@ -945,6 +950,7 @@ async function initialize(){
   }
 }
 
+/* REFRESH ALL DATA */
 async function refreshData(){
   if(!db || !currentUser || isLoading) return;
 
@@ -1015,6 +1021,7 @@ async function refreshData(){
   }
 }
 
+/* LOAD PROFILE */
 async function loadProfile(){
   const {data,error} = await db
     .from("profiles")
@@ -1027,6 +1034,7 @@ async function loadProfile(){
   profileData = data || null;
 }
 
+/* LOAD OFFICIAL MEMBER ID */
 async function loadOfficialMemberId(){
   const {data,error} = await db
     .from("brj_member_ids")
@@ -1039,6 +1047,7 @@ async function loadOfficialMemberId(){
   officialMemberId = data?.member_id || null;
 }
 
+/* LOAD REFERRAL TREE */
 async function loadTeamTree(){
   const {data,error} = await db.rpc("brj_get_team_tree");
 
@@ -1060,6 +1069,7 @@ async function loadTeamTree(){
     );
 }
 
+/* LOAD COMMISSION HISTORY */
 async function loadCommissionRecords(){
   const {data,error} = await db
     .from("brj_commission_records")
@@ -1072,6 +1082,7 @@ async function loadCommissionRecords(){
   commissionRecords = data || [];
 }
 
+/* LOAD PACKAGE HISTORY */
 async function loadPackageRecords(){
   const {data,error} = await db
     .from("member_package_purchases")
@@ -1086,6 +1097,7 @@ async function loadPackageRecords(){
   packageRecords = data || [];
 }
 
+/* REFERRAL LINK */
 function renderReferralLink(){
   const code = String(profileData?.referral_code || "").trim();
 
@@ -1119,6 +1131,7 @@ function renderReferralLink(){
     "Your personal referral link is connected to your profile referral code.";
 }
 
+/* COPY TEXT */
 async function copyText(value){
   if(!value) return false;
 
@@ -1200,6 +1213,7 @@ async function shareReferral(){
   }
 }
 
+/* SUMMARY */
 function renderSummary(){
   const total = teamMembers.length;
 
@@ -1224,6 +1238,7 @@ function renderSummary(){
   $("commissionTotal").textContent = formatMoney(recordedCommission);
 }
 
+/* LEVELS */
 function renderLevels(){
   const search = normalize($("teamSearch").value);
   const selectedLevel = $("levelFilter").value;
@@ -1257,8 +1272,16 @@ function renderLevels(){
       <section class="level">
 
         <div class="level-head">
-          <div class="level-name">LEVEL ${level}</div>
-          <div class="level-count">${members.length} Members</div>
+          <div>
+            <div class="level-name">LEVEL ${level}</div>
+            <div class="level-rate">
+              Commission Rate: ${LEVEL_COMMISSION_RATES[level]}
+            </div>
+          </div>
+
+          <div class="level-count">
+            ${members.length} Members
+          </div>
         </div>
 
         <div class="level-stats">
@@ -1284,6 +1307,7 @@ function renderLevels(){
     `<div class="empty">No levels available.</div>`;
 }
 
+/* MEMBER CARD */
 function renderMemberCard(member){
   const active = isPackageActive(member);
   const status = active ? "ACTIVE" : "INACTIVE";
@@ -1330,6 +1354,7 @@ function renderMemberCard(member){
   `;
 }
 
+/* MEMBER DETAILS */
 function openMemberModal(index){
   const member = teamMembers[index];
 
@@ -1355,6 +1380,11 @@ function openMemberModal(index){
     </div>
 
     <div class="modal-row">
+      <span>Commission Rate</span>
+      <span>${LEVEL_COMMISSION_RATES[member.level_number] || "—"}</span>
+    </div>
+
+    <div class="modal-row">
       <span>Account Status</span>
       <span>${escapeHTML(member.account_status || "—")}</span>
     </div>
@@ -1371,7 +1401,7 @@ function openMemberModal(index){
 
     <div class="modal-row">
       <span>Package</span>
-      <span>${escapeHTML(member.package_name || "—")}</span>
+      <span>${escapeHTML(member.package_name || "No Package")}</span>
     </div>
 
     <div class="modal-row">
@@ -1403,6 +1433,7 @@ function closeModalOutside(event){
   }
 }
 
+/* COMMISSION HISTORY */
 function renderCommissionHistory(){
   const body = $("commissionHistory");
 
@@ -1424,6 +1455,7 @@ function renderCommissionHistory(){
   `).join("");
 }
 
+/* PACKAGE HISTORY */
 function renderPackageHistory(){
   const body = $("packageHistory");
 
@@ -1445,16 +1477,20 @@ function renderPackageHistory(){
   `).join("");
 }
 
+/* SEARCH AND FILTER */
 $("teamSearch").addEventListener("input",renderLevels);
 $("levelFilter").addEventListener("change",renderLevels);
 
+/* ESCAPE MODAL */
 document.addEventListener("keydown",event=>{
   if(event.key === "Escape"){
     closeMemberModal();
   }
 });
 
+/* START */
 document.addEventListener("DOMContentLoaded",initialize);
+
 </script>
 
 </body>
