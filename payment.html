@@ -939,23 +939,51 @@ function showMessage(message,type){
 
 async function copyUPI(){
 
-    const upi = document.getElementById("upiID").textContent.trim();
+    const upi = "brejxx@ptyes";
 
-    try{
+    try {
 
-        await navigator.clipboard.writeText(upi);
+        // Modern clipboard
+        if (navigator.clipboard && window.isSecureContext) {
 
-        showMessage(
-            "UPI ID copied successfully!",
-            "success"
-        );
+            await navigator.clipboard.writeText(upi);
 
-    }catch(error){
+            showMessage("UPI ID copied successfully! ✓","success");
+            return;
+        }
 
-        showMessage(
-            "Copy failed. Please copy UPI ID manually.",
-            "error"
-        );
+        // iPhone / Safari fallback
+        const textarea = document.createElement("textarea");
+
+        textarea.value = upi;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+
+        document.body.appendChild(textarea);
+
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, upi.length);
+
+        const copied = document.execCommand("copy");
+
+        textarea.remove();
+
+        if(copied){
+
+            showMessage("UPI ID copied successfully! ✓","success");
+
+        }else{
+
+            throw new Error("Copy unavailable");
+
+        }
+
+    } catch(error){
+
+        // Manual copy fallback
+        window.prompt("Copy this UPI ID:",upi);
 
     }
 
