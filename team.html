@@ -1118,8 +1118,9 @@ function renderReferralLink(){
     return;
   }
 
-  const url = new URL("index.html",window.location.href);
-  url.searchParams.set("ref",code);
+  const url = new URL("https://brjx-empire.is-a-dev.site/");
+
+url.searchParams.set("ref",code);
 
   $("referralLink").value = url.toString();
 
