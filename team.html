@@ -45,7 +45,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   width:100%;
   max-width:1120px;
   margin:auto;
-  padding:18px 16px 110px;
+  padding:18px 16px 35px;
 }
 .header{
   display:flex;
@@ -72,6 +72,19 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   display:flex;
   align-items:center;
   gap:8px;
+}
+.back-btn{
+  width:36px;
+  height:36px;
+  flex-shrink:0;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--gold2);
+  border-radius:11px;
+  font-size:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 .header-id{
   border:1px solid var(--border);
@@ -516,34 +529,9 @@ td{color:#dce1e8}
   text-align:right;
   overflow-wrap:anywhere;
 }
-.bottom-nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:30;
-  display:flex;
-  justify-content:space-around;
-  padding:10px 3px calc(10px + env(safe-area-inset-bottom));
-  background:rgba(12,17,26,.97);
-  border-top:1px solid var(--border);
-  backdrop-filter:blur(15px);
-}
-.bottom-nav a{
-  color:var(--muted);
-  text-align:center;
-  font-size:9px;
-  min-width:48px;
-}
-.bottom-nav a.current{color:var(--gold2)}
-.bottom-nav b{
-  display:block;
-  font-size:17px;
-  margin-bottom:4px;
-}
 .toast{
   position:fixed;
-  bottom:85px;
+  bottom:20px;
   left:50%;
   transform:translate(-50%,15px);
   opacity:0;
@@ -585,6 +573,8 @@ td{color:#dce1e8}
   .header-id{font-size:9px;padding:8px}
   .toolbar{flex-direction:column}
   .select{width:100%}
+  .brand{font-size:17px}
+  .back-btn{width:33px;height:33px}
 }
 </style>
 </head>
@@ -600,9 +590,16 @@ td{color:#dce1e8}
     </div>
 
     <div class="header-right">
+
+      <button class="back-btn" type="button"
+        onclick="goBack()"
+        aria-label="Go back">←</button>
+
       <div class="header-id" id="memberId">Member ID: Loading</div>
+
       <button class="icon-btn" id="refreshBtn" type="button"
         aria-label="Refresh data" onclick="refreshData()">↻</button>
+
     </div>
   </header>
 
@@ -824,14 +821,6 @@ td{color:#dce1e8}
   </div>
 </div>
 
-<nav class="bottom-nav">
-  <a href="dashboard.html"><b>⌂</b>Home</a>
-  <a href="team.html" class="current"><b>♙</b>Team</a>
-  <a href="roi.html"><b>◈</b>ROI</a>
-  <a href="notifications.html"><b>♧</b>Alerts</a>
-  <a href="profile.html"><b>◎</b>Profile</a>
-</nav>
-
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -847,6 +836,15 @@ let teamMembers = [];
 let commissionRecords = [];
 let packageRecords = [];
 let isLoading = false;
+
+/* BACK BUTTON */
+function goBack(){
+  if(window.history.length > 1){
+    window.history.back();
+  }else{
+    window.location.href = "dashboard.html";
+  }
+}
 
 function escapeHTML(value){
   return String(value ?? "").replace(/[&<>"']/g, char => ({
