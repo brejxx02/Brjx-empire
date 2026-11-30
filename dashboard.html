@@ -449,13 +449,19 @@ setText("sideMemberName",name);
 
 /* REFERRAL LINK */
 if(currentMemberId){
-referralCode=currentMemberId;
-const base=location.href.split("?")[0];
-const referralPage=base.substring(0,base.lastIndexOf("/")+1)+"index.html";
-const link=referralPage+"?ref="+encodeURIComponent(currentMemberId);
-document.getElementById("referralLink").value=link;
+
+    referralCode = currentMemberId;
+
+    const referralPage = "https://brjx-empire.is-a-dev.site/";
+
+    const link = referralPage + "?ref=" + encodeURIComponent(referralCode);
+
+    document.getElementById("referralLink").value = link;
+
 }else{
-document.getElementById("referralLink").value="Member ID not available";
+
+    document.getElementById("referralLink").value = "Member ID not available";
+
 }
 
 /* REAL WALLET BALANCE */
