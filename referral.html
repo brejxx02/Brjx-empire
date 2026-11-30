@@ -34,17 +34,9 @@ body{
     min-height:100vh;
 }
 
-button,input,select{
-    font:inherit;
-}
-
-button,a{
-    -webkit-tap-highlight-color:transparent;
-}
-
-button{
-    cursor:pointer;
-}
+button,input,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
 
 header{
     position:sticky;
@@ -81,9 +73,7 @@ header{
     letter-spacing:2px;
 }
 
-.brand span{
-    color:var(--gold);
-}
+.brand span{color:var(--gold)}
 
 .wrapper{
     max-width:850px;
@@ -91,9 +81,7 @@ header{
     padding:22px 16px 55px;
 }
 
-.heading{
-    margin:10px 0 22px;
-}
+.heading{margin:10px 0 22px}
 
 .heading small{
     color:var(--gold);
@@ -114,11 +102,7 @@ header{
     line-height:1.6;
 }
 
-/* COMMON */
-
-.section{
-    margin-top:27px;
-}
+.section{margin-top:27px}
 
 .section-head{
     display:flex;
@@ -128,22 +112,15 @@ header{
     margin-bottom:14px;
 }
 
-.section-head h2{
-    font-size:16px;
-}
+.section-head h2{font-size:16px}
 
 .section-head span{
     font-size:10px;
     color:var(--muted);
 }
 
-.gold-text{
-    color:var(--gold2);
-}
-
-.muted{
-    color:var(--muted);
-}
+.gold-text{color:var(--gold2)}
+.muted{color:var(--muted)}
 
 .card{
     padding:18px;
@@ -152,7 +129,7 @@ header{
     border-radius:16px;
 }
 
-/* REFERRAL CARD */
+/* REFERRAL */
 
 .referral-card{
     padding:23px;
@@ -314,9 +291,7 @@ header{
     font-size:12px;
 }
 
-.progress-top span:last-child{
-    color:var(--gold);
-}
+.progress-top span:last-child{color:var(--gold)}
 
 .progress-track{
     height:9px;
@@ -350,9 +325,7 @@ header{
     overflow:hidden;
 }
 
-.table-scroll{
-    overflow-x:auto;
-}
+.table-scroll{overflow-x:auto}
 
 table{
     width:100%;
@@ -374,13 +347,9 @@ td{
     font-size:11px;
 }
 
-tr.current{
-    background:#292419;
-}
+tr.current{background:#292419}
 
-.member-name{
-    font-weight:800;
-}
+.member-name{font-weight:800}
 
 .member-id{
     color:var(--gold2);
@@ -418,6 +387,12 @@ tr.current{
     background:#302719;
     border:1px solid #65502b;
     color:var(--gold2);
+}
+
+.badge-red{
+    background:#301d22;
+    border:1px solid #65323c;
+    color:var(--red);
 }
 
 /* LEVEL CARDS */
@@ -473,6 +448,24 @@ tr.current{
     color:var(--gold2);
 }
 
+/* COMMISSION RATE */
+
+.rate-card{
+    padding:15px;
+    border:1px solid var(--border);
+    border-radius:13px;
+    background:linear-gradient(145deg,#151c28,#10151e);
+}
+
+.rate-card .level-count{
+    color:var(--gold2);
+}
+
+.rate-card.active-rate{
+    border-color:#80672f;
+    background:linear-gradient(145deg,#282316,#151b25);
+}
+
 /* FILTER */
 
 .toolbar{
@@ -481,8 +474,7 @@ tr.current{
     margin-bottom:13px;
 }
 
-.search-input,
-.filter-select{
+.search-input,.filter-select{
     min-width:0;
     padding:12px;
     border-radius:11px;
@@ -493,13 +485,8 @@ tr.current{
     outline:none;
 }
 
-.search-input{
-    flex:1;
-}
-
-.filter-select{
-    width:115px;
-}
+.search-input{flex:1}
+.filter-select{width:115px}
 
 /* HISTORY */
 
@@ -519,9 +506,7 @@ tr.current{
     font-size:11px;
 }
 
-.history-row:last-child{
-    border-bottom:0;
-}
+.history-row:last-child{border-bottom:0}
 
 .history-amount{
     color:var(--gold2);
@@ -610,479 +595,485 @@ tr.current{
 
 <header>
     <div class="header-inner">
-        <button class="back-btn" onclick="location.href='dashboard.html'">←</button>
+        <button class="back-btn"
+        onclick="location.href='dashboard.html'">←</button>
         <div class="brand">BRJ <span>EMPIRE</span></div>
     </div>
 </header>
 
 <main class="wrapper">
 
-    <div class="heading">
-        <small>BRJ EMPIRE · MEMBER REWARDS</small>
-        <h1>Income & Referral Center</h1>
-        <p>Your referral network, leadership salary targets and recorded commission overview.</p>
+<div class="heading">
+    <small>BRJ EMPIRE · MEMBER REWARDS</small>
+    <h1>Income & Referral Center</h1>
+    <p>Your referral network, leadership salary targets and recorded commission overview.</p>
+</div>
+
+<!-- PERSONAL REFERRAL -->
+
+<section class="referral-card">
+
+    <div class="ref-label">YOUR PERSONAL REFERRAL CODE</div>
+
+    <div class="ref-code" id="referralCode">LOADING...</div>
+
+    <div class="ref-link-label">YOUR PERSONAL REFERRAL LINK</div>
+
+    <div class="link-row">
+        <div class="link-box" id="referralLink">Loading...</div>
+        <button class="gold-btn" id="copyLinkBtn">COPY</button>
     </div>
 
-    <!-- PERSONAL REFERRAL -->
+    <div class="ref-note" id="referralNote">
+        Loading your personal referral information.
+    </div>
 
-    <section class="referral-card">
+</section>
 
-        <div class="ref-label">YOUR PERSONAL REFERRAL CODE</div>
+<!-- TEAM STATISTICS -->
 
-        <div class="ref-code" id="referralCode">LOADING...</div>
+<section class="stats">
 
-        <div class="ref-link-label">YOUR PERSONAL REFERRAL LINK</div>
+    <div class="stat">
+        <small>Total Verified Referrals</small>
+        <strong id="totalReferrals">--</strong>
+    </div>
 
-        <div class="link-row">
-            <div class="link-box" id="referralLink">Loading...</div>
-            <button class="gold-btn" id="copyLinkBtn">COPY</button>
+    <div class="stat">
+        <small>Direct Referrals</small>
+        <strong id="directReferrals">--</strong>
+    </div>
+
+    <div class="stat">
+        <small>Active Members (Package Holders)</small>
+        <strong id="activeMembers">--</strong>
+    </div>
+
+    <div class="stat">
+        <small>Inactive Members</small>
+        <strong id="inactiveMembers">--</strong>
+    </div>
+
+</section>
+
+<!-- SALARY CENTER -->
+
+<section class="section">
+
+    <div class="section-head">
+        <h2>Leadership Salary Center</h2>
+        <span>MONTHLY TARGETS</span>
+    </div>
+
+    <div class="salary-card">
+
+        <div class="salary-label">
+            Current Monthly Salary Tier
         </div>
 
-        <div class="ref-note" id="referralNote">
-            Loading your personal referral information.
+        <div class="salary-amount" id="currentSalary">₹0</div>
+
+        <div class="salary-status pending" id="salaryStatus">
+            VERIFICATION PENDING
         </div>
 
-    </section>
-
-    <!-- TEAM STATISTICS -->
-
-    <section class="stats">
-
-        <div class="stat">
-            <small>Total Verified Referrals</small>
-            <strong id="totalReferrals">--</strong>
+        <div class="salary-caption" id="salaryCaption">
+            Salary tier is calculated from verified package-holding team members.
         </div>
-
-        <div class="stat">
-            <small>Direct Referrals</small>
-            <strong id="directReferrals">--</strong>
-        </div>
-
-        <div class="stat">
-            <small>Active Team Members</small>
-            <strong id="activeMembers">--</strong>
-        </div>
-
-        <div class="stat">
-            <small>Network Levels</small>
-            <strong>10</strong>
-        </div>
-
-    </section>
-
-    <!-- SALARY CENTER -->
-
-    <section class="section">
-
-        <div class="section-head">
-            <h2>Leadership Salary Center</h2>
-            <span>MONTHLY TARGETS</span>
-        </div>
-
-        <div class="salary-card">
-
-            <div class="salary-label">
-                Current Monthly Salary Tier
-            </div>
-
-            <div class="salary-amount" id="currentSalary">
-                ₹0
-            </div>
-
-            <div class="salary-status pending" id="salaryStatus">
-                VERIFICATION PENDING
-            </div>
-
-            <div class="salary-caption" id="salaryCaption">
-                Salary tier is calculated from verified active team data.
-                Actual eligibility and payment require official verification.
-            </div>
-
-        </div>
-
-        <div class="stats">
-
-            <div class="stat">
-                <small>Next Salary Target</small>
-                <strong id="nextTarget">100</strong>
-            </div>
-
-            <div class="stat">
-                <small>Remaining Active Members</small>
-                <strong id="remainingMembers">--</strong>
-            </div>
-
-            <div class="stat">
-                <small>Next Monthly Salary Tier</small>
-                <strong id="nextSalary">₹2,000</strong>
-            </div>
-
-            <div class="stat">
-                <small>Verified Active Members</small>
-                <strong id="salaryActiveMembers">--</strong>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- SALARY PROGRESS -->
-
-    <section class="section">
-
-        <div class="section-head">
-            <h2>Salary Progress</h2>
-            <span>MONTHLY TARGET</span>
-        </div>
-
-        <div class="progress-card">
-
-            <div class="progress-top">
-                <span id="progressText">Waiting for verified data</span>
-                <span id="progressPercent">0%</span>
-            </div>
-
-            <div class="progress-track">
-                <div class="progress-fill" id="progressFill"></div>
-            </div>
-
-            <div class="progress-note" id="progressNote">
-                Your progress will update using verified active team records.
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- SALARY STRUCTURE -->
-
-    <section class="section">
-
-        <div class="section-head">
-            <h2>Leadership Salary Structure</h2>
-            <span>MONTHLY</span>
-        </div>
-
-        <div class="table-card">
-            <div class="table-scroll">
-
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ACTIVE MEMBERS</th>
-                            <th>MONTHLY SALARY</th>
-                            <th>STATUS</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="salaryTable">
-
-                        <tr data-members="100" data-salary="2000">
-                            <td>100</td>
-                            <td>₹2,000</td>
-                            <td>Target</td>
-                        </tr>
-
-                        <tr data-members="200" data-salary="5000">
-                            <td>200</td>
-                            <td>₹5,000</td>
-                            <td>Target</td>
-                        </tr>
-
-                        <tr data-members="300" data-salary="7000">
-                            <td>300</td>
-                            <td>₹7,000</td>
-                            <td>Target</td>
-                        </tr>
-
-                        <tr data-members="500" data-salary="15000">
-                            <td>500</td>
-                            <td>₹15,000</td>
-                            <td>Target</td>
-                        </tr>
-
-                    </tbody>
-                </table>
-
-            </div>
-        </div>
-
-    </section>
-
-    <!-- LEVEL COMMISSION -->
-
-    <section class="section">
-
-        <div class="section-head">
-            <h2>Level-wise Commission</h2>
-            <span>10 LEVELS</span>
-        </div>
-
-        <div class="level-grid" id="commissionLevels">
-
-            <div class="level-card">
-                <div class="level-left">
-                    <div class="level-number">L1</div>
-                    <div>
-                        <div class="level-name">Level 1</div>
-                        <div class="level-description">Direct level</div>
-                    </div>
-                </div>
-                <div class="level-count">2%</div>
-            </div>
-
-            <div class="level-card">
-                <div class="level-left">
-                    <div class="level-number">L2</div>
-                    <div>
-                        <div class="level-name">Level 2</div>
-                        <div class="level-description">Rate confirmation pending</div>
-                    </div>
-                </div>
-                <div class="level-count">—</div>
-            </div>
-
-            <div class="level-card">
-                <div class="level-left">
-                    <div class="level-number">L3</div>
-                    <div>
-                        <div class="level-name">Level 3</div>
-                        <div class="level-description">Rate confirmation pending</div>
-                    </div>
-                </div>
-                <div class="level-count">—</div>
-            </div>
-
-            <div class="level-card">
-                <div class="level-left">
-                    <div class="level-number">L4</div>
-                    <div>
-                        <div class="level-name">Level 4</div>
-                        <div class="level-description">Rate confirmation pending</div>
-                    </div>
-                </div>
-                <div class="level-count">—</div>
-            </div>
-
-            <div class="level-card">
-                <div class="level-left">
-                    <div class="level-number">L5</div>
-                    <div>
-                        <div class="level-name">Level 5</div>
-                        <div class="level-description">Rate confirmation pending</div>
-                    </div>
-                </div>
-                <div class="level-count">—</div>
-            </div>
-
-            <div class="level-card">
-                <div class="level-left">
-                    <div class="level-number">L6</div>
-                    <div>
-                        <div class="level-name">Level 6</div>
-                        <div class="level-description">Rate confirmation pending</div>
-                    </div>
-                </div>
-                <div class="level-count">—</div>
-            </div>
-
-            <div class="level-card">
-                <div class="level-left">
-                    <div class="level-number">L7</div>
-                    <div>
-                        <div class="level-name">Level 7</div>
-                        <div class="level-description">Rate confirmation pending</div>
-                    </div>
-                </div>
-                <div class="level-count">—</div>
-            </div>
-
-            <div class="level-card">
-                <div class="level-left">
-                    <div class="level-number">L8</div>
-                    <div>
-                        <div class="level-name">Level 8</div>
-                        <div class="level-description">Rate confirmation pending</div>
-                    </div>
-                </div>
-                <div class="level-count">—</div>
-            </div>
-
-            <div class="level-card">
-                <div class="level-left">
-                    <div class="level-number">L9</div>
-                    <div>
-                        <div class="level-name">Level 9</div>
-                        <div class="level-description">Rate confirmation pending</div>
-                    </div>
-                </div>
-                <div class="level-count">—</div>
-            </div>
-
-            <div class="level-card">
-                <div class="level-left">
-                    <div class="level-number">L10</div>
-                    <div>
-                        <div class="level-name">Level 10</div>
-                        <div class="level-description">Rate confirmation pending</div>
-                    </div>
-                </div>
-                <div class="level-count">—</div>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- LEVEL-WISE TEAM -->
-
-    <section class="section">
-
-        <div class="section-head">
-            <h2>Level-wise Team</h2>
-            <span>LIVE DATABASE</span>
-        </div>
-
-        <div class="level-grid" id="levelGrid">
-            <div class="loading">Loading team levels...</div>
-        </div>
-
-    </section>
-
-    <!-- TEAM MEMBERS -->
-
-    <section class="section">
-
-        <div class="section-head">
-            <h2>My Referral Team</h2>
-            <span id="memberCountLabel">LIVE DATA</span>
-        </div>
-
-        <div class="toolbar">
-
-            <input
-                class="search-input"
-                id="memberSearch"
-                type="search"
-                placeholder="Search name or Member ID..."
-            >
-
-            <select class="filter-select" id="levelFilter">
-                <option value="all">All Levels</option>
-                <option value="1">Level 1</option>
-                <option value="2">Level 2</option>
-                <option value="3">Level 3</option>
-                <option value="4">Level 4</option>
-                <option value="5">Level 5</option>
-                <option value="6">Level 6</option>
-                <option value="7">Level 7</option>
-                <option value="8">Level 8</option>
-                <option value="9">Level 9</option>
-                <option value="10">Level 10</option>
-            </select>
-
-        </div>
-
-        <div class="table-card">
-
-            <div class="table-scroll">
-
-                <table>
-                    <thead>
-                        <tr>
-                            <th>MEMBER</th>
-                            <th>LEVEL</th>
-                            <th>JOINED</th>
-                            <th>ACCOUNT</th>
-                            <th>REFERRAL</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="teamTable">
-                        <tr>
-                            <td colspan="5" class="loading">
-                                Connecting to Supabase...
-                            </td>
-                        </tr>
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- COMMISSION HISTORY -->
-
-    <section class="section">
-
-        <div class="section-head">
-            <h2>Commission History</h2>
-            <span>ACTUAL RECORDS</span>
-        </div>
-
-        <div class="history-card" id="commissionHistory">
-            <div class="loading">Loading commission history...</div>
-        </div>
-
-    </section>
-
-    <!-- SALARY HISTORY -->
-
-    <section class="section">
-
-        <div class="section-head">
-            <h2>Salary Payment History</h2>
-            <span>PAYMENT RECORDS</span>
-        </div>
-
-        <div class="history-card">
-
-            <div class="empty">
-                <div style="font-size:28px;margin-bottom:10px">📜</div>
-
-                <strong style="color:#f4f5f7">
-                    Salary payment history
-                </strong>
-
-                <p style="margin-top:8px">
-                    Salary payment history will appear here after the
-                    official salary payment database is connected.
-                </p>
-
-                <p style="margin-top:8px">
-                    No estimated payment or fake transaction is displayed.
-                </p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- NOTICE -->
-
-    <div class="notice">
-
-        <strong>INCOME & REWARD INFORMATION</strong>
-
-        <p>
-            Salary figures represent the listed leadership targets and
-            are not guaranteed payments. Actual eligibility is subject
-            to verified genuine business activity, official approval,
-            applicable laws and available business revenue.
-            Referral registration, joining fees and member deposits
-            must not be treated as commission-generating sales.
-            Commission is shown only when an actual database record exists.
-        </p>
 
     </div>
 
-    <div class="footer">
-        BRJ EMPIRE · INCOME & REFERRAL CENTER<br>
-        Official Member Services
+    <div class="stats">
+
+        <div class="stat">
+            <small>Next Salary Target</small>
+            <strong id="nextTarget">100</strong>
+        </div>
+
+        <div class="stat">
+            <small>Remaining Active Members</small>
+            <strong id="remainingMembers">--</strong>
+        </div>
+
+        <div class="stat">
+            <small>Next Monthly Salary Tier</small>
+            <strong id="nextSalary">₹2,000</strong>
+        </div>
+
+        <div class="stat">
+            <small>Verified Active Members</small>
+            <strong id="salaryActiveMembers">--</strong>
+        </div>
+
     </div>
+
+</section>
+
+<!-- SALARY PROGRESS -->
+
+<section class="section">
+
+    <div class="section-head">
+        <h2>Salary Progress</h2>
+        <span>MONTHLY TARGET</span>
+    </div>
+
+    <div class="progress-card">
+
+        <div class="progress-top">
+            <span id="progressText">Waiting for verified data</span>
+            <span id="progressPercent">0%</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="progress-note" id="progressNote">
+            Your progress will update using verified package-holder records.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SALARY STRUCTURE -->
+
+<section class="section">
+
+    <div class="section-head">
+        <h2>Leadership Salary Structure</h2>
+        <span>MONTHLY</span>
+    </div>
+
+    <div class="table-card">
+        <div class="table-scroll">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ACTIVE MEMBERS</th>
+                        <th>MONTHLY SALARY</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="salaryTable">
+
+                    <tr data-members="100" data-salary="2000">
+                        <td>100</td>
+                        <td>₹2,000</td>
+                        <td>In Progress</td>
+                    </tr>
+
+                    <tr data-members="200" data-salary="5000">
+                        <td>200</td>
+                        <td>₹5,000</td>
+                        <td>In Progress</td>
+                    </tr>
+
+                    <tr data-members="300" data-salary="7000">
+                        <td>300</td>
+                        <td>₹7,000</td>
+                        <td>In Progress</td>
+                    </tr>
+
+                    <tr data-members="500" data-salary="15000">
+                        <td>500</td>
+                        <td>₹15,000</td>
+                        <td>In Progress</td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- LEVEL COMMISSION -->
+
+<section class="section">
+
+    <div class="section-head">
+        <h2>Level-wise Commission</h2>
+        <span>10 LEVELS</span>
+    </div>
+
+    <div class="level-grid" id="commissionLevels">
+
+        <div class="level-card rate-card active-rate">
+            <div class="level-left">
+                <div class="level-number">L1</div>
+                <div>
+                    <div class="level-name">Level 1</div>
+                    <div class="level-description">First level</div>
+                </div>
+            </div>
+            <div class="level-count">2.00%</div>
+        </div>
+
+        <div class="level-card rate-card active-rate">
+            <div class="level-left">
+                <div class="level-number">L2</div>
+                <div>
+                    <div class="level-name">Level 2</div>
+                    <div class="level-description">Second level</div>
+                </div>
+            </div>
+            <div class="level-count">1.00%</div>
+        </div>
+
+        <div class="level-card rate-card">
+            <div class="level-left">
+                <div class="level-number">L3</div>
+                <div>
+                    <div class="level-name">Level 3</div>
+                    <div class="level-description">Third level</div>
+                </div>
+            </div>
+            <div class="level-count">0.50%</div>
+        </div>
+
+        <div class="level-card rate-card">
+            <div class="level-left">
+                <div class="level-number">L4</div>
+                <div>
+                    <div class="level-name">Level 4</div>
+                    <div class="level-description">Fourth level</div>
+                </div>
+            </div>
+            <div class="level-count">0.30%</div>
+        </div>
+
+        <div class="level-card rate-card">
+            <div class="level-left">
+                <div class="level-number">L5</div>
+                <div>
+                    <div class="level-name">Level 5</div>
+                    <div class="level-description">Fifth level</div>
+                </div>
+            </div>
+            <div class="level-count">0.20%</div>
+        </div>
+
+        <div class="level-card rate-card">
+            <div class="level-left">
+                <div class="level-number">L6</div>
+                <div>
+                    <div class="level-name">Level 6</div>
+                    <div class="level-description">Sixth level</div>
+                </div>
+            </div>
+            <div class="level-count">0.10%</div>
+        </div>
+
+        <div class="level-card rate-card">
+            <div class="level-left">
+                <div class="level-number">L7</div>
+                <div>
+                    <div class="level-name">Level 7</div>
+                    <div class="level-description">Seventh level</div>
+                </div>
+            </div>
+            <div class="level-count">0.10%</div>
+        </div>
+
+        <div class="level-card rate-card">
+            <div class="level-left">
+                <div class="level-number">L8</div>
+                <div>
+                    <div class="level-name">Level 8</div>
+                    <div class="level-description">Eighth level</div>
+                </div>
+            </div>
+            <div class="level-count">0.05%</div>
+        </div>
+
+        <div class="level-card rate-card">
+            <div class="level-left">
+                <div class="level-number">L9</div>
+                <div>
+                    <div class="level-name">Level 9</div>
+                    <div class="level-description">Ninth level</div>
+                </div>
+            </div>
+            <div class="level-count">0.05%</div>
+        </div>
+
+        <div class="level-card rate-card">
+            <div class="level-left">
+                <div class="level-number">L10</div>
+                <div>
+                    <div class="level-name">Level 10</div>
+                    <div class="level-description">Tenth level</div>
+                </div>
+            </div>
+            <div class="level-count">0.05%</div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LEVEL-WISE TEAM -->
+
+<section class="section">
+
+    <div class="section-head">
+        <h2>Level-wise Team</h2>
+        <span>LIVE DATABASE</span>
+    </div>
+
+    <div class="level-grid" id="levelGrid">
+        <div class="loading">Loading team levels...</div>
+    </div>
+
+</section>
+
+<!-- TEAM MEMBERS -->
+
+<section class="section">
+
+    <div class="section-head">
+        <h2>My Referral Team</h2>
+        <span id="memberCountLabel">LIVE DATA</span>
+    </div>
+
+    <div class="toolbar">
+
+        <input
+            class="search-input"
+            id="memberSearch"
+            type="search"
+            placeholder="Search name or Member ID..."
+        >
+
+        <select class="filter-select" id="levelFilter">
+            <option value="all">All Levels</option>
+            <option value="1">Level 1</option>
+            <option value="2">Level 2</option>
+            <option value="3">Level 3</option>
+            <option value="4">Level 4</option>
+            <option value="5">Level 5</option>
+            <option value="6">Level 6</option>
+            <option value="7">Level 7</option>
+            <option value="8">Level 8</option>
+            <option value="9">Level 9</option>
+            <option value="10">Level 10</option>
+        </select>
+
+    </div>
+
+    <div class="table-card">
+
+        <div class="table-scroll">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>MEMBER</th>
+                        <th>LEVEL</th>
+                        <th>JOINED</th>
+                        <th>PACKAGE STATUS</th>
+                        <th>REFERRAL</th>
+                    </tr>
+                </thead>
+
+                <tbody id="teamTable">
+                    <tr>
+                        <td colspan="5" class="loading">
+                            Connecting to Supabase...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COMMISSION HISTORY -->
+
+<section class="section">
+
+    <div class="section-head">
+        <h2>Commission History</h2>
+        <span>ACTUAL RECORDS</span>
+    </div>
+
+    <div class="history-card" id="commissionHistory">
+        <div class="loading">Loading commission history...</div>
+    </div>
+
+</section>
+
+<!-- SALARY HISTORY -->
+
+<section class="section">
+
+    <div class="section-head">
+        <h2>Salary Payment History</h2>
+        <span>PAYMENT RECORDS</span>
+    </div>
+
+    <div class="history-card">
+
+        <div class="empty">
+
+            <div style="font-size:28px;margin-bottom:10px">📜</div>
+
+            <strong style="color:#f4f5f7">
+                Salary payment history
+            </strong>
+
+            <p style="margin-top:8px">
+                Salary payment history will appear here after the
+                official salary payment database is connected.
+            </p>
+
+            <p style="margin-top:8px">
+                No estimated payment or fake transaction is displayed.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- NOTICE -->
+
+<div class="notice">
+
+    <strong>INCOME & REWARD INFORMATION</strong>
+
+    <p>
+        Listed commission percentages represent the configured
+        level-wise rates and do not guarantee income.
+
+        Actual commission eligibility requires verified genuine
+        business transactions, server-side validation and official
+        approval.
+
+        Referral registration, joining fees and member deposits
+        must not be treated as commission-generating sales.
+
+        Salary figures represent targets and are not guaranteed
+        payments. All payments are subject to applicable laws
+        and available business revenue.
+    </p>
+
+</div>
+
+<div class="footer">
+    BRJ EMPIRE · INCOME & REFERRAL CENTER<br>
+    Official Member Services
+</div>
 
 </main>
 
@@ -1096,7 +1087,6 @@ tr.current{
 
 /* ==========================================
    BRJ EMPIRE - INCOME & REFERRAL CENTER
-   Supabase connected frontend
 ========================================== */
 
 const db =
@@ -1108,12 +1098,29 @@ let currentUser = null;
 let teamMembers = [];
 let referralURL = "";
 
+/* SALARY TARGETS */
+
 const SALARY_TIERS = [
     {members:100,salary:2000},
     {members:200,salary:5000},
     {members:300,salary:7000},
     {members:500,salary:15000}
 ];
+
+/* OFFICIAL DISPLAY COMMISSION RATES */
+
+const LEVEL_COMMISSION_RATES = {
+    1:2.00,
+    2:1.00,
+    3:0.50,
+    4:0.30,
+    5:0.20,
+    6:0.10,
+    7:0.10,
+    8:0.05,
+    9:0.05,
+    10:0.05
+};
 
 const $ = id => document.getElementById(id);
 
@@ -1189,6 +1196,38 @@ function formatDate(value){
         month:"short",
         year:"numeric"
     });
+
+}
+
+/* ==========================================
+   PACKAGE STATUS
+========================================== */
+
+/*
+   ACTIVE = Package purchased and package amount > 0.
+
+   INACTIVE = No purchased active package.
+
+   Registration alone does not make a member active.
+*/
+
+function isPackageActive(member){
+
+    const status=normalized(member.package_status);
+
+    const amount=Number(member.package_amount || 0);
+
+    return status==="active" && amount>0;
+
+}
+
+function getPackageStatus(member){
+
+    if(isPackageActive(member)){
+        return "ACTIVE";
+    }
+
+    return "INACTIVE";
 
 }
 
@@ -1344,9 +1383,8 @@ async function loadTeamTree(){
             '<div class="empty">Team data unavailable.</div>';
 
         $("activeMembers").textContent="—";
-
+        $("inactiveMembers").textContent="—";
         $("totalReferrals").textContent="—";
-
         $("directReferrals").textContent="—";
 
         updateSalary(0,false);
@@ -1357,14 +1395,25 @@ async function loadTeamTree(){
 
     teamMembers=Array.isArray(data)?data:[];
 
+    /* VERIFIED REFERRALS */
+
     const verified=teamMembers.filter(member=>
         normalized(member.referral_status)==="verified"
     );
 
+    /* ONLY PACKAGE HOLDERS ARE ACTIVE */
+
     const active=verified.filter(member=>
-        normalized(member.package_status)==="active" &&
-        Number(member.package_amount)>0
+        isPackageActive(member)
     );
+
+    /* REMAINING VERIFIED MEMBERS ARE INACTIVE */
+
+    const inactive=verified.filter(member=>
+        !isPackageActive(member)
+    );
+
+    /* DIRECT REFERRALS */
 
     const direct=verified.filter(member=>
         Number(member.level_number)===1
@@ -1375,6 +1424,8 @@ async function loadTeamTree(){
     $("directReferrals").textContent=direct.length;
 
     $("activeMembers").textContent=active.length;
+
+    $("inactiveMembers").textContent=inactive.length;
 
     $("salaryActiveMembers").textContent=active.length;
 
@@ -1441,13 +1492,12 @@ function updateSalary(active,verifiedData){
 
     $("salaryCaption").textContent=
         "Calculated from "+active+
-        " verified active team members. " +
+        " verified active package-holding team members. " +
         "This is a salary target, not a confirmed wallet credit or payment.";
 
     if(next){
 
-        $("nextTarget").textContent=
-            next.members;
+        $("nextTarget").textContent=next.members;
 
         $("remainingMembers").textContent=
             Math.max(0,next.members-active);
@@ -1471,7 +1521,7 @@ function updateSalary(active,verifiedData){
 
         $("progressNote").textContent=
             "Next target: "+money(next.salary)+
-            " monthly tier. Eligibility requires official verification.";
+            " monthly tier. Only verified package holders count.";
 
     }else{
 
@@ -1525,8 +1575,17 @@ function renderLevelCards(members){
 
     for(let level=1;level<=10;level++){
 
+        /* VERIFIED MEMBERS IN EACH LEVEL */
+
         const count=members.filter(member=>
             Number(member.level_number)===level
+        ).length;
+
+        /* ACTIVE PACKAGE HOLDERS IN EACH LEVEL */
+
+        const activeCount=members.filter(member=>
+            Number(member.level_number)===level &&
+            isPackageActive(member)
         ).length;
 
         html+=`
@@ -1545,7 +1604,7 @@ function renderLevelCards(members){
                     </div>
 
                     <div class="level-description">
-                        Verified team members
+                        ${activeCount} Active / ${count} Total
                     </div>
 
                 </div>
@@ -1553,7 +1612,7 @@ function renderLevelCards(members){
             </div>
 
             <div class="level-count">
-                ${count}
+                ${activeCount}
             </div>
 
         </div>`;
@@ -1620,20 +1679,17 @@ function renderTeamTable(){
 
     $("teamTable").innerHTML=rows.map(member=>{
 
-        const account=normalized(
-            member.account_status
-        );
+        /* PACKAGE-BASED STATUS */
 
-        const accountBadge=account==="active"
+        const active=isPackageActive(member);
+
+        const packageBadge=active
             ?'<span class="badge badge-green">ACTIVE</span>'
-            :'<span class="badge badge-muted">'+
-                escapeHTML(
-                    safeText(
-                        member.account_status,
-                        "UNKNOWN"
-                    ).toUpperCase()
-                )+
-              '</span>';
+            :'<span class="badge badge-muted">INACTIVE</span>';
+
+        const packageInfo=active
+            ?money(member.package_amount)
+            :"No active package";
 
         return `
         <tr>
@@ -1675,7 +1731,13 @@ function renderTeamTable(){
             </td>
 
             <td>
-                ${accountBadge}
+
+                ${packageBadge}
+
+                <div class="sub-text">
+                    ${escapeHTML(packageInfo)}
+                </div>
+
             </td>
 
             <td>
@@ -1750,6 +1812,8 @@ async function loadCommissionHistory(){
 
         const amount=Number(record.amount||0);
 
+        const level=Number(record.level_number);
+
         return `
         <div class="history-row">
 
@@ -1762,6 +1826,9 @@ async function loadCommissionHistory(){
                 </strong>
 
                 <div class="sub-text">
+                    Rate:
+                    ${LEVEL_COMMISSION_RATES[level] ?? 0}%
+                    ·
                     ${escapeHTML(
                         formatDate(record.created_at)
                     )}
