@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#080a10">
-<title>BRJ EMPIRE | Income Center</title>
+<title>BRJ EMPIRE | Income & Referral Center</title>
 
 <style>
 *{
@@ -17,12 +17,15 @@
 :root{
     --bg:#080a10;
     --card:#111722;
+    --card2:#151c28;
     --gold:#e6bb58;
     --gold2:#ffe29a;
     --text:#f4f5f7;
     --muted:#8792a4;
     --border:#242e3c;
     --green:#56d59b;
+    --red:#ff7777;
+    --blue:#75baff;
 }
 
 body{
@@ -31,8 +34,16 @@ body{
     min-height:100vh;
 }
 
+button,input,select{
+    font:inherit;
+}
+
 button,a{
     -webkit-tap-highlight-color:transparent;
+}
+
+button{
+    cursor:pointer;
 }
 
 header{
@@ -45,7 +56,7 @@ header{
 }
 
 .header-inner{
-    max-width:750px;
+    max-width:850px;
     height:68px;
     margin:auto;
     padding:0 17px;
@@ -70,12 +81,14 @@ header{
     letter-spacing:2px;
 }
 
-.brand span{color:var(--gold)}
+.brand span{
+    color:var(--gold);
+}
 
 .wrapper{
-    max-width:750px;
+    max-width:850px;
     margin:auto;
-    padding:22px 16px 50px;
+    padding:22px 16px 55px;
 }
 
 .heading{
@@ -98,11 +111,50 @@ header{
     color:var(--muted);
     font-size:12px;
     margin-top:8px;
+    line-height:1.6;
 }
 
-/* SALARY CARD */
+/* COMMON */
 
-.salary-card{
+.section{
+    margin-top:27px;
+}
+
+.section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+}
+
+.section-head h2{
+    font-size:16px;
+}
+
+.section-head span{
+    font-size:10px;
+    color:var(--muted);
+}
+
+.gold-text{
+    color:var(--gold2);
+}
+
+.muted{
+    color:var(--muted);
+}
+
+.card{
+    padding:18px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+}
+
+/* REFERRAL CARD */
+
+.referral-card{
     padding:23px;
     border-radius:21px;
     border:1px solid #5a492b;
@@ -111,33 +163,61 @@ header{
     linear-gradient(135deg,#242116,#171d27);
 }
 
-.salary-label{
+.ref-label{
     color:#b4b2a7;
-    font-size:12px;
+    font-size:11px;
 }
 
-.salary-amount{
-    font-size:37px;
+.ref-code{
+    font-size:29px;
     color:var(--gold2);
     font-weight:900;
-    margin-top:16px;
+    margin-top:13px;
+    letter-spacing:2px;
+    word-break:break-all;
 }
 
-.salary-status{
-    display:inline-block;
-    margin-top:13px;
-    padding:8px 12px;
-    border-radius:30px;
-    background:#172b21;
-    border:1px solid #28513c;
-    color:var(--green);
+.ref-link-label{
+    color:var(--muted);
     font-size:10px;
+    margin-top:21px;
 }
 
-.salary-caption{
-    color:#8994a6;
+.link-row{
+    display:flex;
+    gap:8px;
+    margin-top:9px;
+}
+
+.link-box{
+    flex:1;
+    min-width:0;
+    padding:13px;
+    background:#0d121b;
+    border:1px solid #3a3d38;
+    border-radius:11px;
+    color:#d9dce3;
+    font-size:11px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.gold-btn{
+    border:0;
+    border-radius:11px;
+    padding:0 17px;
+    background:linear-gradient(135deg,#d5a541,#ffe29a);
+    color:#17130a;
+    font-size:11px;
+    font-weight:900;
+}
+
+.ref-note{
+    color:#929daf;
     font-size:10px;
     margin-top:13px;
+    line-height:1.7;
 }
 
 /* STATS */
@@ -164,29 +244,58 @@ header{
 
 .stat strong{
     display:block;
-    font-size:23px;
+    font-size:24px;
     margin-top:10px;
+    color:var(--gold2);
+    overflow-wrap:anywhere;
+}
+
+/* SALARY */
+
+.salary-card{
+    padding:23px;
+    border-radius:21px;
+    border:1px solid #5a492b;
+    background:
+    radial-gradient(circle at 100% 0%,rgba(230,187,88,.17),transparent 45%),
+    linear-gradient(135deg,#242116,#171d27);
+}
+
+.salary-label{
+    color:#b4b2a7;
+    font-size:12px;
+}
+
+.salary-amount{
+    font-size:37px;
+    color:var(--gold2);
+    font-weight:900;
+    margin-top:14px;
+}
+
+.salary-status{
+    display:inline-block;
+    margin-top:13px;
+    padding:8px 12px;
+    border-radius:30px;
+    background:#172b21;
+    border:1px solid #28513c;
+    color:var(--green);
+    font-size:10px;
+    font-weight:800;
+}
+
+.salary-status.pending{
+    background:#302719;
+    border-color:#65502b;
     color:var(--gold2);
 }
 
-.section{
-    margin-top:27px;
-}
-
-.section-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:14px;
-}
-
-.section-head h2{
-    font-size:16px;
-}
-
-.section-head span{
+.salary-caption{
+    color:#929daf;
     font-size:10px;
-    color:var(--muted);
+    line-height:1.7;
+    margin-top:13px;
 }
 
 /* PROGRESS */
@@ -229,9 +338,10 @@ header{
     color:var(--muted);
     font-size:10px;
     margin-top:12px;
+    line-height:1.6;
 }
 
-/* SALARY TABLE */
+/* TABLE */
 
 .table-card{
     background:var(--card);
@@ -240,9 +350,14 @@ header{
     overflow:hidden;
 }
 
+.table-scroll{
+    overflow-x:auto;
+}
+
 table{
     width:100%;
     border-collapse:collapse;
+    min-width:520px;
 }
 
 th{
@@ -254,32 +369,70 @@ th{
 }
 
 td{
-    padding:16px 12px;
+    padding:15px 12px;
     border-top:1px solid #273140;
-    font-size:12px;
-}
-
-td:last-child{
-    color:var(--gold2);
-    font-weight:800;
+    font-size:11px;
 }
 
 tr.current{
     background:#292419;
 }
 
-/* LEVELS */
+.member-name{
+    font-weight:800;
+}
 
-.level-list{
+.member-id{
+    color:var(--gold2);
+    font-weight:900;
+}
+
+.sub-text{
+    font-size:9px;
+    color:var(--muted);
+    margin-top:5px;
+}
+
+.badge{
+    display:inline-block;
+    padding:6px 9px;
+    border-radius:30px;
+    font-size:9px;
+    font-weight:800;
+    white-space:nowrap;
+}
+
+.badge-green{
+    background:#172b21;
+    border:1px solid #28513c;
+    color:var(--green);
+}
+
+.badge-muted{
+    background:#242b37;
+    border:1px solid #3a4555;
+    color:#b5c0d0;
+}
+
+.badge-gold{
+    background:#302719;
+    border:1px solid #65502b;
+    color:var(--gold2);
+}
+
+/* LEVEL CARDS */
+
+.level-grid{
     display:grid;
+    grid-template-columns:1fr 1fr;
     gap:9px;
 }
 
-.level{
+.level-card{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    padding:16px;
+    padding:15px;
     border:1px solid var(--border);
     border-radius:13px;
     background:linear-gradient(145deg,#151c28,#10151e);
@@ -288,69 +441,99 @@ tr.current{
 .level-left{
     display:flex;
     align-items:center;
-    gap:12px;
+    gap:10px;
 }
 
 .level-number{
-    width:36px;
-    height:36px;
+    width:35px;
+    height:35px;
     display:grid;
     place-items:center;
-    border-radius:11px;
+    border-radius:10px;
     background:#282318;
     color:var(--gold);
-    font-size:12px;
+    font-size:11px;
     font-weight:900;
 }
 
 .level-name{
-    font-size:12px;
+    font-size:11px;
     font-weight:800;
 }
 
 .level-description{
     font-size:9px;
     color:var(--muted);
-    margin-top:5px;
+    margin-top:4px;
 }
 
-.level-percent{
-    font-size:17px;
+.level-count{
+    font-size:19px;
     font-weight:900;
     color:var(--gold2);
+}
+
+/* FILTER */
+
+.toolbar{
+    display:flex;
+    gap:9px;
+    margin-bottom:13px;
+}
+
+.search-input,
+.filter-select{
+    min-width:0;
+    padding:12px;
+    border-radius:11px;
+    border:1px solid #303b4c;
+    background:#111722;
+    color:white;
+    font-size:11px;
+    outline:none;
+}
+
+.search-input{
+    flex:1;
+}
+
+.filter-select{
+    width:115px;
 }
 
 /* HISTORY */
 
 .history-card{
-    padding:22px;
+    padding:20px;
     background:var(--card);
     border:1px solid var(--border);
     border-radius:16px;
-    text-align:center;
 }
 
-.history-card .icon{
-    font-size:30px;
-}
-
-.history-card h3{
-    font-size:13px;
-    margin-top:12px;
-}
-
-.history-card p{
-    color:var(--muted);
+.history-row{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:13px 0;
+    border-bottom:1px solid #273140;
     font-size:11px;
-    margin-top:8px;
-    line-height:1.7;
+}
+
+.history-row:last-child{
+    border-bottom:0;
+}
+
+.history-amount{
+    color:var(--gold2);
+    font-weight:900;
+    white-space:nowrap;
 }
 
 /* NOTICE */
 
 .notice{
     padding:16px;
-    margin-top:22px;
+    margin-top:23px;
     background:#171e2a;
     border:1px solid #303b4c;
     border-radius:13px;
@@ -366,6 +549,21 @@ tr.current{
     font-size:10px;
     line-height:1.8;
     margin-top:8px;
+}
+
+.loading{
+    padding:22px;
+    text-align:center;
+    color:var(--gold);
+    font-size:11px;
+}
+
+.empty{
+    padding:24px;
+    text-align:center;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.8;
 }
 
 .footer{
@@ -390,6 +588,8 @@ tr.current{
     border-radius:12px;
     color:white;
     font-size:12px;
+    max-width:90%;
+    text-align:center;
 }
 
 .toast.show{
@@ -397,9 +597,11 @@ tr.current{
     transform:translate(-50%,0);
 }
 
-@media(max-width:360px){
+@media(max-width:400px){
     .salary-amount{font-size:31px}
-    td,th{padding:13px 8px}
+    .ref-code{font-size:24px}
+    .level-card{padding:11px}
+    .level-count{font-size:17px}
 }
 </style>
 </head>
@@ -415,310 +617,472 @@ tr.current{
 
 <main class="wrapper">
 
-<div class="heading">
-    <small>BRJ EMPIRE · REWARDS</small>
-    <h1>Income & Salary Center</h1>
-    <p>Your leadership rewards and commission overview.</p>
-</div>
-
-<!-- SALARY -->
-
-<section class="salary-card">
-
-    <div class="salary-label">Current Monthly Salary</div>
-
-    <div class="salary-amount" id="currentSalary">
-        ₹0
+    <div class="heading">
+        <small>BRJ EMPIRE · MEMBER REWARDS</small>
+        <h1>Income & Referral Center</h1>
+        <p>Your referral network, leadership salary targets and recorded commission overview.</p>
     </div>
 
-    <div class="salary-status" id="salaryStatus">
-        DATA VERIFICATION PENDING
-    </div>
+    <!-- PERSONAL REFERRAL -->
 
-    <div class="salary-caption">
-        Salary eligibility depends on verified active customer data.
-    </div>
+    <section class="referral-card">
 
-</section>
+        <div class="ref-label">YOUR PERSONAL REFERRAL CODE</div>
 
-<!-- STATS -->
+        <div class="ref-code" id="referralCode">LOADING...</div>
 
-<section class="stats">
+        <div class="ref-link-label">YOUR PERSONAL REFERRAL LINK</div>
 
-    <div class="stat">
-        <small>Active Team Members</small>
-        <strong id="activeMembers">--</strong>
-    </div>
-
-    <div class="stat">
-        <small>Next Salary Target</small>
-        <strong id="nextTarget">100</strong>
-    </div>
-
-    <div class="stat">
-        <small>Remaining Members</small>
-        <strong id="remainingMembers">--</strong>
-    </div>
-
-    <div class="stat">
-        <small>Next Monthly Salary</small>
-        <strong id="nextSalary">₹2,000</strong>
-    </div>
-
-</section>
-
-<!-- PROGRESS -->
-
-<section class="section">
-
-    <div class="section-head">
-        <h2>Salary Progress</h2>
-        <span>MONTHLY TARGET</span>
-    </div>
-
-    <div class="progress-card">
-
-        <div class="progress-top">
-            <span id="progressText">Verified member data pending</span>
-            <span id="progressPercent">0%</span>
+        <div class="link-row">
+            <div class="link-box" id="referralLink">Loading...</div>
+            <button class="gold-btn" id="copyLinkBtn">COPY</button>
         </div>
 
-        <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
+        <div class="ref-note" id="referralNote">
+            Loading your personal referral information.
         </div>
 
-        <div class="progress-note" id="progressNote">
-            Your salary progress will update after verified data is connected.
+    </section>
+
+    <!-- TEAM STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat">
+            <small>Total Verified Referrals</small>
+            <strong id="totalReferrals">--</strong>
         </div>
 
-    </div>
+        <div class="stat">
+            <small>Direct Referrals</small>
+            <strong id="directReferrals">--</strong>
+        </div>
 
-</section>
+        <div class="stat">
+            <small>Active Team Members</small>
+            <strong id="activeMembers">--</strong>
+        </div>
 
-<!-- SALARY STRUCTURE -->
+        <div class="stat">
+            <small>Network Levels</small>
+            <strong>10</strong>
+        </div>
 
-<section class="section">
+    </section>
 
-    <div class="section-head">
-        <h2>Leadership Salary Structure</h2>
-        <span>MONTHLY</span>
-    </div>
+    <!-- SALARY CENTER -->
 
-    <div class="table-card">
+    <section class="section">
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Active Members</th>
-                    <th>Monthly Salary</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
+        <div class="section-head">
+            <h2>Leadership Salary Center</h2>
+            <span>MONTHLY TARGETS</span>
+        </div>
 
-            <tbody id="salaryTable">
+        <div class="salary-card">
 
-                <tr data-members="100" data-salary="2000">
-                    <td>100</td>
-                    <td>₹2,000</td>
-                    <td>Target</td>
-                </tr>
-
-                <tr data-members="200" data-salary="5000">
-                    <td>200</td>
-                    <td>₹5,000</td>
-                    <td>Target</td>
-                </tr>
-
-                <tr data-members="300" data-salary="7000">
-                    <td>300</td>
-                    <td>₹7,000</td>
-                    <td>Target</td>
-                </tr>
-
-                <tr data-members="500" data-salary="15000">
-                    <td>500</td>
-                    <td>₹15,000</td>
-                    <td>Target</td>
-                </tr>
-
-            </tbody>
-        </table>
-
-    </div>
-
-</section>
-
-<!-- COMMISSION -->
-
-<section class="section">
-
-    <div class="section-head">
-        <h2>Level-wise Commission</h2>
-        <span>10 LEVELS</span>
-    </div>
-
-    <div class="level-list">
-
-        <div class="level">
-            <div class="level-left">
-                <div class="level-number">L1</div>
-                <div>
-                    <div class="level-name">Level 1</div>
-                    <div class="level-description">Direct referral</div>
-                </div>
+            <div class="salary-label">
+                Current Monthly Salary Tier
             </div>
-            <div class="level-percent">2%</div>
+
+            <div class="salary-amount" id="currentSalary">
+                ₹0
+            </div>
+
+            <div class="salary-status pending" id="salaryStatus">
+                VERIFICATION PENDING
+            </div>
+
+            <div class="salary-caption" id="salaryCaption">
+                Salary tier is calculated from verified active team data.
+                Actual eligibility and payment require official verification.
+            </div>
+
         </div>
 
-        <div class="level">
-            <div class="level-left">
-                <div class="level-number">L2</div>
-                <div>
-                    <div class="level-name">Level 2</div>
-                    <div class="level-description">Second level</div>
-                </div>
+        <div class="stats">
+
+            <div class="stat">
+                <small>Next Salary Target</small>
+                <strong id="nextTarget">100</strong>
             </div>
-            <div class="level-percent">1%</div>
+
+            <div class="stat">
+                <small>Remaining Active Members</small>
+                <strong id="remainingMembers">--</strong>
+            </div>
+
+            <div class="stat">
+                <small>Next Monthly Salary Tier</small>
+                <strong id="nextSalary">₹2,000</strong>
+            </div>
+
+            <div class="stat">
+                <small>Verified Active Members</small>
+                <strong id="salaryActiveMembers">--</strong>
+            </div>
+
         </div>
 
-        <div class="level">
-            <div class="level-left">
-                <div class="level-number">L3</div>
-                <div>
-                    <div class="level-name">Level 3</div>
-                    <div class="level-description">Third level</div>
-                </div>
-            </div>
-            <div class="level-percent">0.50%</div>
+    </section>
+
+    <!-- SALARY PROGRESS -->
+
+    <section class="section">
+
+        <div class="section-head">
+            <h2>Salary Progress</h2>
+            <span>MONTHLY TARGET</span>
         </div>
 
-        <div class="level">
-            <div class="level-left">
-                <div class="level-number">L4</div>
-                <div>
-                    <div class="level-name">Level 4</div>
-                    <div class="level-description">Fourth level</div>
-                </div>
+        <div class="progress-card">
+
+            <div class="progress-top">
+                <span id="progressText">Waiting for verified data</span>
+                <span id="progressPercent">0%</span>
             </div>
-            <div class="level-percent">0.30%</div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="progress-note" id="progressNote">
+                Your progress will update using verified active team records.
+            </div>
+
         </div>
 
-        <div class="level">
-            <div class="level-left">
-                <div class="level-number">L5</div>
-                <div>
-                    <div class="level-name">Level 5</div>
-                    <div class="level-description">Fifth level</div>
-                </div>
-            </div>
-            <div class="level-percent">0.20%</div>
+    </section>
+
+    <!-- SALARY STRUCTURE -->
+
+    <section class="section">
+
+        <div class="section-head">
+            <h2>Leadership Salary Structure</h2>
+            <span>MONTHLY</span>
         </div>
 
-        <div class="level">
-            <div class="level-left">
-                <div class="level-number">L6</div>
-                <div>
-                    <div class="level-name">Level 6</div>
-                    <div class="level-description">Sixth level</div>
-                </div>
+        <div class="table-card">
+            <div class="table-scroll">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ACTIVE MEMBERS</th>
+                            <th>MONTHLY SALARY</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="salaryTable">
+
+                        <tr data-members="100" data-salary="2000">
+                            <td>100</td>
+                            <td>₹2,000</td>
+                            <td>Target</td>
+                        </tr>
+
+                        <tr data-members="200" data-salary="5000">
+                            <td>200</td>
+                            <td>₹5,000</td>
+                            <td>Target</td>
+                        </tr>
+
+                        <tr data-members="300" data-salary="7000">
+                            <td>300</td>
+                            <td>₹7,000</td>
+                            <td>Target</td>
+                        </tr>
+
+                        <tr data-members="500" data-salary="15000">
+                            <td>500</td>
+                            <td>₹15,000</td>
+                            <td>Target</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
             </div>
-            <div class="level-percent">0.10%</div>
         </div>
 
-        <div class="level">
-            <div class="level-left">
-                <div class="level-number">L7</div>
-                <div>
-                    <div class="level-name">Level 7</div>
-                    <div class="level-description">Seventh level</div>
-                </div>
-            </div>
-            <div class="level-percent">0.10%</div>
+    </section>
+
+    <!-- LEVEL COMMISSION -->
+
+    <section class="section">
+
+        <div class="section-head">
+            <h2>Level-wise Commission</h2>
+            <span>10 LEVELS</span>
         </div>
 
-        <div class="level">
-            <div class="level-left">
-                <div class="level-number">L8</div>
-                <div>
-                    <div class="level-name">Level 8</div>
-                    <div class="level-description">Eighth level</div>
+        <div class="level-grid" id="commissionLevels">
+
+            <div class="level-card">
+                <div class="level-left">
+                    <div class="level-number">L1</div>
+                    <div>
+                        <div class="level-name">Level 1</div>
+                        <div class="level-description">Direct level</div>
+                    </div>
                 </div>
+                <div class="level-count">2%</div>
             </div>
-            <div class="level-percent">0.05%</div>
+
+            <div class="level-card">
+                <div class="level-left">
+                    <div class="level-number">L2</div>
+                    <div>
+                        <div class="level-name">Level 2</div>
+                        <div class="level-description">Rate confirmation pending</div>
+                    </div>
+                </div>
+                <div class="level-count">—</div>
+            </div>
+
+            <div class="level-card">
+                <div class="level-left">
+                    <div class="level-number">L3</div>
+                    <div>
+                        <div class="level-name">Level 3</div>
+                        <div class="level-description">Rate confirmation pending</div>
+                    </div>
+                </div>
+                <div class="level-count">—</div>
+            </div>
+
+            <div class="level-card">
+                <div class="level-left">
+                    <div class="level-number">L4</div>
+                    <div>
+                        <div class="level-name">Level 4</div>
+                        <div class="level-description">Rate confirmation pending</div>
+                    </div>
+                </div>
+                <div class="level-count">—</div>
+            </div>
+
+            <div class="level-card">
+                <div class="level-left">
+                    <div class="level-number">L5</div>
+                    <div>
+                        <div class="level-name">Level 5</div>
+                        <div class="level-description">Rate confirmation pending</div>
+                    </div>
+                </div>
+                <div class="level-count">—</div>
+            </div>
+
+            <div class="level-card">
+                <div class="level-left">
+                    <div class="level-number">L6</div>
+                    <div>
+                        <div class="level-name">Level 6</div>
+                        <div class="level-description">Rate confirmation pending</div>
+                    </div>
+                </div>
+                <div class="level-count">—</div>
+            </div>
+
+            <div class="level-card">
+                <div class="level-left">
+                    <div class="level-number">L7</div>
+                    <div>
+                        <div class="level-name">Level 7</div>
+                        <div class="level-description">Rate confirmation pending</div>
+                    </div>
+                </div>
+                <div class="level-count">—</div>
+            </div>
+
+            <div class="level-card">
+                <div class="level-left">
+                    <div class="level-number">L8</div>
+                    <div>
+                        <div class="level-name">Level 8</div>
+                        <div class="level-description">Rate confirmation pending</div>
+                    </div>
+                </div>
+                <div class="level-count">—</div>
+            </div>
+
+            <div class="level-card">
+                <div class="level-left">
+                    <div class="level-number">L9</div>
+                    <div>
+                        <div class="level-name">Level 9</div>
+                        <div class="level-description">Rate confirmation pending</div>
+                    </div>
+                </div>
+                <div class="level-count">—</div>
+            </div>
+
+            <div class="level-card">
+                <div class="level-left">
+                    <div class="level-number">L10</div>
+                    <div>
+                        <div class="level-name">Level 10</div>
+                        <div class="level-description">Rate confirmation pending</div>
+                    </div>
+                </div>
+                <div class="level-count">—</div>
+            </div>
+
         </div>
 
-        <div class="level">
-            <div class="level-left">
-                <div class="level-number">L9</div>
-                <div>
-                    <div class="level-name">Level 9</div>
-                    <div class="level-description">Ninth level</div>
-                </div>
-            </div>
-            <div class="level-percent">0.05%</div>
+    </section>
+
+    <!-- LEVEL-WISE TEAM -->
+
+    <section class="section">
+
+        <div class="section-head">
+            <h2>Level-wise Team</h2>
+            <span>LIVE DATABASE</span>
         </div>
 
-        <div class="level">
-            <div class="level-left">
-                <div class="level-number">L10</div>
-                <div>
-                    <div class="level-name">Level 10</div>
-                    <div class="level-description">Tenth level</div>
-                </div>
-            </div>
-            <div class="level-percent">0.05%</div>
+        <div class="level-grid" id="levelGrid">
+            <div class="loading">Loading team levels...</div>
         </div>
+
+    </section>
+
+    <!-- TEAM MEMBERS -->
+
+    <section class="section">
+
+        <div class="section-head">
+            <h2>My Referral Team</h2>
+            <span id="memberCountLabel">LIVE DATA</span>
+        </div>
+
+        <div class="toolbar">
+
+            <input
+                class="search-input"
+                id="memberSearch"
+                type="search"
+                placeholder="Search name or Member ID..."
+            >
+
+            <select class="filter-select" id="levelFilter">
+                <option value="all">All Levels</option>
+                <option value="1">Level 1</option>
+                <option value="2">Level 2</option>
+                <option value="3">Level 3</option>
+                <option value="4">Level 4</option>
+                <option value="5">Level 5</option>
+                <option value="6">Level 6</option>
+                <option value="7">Level 7</option>
+                <option value="8">Level 8</option>
+                <option value="9">Level 9</option>
+                <option value="10">Level 10</option>
+            </select>
+
+        </div>
+
+        <div class="table-card">
+
+            <div class="table-scroll">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>MEMBER</th>
+                            <th>LEVEL</th>
+                            <th>JOINED</th>
+                            <th>ACCOUNT</th>
+                            <th>REFERRAL</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="teamTable">
+                        <tr>
+                            <td colspan="5" class="loading">
+                                Connecting to Supabase...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- COMMISSION HISTORY -->
+
+    <section class="section">
+
+        <div class="section-head">
+            <h2>Commission History</h2>
+            <span>ACTUAL RECORDS</span>
+        </div>
+
+        <div class="history-card" id="commissionHistory">
+            <div class="loading">Loading commission history...</div>
+        </div>
+
+    </section>
+
+    <!-- SALARY HISTORY -->
+
+    <section class="section">
+
+        <div class="section-head">
+            <h2>Salary Payment History</h2>
+            <span>PAYMENT RECORDS</span>
+        </div>
+
+        <div class="history-card">
+
+            <div class="empty">
+                <div style="font-size:28px;margin-bottom:10px">📜</div>
+
+                <strong style="color:#f4f5f7">
+                    Salary payment history
+                </strong>
+
+                <p style="margin-top:8px">
+                    Salary payment history will appear here after the
+                    official salary payment database is connected.
+                </p>
+
+                <p style="margin-top:8px">
+                    No estimated payment or fake transaction is displayed.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- NOTICE -->
+
+    <div class="notice">
+
+        <strong>INCOME & REWARD INFORMATION</strong>
+
+        <p>
+            Salary figures represent the listed leadership targets and
+            are not guaranteed payments. Actual eligibility is subject
+            to verified genuine business activity, official approval,
+            applicable laws and available business revenue.
+            Referral registration, joining fees and member deposits
+            must not be treated as commission-generating sales.
+            Commission is shown only when an actual database record exists.
+        </p>
 
     </div>
 
-</section>
-
-<!-- HISTORY -->
-
-<section class="section">
-
-    <div class="section-head">
-        <h2>Salary History</h2>
-        <span>PAYMENT RECORDS</span>
+    <div class="footer">
+        BRJ EMPIRE · INCOME & REFERRAL CENTER<br>
+        Official Member Services
     </div>
-
-    <div class="history-card">
-        <div class="icon">📜</div>
-        <h3>No salary records available</h3>
-        <p>Verified salary payment records will appear here once connected.</p>
-    </div>
-
-</section>
-
-<section class="section">
-
-    <div class="section-head">
-        <h2>Commission History</h2>
-        <span>INCOME RECORDS</span>
-    </div>
-
-    <div class="history-card">
-        <div class="icon">💰</div>
-        <h3>No commission records available</h3>
-        <p>Verified sales commission records will appear here once connected.</p>
-    </div>
-
-</section>
-
-<div class="notice">
-    <strong>INCOME & REWARD INFORMATION</strong>
-    <p>
-        Commission and leadership rewards are subject to verified genuine
-        product or service sales, eligibility conditions, applicable laws
-        and actual business revenue. Joining fees and member deposits are
-        not commission-generating sales.
-    </p>
-</div>
-
-<div class="footer">
-    BRJ EMPIRE · INCOME CENTER<br>
-    Official Member Services
-</div>
 
 </main>
 
@@ -728,131 +1092,38 @@ tr.current{
 <script src="supabase.js"></script>
 
 <script>
+"use strict";
 
-const db=window.brjSupabase||window.supabaseClient;
+/* ==========================================
+   BRJ EMPIRE - INCOME & REFERRAL CENTER
+   Supabase connected frontend
+========================================== */
 
-let currentUser=null;
+const db =
+    window.brjSupabase ||
+    window.supabaseClient ||
+    window.supabase;
 
-async function loadIncomeCenter(){
+let currentUser = null;
+let teamMembers = [];
+let referralURL = "";
 
-    if(!db){
-        showToast("Database connection unavailable.");
-        return;
-    }
+const SALARY_TIERS = [
+    {members:100,salary:2000},
+    {members:200,salary:5000},
+    {members:300,salary:7000},
+    {members:500,salary:15000}
+];
 
-    try{
+const $ = id => document.getElementById(id);
 
-        const {data,error}=await db.auth.getSession();
-
-        if(error||!data.session){
-            location.href="index.html";
-            return;
-        }
-
-        currentUser=data.session.user;
-
-        /*
-        Active customer count and verified income will be
-        connected through a secure Supabase Edge Function.
-        No estimated balance or salary is displayed as earned.
-        */
-
-        updateSalary(0);
-
-    }catch(error){
-
-        console.error(error);
-        showToast("Unable to load account.");
-
-    }
-
-}
-
-function updateSalary(active){
-
-    const tiers=[
-        {members:100,salary:2000},
-        {members:200,salary:5000},
-        {members:300,salary:7000},
-        {members:500,salary:15000}
-    ];
-
-    let salary=0;
-    let next=null;
-
-    for(const tier of tiers){
-
-        if(active>=tier.members){
-            salary=tier.salary;
-        }else{
-            next=tier;
-            break;
-        }
-
-    }
-
-    document.getElementById("activeMembers").textContent=active;
-    document.getElementById("currentSalary").textContent=
-        "₹"+salary.toLocaleString("en-IN");
-
-    document.getElementById("salaryStatus").textContent=
-        salary>0?"ELIGIBILITY SUBJECT TO VERIFICATION":"TARGET NOT REACHED";
-
-    if(next){
-
-        document.getElementById("nextTarget").textContent=
-            next.members;
-
-        document.getElementById("remainingMembers").textContent=
-            Math.max(0,next.members-active);
-
-        document.getElementById("nextSalary").textContent=
-            "₹"+next.salary.toLocaleString("en-IN");
-
-        const percent=Math.min(100,(active/next.members)*100);
-
-        document.getElementById("progressFill").style.width=
-            percent+"%";
-
-        document.getElementById("progressPercent").textContent=
-            Math.floor(percent)+"%";
-
-        document.getElementById("progressText").textContent=
-            active+" / "+next.members+" Members";
-
-        document.getElementById("progressNote").textContent=
-            "Next target: ₹"+next.salary.toLocaleString("en-IN");
-
-    }else{
-
-        document.getElementById("nextTarget").textContent="500+";
-        document.getElementById("remainingMembers").textContent="0";
-        document.getElementById("nextSalary").textContent="₹15,000";
-
-        document.getElementById("progressFill").style.width="100%";
-        document.getElementById("progressPercent").textContent="100%";
-        document.getElementById("progressText").textContent="Top listed target reached";
-        document.getElementById("progressNote").textContent=
-            "Additional salary tiers require official approval.";
-
-    }
-
-    document.querySelectorAll("#salaryTable tr").forEach(row=>{
-
-        const required=Number(row.dataset.members);
-
-        row.classList.toggle("current",active>=required);
-
-        row.lastElementChild.textContent=
-            active>=required?"Reached":"Target";
-
-    });
-
-}
+/* ==========================================
+   HELPERS
+========================================== */
 
 function showToast(message){
 
-    const toast=document.getElementById("toast");
+    const toast=$("toast");
 
     toast.textContent=message;
     toast.classList.add("show");
@@ -864,6 +1135,756 @@ function showToast(message){
     },2600);
 
 }
+
+function safeText(value,fallback="—"){
+
+    if(value===null || value===undefined || value===""){
+        return fallback;
+    }
+
+    return String(value);
+
+}
+
+function escapeHTML(value){
+
+    return String(value ?? "").replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+
+}
+
+function normalized(value){
+
+    return String(value ?? "").trim().toLowerCase();
+
+}
+
+function money(value){
+
+    const amount=Number(value || 0);
+
+    return "₹"+amount.toLocaleString("en-IN",{
+        maximumFractionDigits:2
+    });
+
+}
+
+function formatDate(value){
+
+    if(!value) return "—";
+
+    const date=new Date(value);
+
+    if(Number.isNaN(date.getTime())){
+        return "—";
+    }
+
+    return date.toLocaleDateString("en-IN",{
+        day:"2-digit",
+        month:"short",
+        year:"numeric"
+    });
+
+}
+
+/* ==========================================
+   AUTHENTICATION
+========================================== */
+
+async function checkAuthentication(){
+
+    if(!db){
+        throw new Error("Supabase client not configured.");
+    }
+
+    const {data,error}=await db.auth.getSession();
+
+    if(error){
+        throw error;
+    }
+
+    if(!data?.session){
+        location.href="index.html";
+        return false;
+    }
+
+    currentUser=data.session.user;
+
+    return true;
+
+}
+
+/* ==========================================
+   LOAD MAIN PAGE
+========================================== */
+
+async function loadIncomeCenter(){
+
+    try{
+
+        const authenticated=await checkAuthentication();
+
+        if(!authenticated) return;
+
+        await Promise.allSettled([
+            loadMyProfile(),
+            loadTeamTree(),
+            loadCommissionHistory()
+        ]);
+
+    }catch(error){
+
+        console.error("BRJ Income Center:",error);
+
+        showToast(
+            error.message || "Unable to load account."
+        );
+
+    }
+
+}
+
+/* ==========================================
+   PROFILE & REFERRAL CODE
+========================================== */
+
+async function loadMyProfile(){
+
+    const {data,error}=await db
+        .from("profiles")
+        .select("full_name,referral_code,account_status")
+        .eq("id",currentUser.id)
+        .maybeSingle();
+
+    if(error){
+
+        console.error("Profile error:",error);
+
+        $("referralCode").textContent="UNAVAILABLE";
+
+        $("referralNote").textContent=
+            "Unable to load your referral information.";
+
+        return;
+
+    }
+
+    if(!data){
+
+        $("referralCode").textContent="NOT FOUND";
+
+        $("referralNote").textContent=
+            "Your profile record was not found.";
+
+        return;
+
+    }
+
+    const code=data.referral_code;
+
+    if(!code){
+
+        $("referralCode").textContent="NOT ASSIGNED";
+
+        $("referralLink").textContent=
+            "Referral code not assigned";
+
+        $("referralNote").textContent=
+            "Your referral code is not currently assigned.";
+
+        return;
+
+    }
+
+    $("referralCode").textContent=code;
+
+    const url=new URL(
+        "index.html",
+        window.location.href
+    );
+
+    url.searchParams.set("ref",code);
+
+    referralURL=url.toString();
+
+    $("referralLink").textContent=referralURL;
+
+    $("referralNote").textContent=
+        "Share your personal link with new members. " +
+        "Their registration will use your referral code.";
+
+}
+
+/* ==========================================
+   LOAD TEAM TREE
+========================================== */
+
+async function loadTeamTree(){
+
+    $("teamTable").innerHTML=
+        '<tr><td colspan="5" class="loading">Loading team members...</td></tr>';
+
+    const {data,error}=await db.rpc(
+        "brj_get_team_tree"
+    );
+
+    if(error){
+
+        console.error("Team RPC:",error);
+
+        $("teamTable").innerHTML=
+            '<tr><td colspan="5" class="empty">Team data unavailable. Please check RPC permissions.</td></tr>';
+
+        $("levelGrid").innerHTML=
+            '<div class="empty">Team data unavailable.</div>';
+
+        $("activeMembers").textContent="—";
+
+        $("totalReferrals").textContent="—";
+
+        $("directReferrals").textContent="—";
+
+        updateSalary(0,false);
+
+        return;
+
+    }
+
+    teamMembers=Array.isArray(data)?data:[];
+
+    const verified=teamMembers.filter(member=>
+        normalized(member.referral_status)==="verified"
+    );
+
+    const active=verified.filter(member=>
+        normalized(member.package_status)==="active" &&
+        Number(member.package_amount)>0
+    );
+
+    const direct=verified.filter(member=>
+        Number(member.level_number)===1
+    );
+
+    $("totalReferrals").textContent=verified.length;
+
+    $("directReferrals").textContent=direct.length;
+
+    $("activeMembers").textContent=active.length;
+
+    $("salaryActiveMembers").textContent=active.length;
+
+    $("memberCountLabel").textContent=
+        verified.length+" VERIFIED MEMBERS";
+
+    renderLevelCards(verified);
+
+    renderTeamTable();
+
+    updateSalary(active.length,true);
+
+}
+
+/* ==========================================
+   SALARY CALCULATION
+========================================== */
+
+function updateSalary(active,verifiedData){
+
+    active=Number(active)||0;
+
+    const reached=SALARY_TIERS.filter(tier=>
+        active>=tier.members
+    );
+
+    const current=reached.length
+        ?reached[reached.length-1]
+        :null;
+
+    const next=SALARY_TIERS.find(tier=>
+        active<tier.members
+    );
+
+    const salary=current?current.salary:0;
+
+    $("currentSalary").textContent=money(salary);
+
+    if(!verifiedData){
+
+        $("salaryStatus").textContent=
+            "DATA VERIFICATION PENDING";
+
+        $("salaryStatus").className=
+            "salary-status pending";
+
+    }else if(current){
+
+        $("salaryStatus").textContent=
+            "TARGET REACHED · APPROVAL REQUIRED";
+
+        $("salaryStatus").className=
+            "salary-status pending";
+
+    }else{
+
+        $("salaryStatus").textContent=
+            "NEXT TARGET IN PROGRESS";
+
+        $("salaryStatus").className=
+            "salary-status pending";
+
+    }
+
+    $("salaryCaption").textContent=
+        "Calculated from "+active+
+        " verified active team members. " +
+        "This is a salary target, not a confirmed wallet credit or payment.";
+
+    if(next){
+
+        $("nextTarget").textContent=
+            next.members;
+
+        $("remainingMembers").textContent=
+            Math.max(0,next.members-active);
+
+        $("nextSalary").textContent=
+            money(next.salary);
+
+        const percent=Math.min(
+            100,
+            (active/next.members)*100
+        );
+
+        $("progressFill").style.width=
+            percent+"%";
+
+        $("progressPercent").textContent=
+            Math.floor(percent)+"%";
+
+        $("progressText").textContent=
+            active+" / "+next.members+" Active Members";
+
+        $("progressNote").textContent=
+            "Next target: "+money(next.salary)+
+            " monthly tier. Eligibility requires official verification.";
+
+    }else{
+
+        $("nextTarget").textContent="500+";
+
+        $("remainingMembers").textContent="0";
+
+        $("nextSalary").textContent=money(15000);
+
+        $("progressFill").style.width="100%";
+
+        $("progressPercent").textContent="100%";
+
+        $("progressText").textContent=
+            "Highest listed salary target reached";
+
+        $("progressNote").textContent=
+            "Additional salary targets require official approval.";
+
+    }
+
+    document.querySelectorAll(
+        "#salaryTable tr"
+    ).forEach(row=>{
+
+        const required=Number(row.dataset.members);
+
+        const reachedTarget=active>=required;
+
+        row.classList.toggle(
+            "current",
+            reachedTarget
+        );
+
+        row.lastElementChild.textContent=
+            reachedTarget
+            ?"Target Reached"
+            :"In Progress";
+
+    });
+
+}
+
+/* ==========================================
+   LEVEL-WISE TEAM CARDS
+========================================== */
+
+function renderLevelCards(members){
+
+    let html="";
+
+    for(let level=1;level<=10;level++){
+
+        const count=members.filter(member=>
+            Number(member.level_number)===level
+        ).length;
+
+        html+=`
+        <div class="level-card">
+
+            <div class="level-left">
+
+                <div class="level-number">
+                    L${level}
+                </div>
+
+                <div>
+
+                    <div class="level-name">
+                        Level ${level}
+                    </div>
+
+                    <div class="level-description">
+                        Verified team members
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="level-count">
+                ${count}
+            </div>
+
+        </div>`;
+
+    }
+
+    $("levelGrid").innerHTML=html;
+
+}
+
+/* ==========================================
+   TEAM TABLE
+========================================== */
+
+function renderTeamTable(){
+
+    const search=normalized(
+        $("memberSearch").value
+    );
+
+    const selectedLevel=
+        $("levelFilter").value;
+
+    let rows=teamMembers.filter(member=>
+        normalized(member.referral_status)==="verified"
+    );
+
+    if(selectedLevel!=="all"){
+
+        rows=rows.filter(member=>
+            Number(member.level_number)===
+            Number(selectedLevel)
+        );
+
+    }
+
+    if(search){
+
+        rows=rows.filter(member=>
+
+            normalized(member.full_name).includes(search) ||
+
+            String(
+                member.official_member_id ?? ""
+            ).includes(search)
+
+        );
+
+    }
+
+    rows.sort((a,b)=>
+        Number(a.level_number)-
+        Number(b.level_number)
+    );
+
+    if(!rows.length){
+
+        $("teamTable").innerHTML=
+            '<tr><td colspan="5" class="empty">No matching verified members found.</td></tr>';
+
+        return;
+
+    }
+
+    $("teamTable").innerHTML=rows.map(member=>{
+
+        const account=normalized(
+            member.account_status
+        );
+
+        const accountBadge=account==="active"
+            ?'<span class="badge badge-green">ACTIVE</span>'
+            :'<span class="badge badge-muted">'+
+                escapeHTML(
+                    safeText(
+                        member.account_status,
+                        "UNKNOWN"
+                    ).toUpperCase()
+                )+
+              '</span>';
+
+        return `
+        <tr>
+
+            <td>
+
+                <div class="member-name">
+                    ${escapeHTML(
+                        safeText(member.full_name,"Member")
+                    )}
+                </div>
+
+                <div class="sub-text">
+                    ID:
+                    <span class="member-id">
+                        ${escapeHTML(
+                            safeText(
+                                member.official_member_id,
+                                "NOT ASSIGNED"
+                            )
+                        )}
+                    </span>
+                </div>
+
+            </td>
+
+            <td>
+                <span class="badge badge-muted">
+                    LEVEL ${escapeHTML(
+                        safeText(member.level_number)
+                    )}
+                </span>
+            </td>
+
+            <td>
+                ${escapeHTML(
+                    formatDate(member.joined_at)
+                )}
+            </td>
+
+            <td>
+                ${accountBadge}
+            </td>
+
+            <td>
+                <span class="badge badge-green">
+                    VERIFIED
+                </span>
+            </td>
+
+        </tr>`;
+
+    }).join("");
+
+}
+
+/* ==========================================
+   COMMISSION HISTORY
+========================================== */
+
+async function loadCommissionHistory(){
+
+    const box=$("commissionHistory");
+
+    const {data,error}=await db
+        .from("brj_commission_records")
+        .select(
+            "id,level_number,amount,status,created_at"
+        )
+        .eq("user_id",currentUser.id)
+        .order("created_at",{
+            ascending:false
+        })
+        .limit(50);
+
+    if(error){
+
+        console.error(
+            "Commission history error:",
+            error
+        );
+
+        box.innerHTML=
+            '<div class="empty">Commission history is unavailable. Please check your account permissions.</div>';
+
+        return;
+
+    }
+
+    if(!data || data.length===0){
+
+        box.innerHTML=`
+        <div class="empty">
+
+            <div style="font-size:28px;margin-bottom:10px">
+                📜
+            </div>
+
+            <strong style="color:#f4f5f7">
+                No commission records found
+            </strong>
+
+            <p style="margin-top:8px">
+                Actual recorded commission entries will appear here.
+            </p>
+
+        </div>`;
+
+        return;
+
+    }
+
+    box.innerHTML=data.map(record=>{
+
+        const amount=Number(record.amount||0);
+
+        return `
+        <div class="history-row">
+
+            <div>
+
+                <strong>
+                    Level ${escapeHTML(
+                        safeText(record.level_number)
+                    )}
+                </strong>
+
+                <div class="sub-text">
+                    ${escapeHTML(
+                        formatDate(record.created_at)
+                    )}
+                    ·
+                    ${escapeHTML(
+                        safeText(record.status,"RECORDED").toUpperCase()
+                    )}
+                </div>
+
+            </div>
+
+            <div class="history-amount">
+                ${money(amount)}
+            </div>
+
+        </div>`;
+
+    }).join("");
+
+}
+
+/* ==========================================
+   REFERRAL LINK COPY
+========================================== */
+
+$("copyLinkBtn").addEventListener(
+    "click",
+    async function(){
+
+        if(!referralURL){
+
+            showToast(
+                "Referral link is not available."
+            );
+
+            return;
+
+        }
+
+        try{
+
+            if(
+                navigator.clipboard &&
+                window.isSecureContext
+            ){
+
+                await navigator.clipboard.writeText(
+                    referralURL
+                );
+
+            }else{
+
+                const temp=
+                    document.createElement("textarea");
+
+                temp.value=referralURL;
+
+                temp.style.position="fixed";
+                temp.style.opacity="0";
+
+                document.body.appendChild(temp);
+
+                temp.select();
+
+                const copied=
+                    document.execCommand("copy");
+
+                temp.remove();
+
+                if(!copied){
+                    throw new Error("Copy failed");
+                }
+
+            }
+
+            showToast("Referral link copied!");
+
+        }catch(error){
+
+            console.error(error);
+
+            showToast(
+                "Unable to copy. Copy the link manually."
+            );
+
+        }
+
+    }
+);
+
+/* ==========================================
+   SEARCH & FILTER
+========================================== */
+
+$("memberSearch").addEventListener(
+    "input",
+    renderTeamTable
+);
+
+$("levelFilter").addEventListener(
+    "change",
+    renderTeamTable
+);
+
+/* ==========================================
+   AUTH STATE
+========================================== */
+
+if(db){
+
+    db.auth.onAuthStateChange((event,session)=>{
+
+        if(event==="SIGNED_OUT"){
+            location.href="index.html";
+        }
+
+    });
+
+}
+
+/* ==========================================
+   START
+========================================== */
 
 loadIncomeCenter();
 
