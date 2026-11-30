@@ -447,21 +447,39 @@ setText("sideMemberId","ID Pending");
 /* MEMBER NAME IN SIDEBAR */
 setText("sideMemberName",name);
 
-/* REFERRAL LINK */
-if(currentMemberId){
+/* OFFICIAL REFERRAL LINK */
 
-    referralCode = currentMemberId;
+async function loadReferralLink() {
 
-    const referralPage = "https://brjx-empire.is-a-dev.site/";
+    const supabase = window.brjSupabase || window.supabaseClient;
 
-    const link = referralPage + "?ref=" + encodeURIComponent(referralCode);
+    const { data: { user }, error: authError } =
+        await supabase.auth.getUser();
+
+    if (authError || !user) {
+        document.getElementById("referralLink").value = "Login required";
+        return;
+    }
+
+    const { data: profile, error } = await supabase
+        .from("profiles")
+        .select("referral_code")
+        .eq("id", user.id)
+        .single();
+
+    if (error || !profile || !profile.referral_code) {
+        document.getElementById("referralLink").value =
+            "Referral code not available";
+        console.error("Referral Error:", error);
+        return;
+    }
+
+    referralCode = profile.referral_code;
+
+    const link = "https://brjx-empire.is-a-dev.site/?ref="
+        + encodeURIComponent(referralCode);
 
     document.getElementById("referralLink").value = link;
-
-}else{
-
-    document.getElementById("referralLink").value = "Member ID not available";
-
 }
 
 /* REAL WALLET BALANCE */
