@@ -129,8 +129,6 @@ header{
     border-radius:16px;
 }
 
-/* REFERRAL */
-
 .referral-card{
     padding:23px;
     border-radius:21px;
@@ -197,8 +195,6 @@ header{
     line-height:1.7;
 }
 
-/* STATS */
-
 .stats{
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -226,8 +222,6 @@ header{
     color:var(--gold2);
     overflow-wrap:anywhere;
 }
-
-/* SALARY */
 
 .salary-card{
     padding:23px;
@@ -275,8 +269,6 @@ header{
     margin-top:13px;
 }
 
-/* PROGRESS */
-
 .progress-card{
     padding:19px;
     border-radius:17px;
@@ -315,8 +307,6 @@ header{
     margin-top:12px;
     line-height:1.6;
 }
-
-/* TABLE */
 
 .table-card{
     background:var(--card);
@@ -395,8 +385,6 @@ tr.current{background:#292419}
     color:var(--red);
 }
 
-/* LEVEL CARDS */
-
 .level-grid{
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -448,8 +436,6 @@ tr.current{background:#292419}
     color:var(--gold2);
 }
 
-/* COMMISSION RATE */
-
 .rate-card{
     padding:15px;
     border:1px solid var(--border);
@@ -465,8 +451,6 @@ tr.current{background:#292419}
     border-color:#80672f;
     background:linear-gradient(145deg,#282316,#151b25);
 }
-
-/* FILTER */
 
 .toolbar{
     display:flex;
@@ -487,8 +471,6 @@ tr.current{background:#292419}
 
 .search-input{flex:1}
 .filter-select{width:115px}
-
-/* HISTORY */
 
 .history-card{
     padding:20px;
@@ -513,8 +495,6 @@ tr.current{background:#292419}
     font-weight:900;
     white-space:nowrap;
 }
-
-/* NOTICE */
 
 .notice{
     padding:16px;
@@ -609,8 +589,6 @@ tr.current{background:#292419}
     <p>Your referral network, leadership salary targets and recorded commission overview.</p>
 </div>
 
-<!-- PERSONAL REFERRAL -->
-
 <section class="referral-card">
 
     <div class="ref-label">YOUR PERSONAL REFERRAL CODE</div>
@@ -629,8 +607,6 @@ tr.current{background:#292419}
     </div>
 
 </section>
-
-<!-- TEAM STATISTICS -->
 
 <section class="stats">
 
@@ -655,8 +631,6 @@ tr.current{background:#292419}
     </div>
 
 </section>
-
-<!-- SALARY CENTER -->
 
 <section class="section">
 
@@ -709,8 +683,6 @@ tr.current{background:#292419}
 
 </section>
 
-<!-- SALARY PROGRESS -->
-
 <section class="section">
 
     <div class="section-head">
@@ -736,8 +708,6 @@ tr.current{background:#292419}
     </div>
 
 </section>
-
-<!-- SALARY STRUCTURE -->
 
 <section class="section">
 
@@ -791,8 +761,6 @@ tr.current{background:#292419}
     </div>
 
 </section>
-
-<!-- LEVEL COMMISSION -->
 
 <section class="section">
 
@@ -917,8 +885,6 @@ tr.current{background:#292419}
 
 </section>
 
-<!-- LEVEL-WISE TEAM -->
-
 <section class="section">
 
     <div class="section-head">
@@ -931,8 +897,6 @@ tr.current{background:#292419}
     </div>
 
 </section>
-
-<!-- TEAM MEMBERS -->
 
 <section class="section">
 
@@ -997,8 +961,6 @@ tr.current{background:#292419}
 
 </section>
 
-<!-- COMMISSION HISTORY -->
-
 <section class="section">
 
     <div class="section-head">
@@ -1011,8 +973,6 @@ tr.current{background:#292419}
     </div>
 
 </section>
-
-<!-- SALARY HISTORY -->
 
 <section class="section">
 
@@ -1045,8 +1005,6 @@ tr.current{background:#292419}
     </div>
 
 </section>
-
-<!-- NOTICE -->
 
 <div class="notice">
 
@@ -1085,10 +1043,6 @@ tr.current{background:#292419}
 <script>
 "use strict";
 
-/* ==========================================
-   BRJ EMPIRE - INCOME & REFERRAL CENTER
-========================================== */
-
 const db =
     window.brjSupabase ||
     window.supabaseClient ||
@@ -1098,16 +1052,12 @@ let currentUser = null;
 let teamMembers = [];
 let referralURL = "";
 
-/* SALARY TARGETS */
-
 const SALARY_TIERS = [
     {members:100,salary:2000},
     {members:200,salary:5000},
     {members:300,salary:7000},
     {members:500,salary:15000}
 ];
-
-/* OFFICIAL DISPLAY COMMISSION RATES */
 
 const LEVEL_COMMISSION_RATES = {
     1:2.00,
@@ -1123,10 +1073,6 @@ const LEVEL_COMMISSION_RATES = {
 };
 
 const $ = id => document.getElementById(id);
-
-/* ==========================================
-   HELPERS
-========================================== */
 
 function showToast(message){
 
@@ -1199,18 +1145,6 @@ function formatDate(value){
 
 }
 
-/* ==========================================
-   PACKAGE STATUS
-========================================== */
-
-/*
-   ACTIVE = Package purchased and package amount > 0.
-
-   INACTIVE = No purchased active package.
-
-   Registration alone does not make a member active.
-*/
-
 function isPackageActive(member){
 
     const status=normalized(member.package_status);
@@ -1230,10 +1164,6 @@ function getPackageStatus(member){
     return "INACTIVE";
 
 }
-
-/* ==========================================
-   AUTHENTICATION
-========================================== */
 
 async function checkAuthentication(){
 
@@ -1257,10 +1187,6 @@ async function checkAuthentication(){
     return true;
 
 }
-
-/* ==========================================
-   LOAD MAIN PAGE
-========================================== */
 
 async function loadIncomeCenter(){
 
@@ -1287,10 +1213,6 @@ async function loadIncomeCenter(){
     }
 
 }
-
-/* ==========================================
-   PROFILE & REFERRAL CODE
-========================================== */
 
 async function loadMyProfile(){
 
@@ -1342,14 +1264,11 @@ async function loadMyProfile(){
 
     $("referralCode").textContent=code;
 
-    const url=new URL(
-        "index.html",
-        window.location.href
-    );
+    /* ONLY CHANGE: OFFICIAL BRJ EMPIRE REFERRAL DOMAIN */
 
-    url.searchParams.set("ref",code);
-
-    referralURL=url.toString();
+    referralURL =
+        "https://brjx-empire.is-a-dev.site/?ref=" +
+        encodeURIComponent(code);
 
     $("referralLink").textContent=referralURL;
 
@@ -1358,10 +1277,6 @@ async function loadMyProfile(){
         "Their registration will use your referral code.";
 
 }
-
-/* ==========================================
-   LOAD TEAM TREE
-========================================== */
 
 async function loadTeamTree(){
 
@@ -1395,25 +1310,17 @@ async function loadTeamTree(){
 
     teamMembers=Array.isArray(data)?data:[];
 
-    /* VERIFIED REFERRALS */
-
     const verified=teamMembers.filter(member=>
         normalized(member.referral_status)==="verified"
     );
-
-    /* ONLY PACKAGE HOLDERS ARE ACTIVE */
 
     const active=verified.filter(member=>
         isPackageActive(member)
     );
 
-    /* REMAINING VERIFIED MEMBERS ARE INACTIVE */
-
     const inactive=verified.filter(member=>
         !isPackageActive(member)
     );
-
-    /* DIRECT REFERRALS */
 
     const direct=verified.filter(member=>
         Number(member.level_number)===1
@@ -1439,10 +1346,6 @@ async function loadTeamTree(){
     updateSalary(active.length,true);
 
 }
-
-/* ==========================================
-   SALARY CALCULATION
-========================================== */
 
 function updateSalary(active,verifiedData){
 
@@ -1565,23 +1468,15 @@ function updateSalary(active,verifiedData){
 
 }
 
-/* ==========================================
-   LEVEL-WISE TEAM CARDS
-========================================== */
-
 function renderLevelCards(members){
 
     let html="";
 
     for(let level=1;level<=10;level++){
 
-        /* VERIFIED MEMBERS IN EACH LEVEL */
-
         const count=members.filter(member=>
             Number(member.level_number)===level
         ).length;
-
-        /* ACTIVE PACKAGE HOLDERS IN EACH LEVEL */
 
         const activeCount=members.filter(member=>
             Number(member.level_number)===level &&
@@ -1622,10 +1517,6 @@ function renderLevelCards(members){
     $("levelGrid").innerHTML=html;
 
 }
-
-/* ==========================================
-   TEAM TABLE
-========================================== */
 
 function renderTeamTable(){
 
@@ -1678,8 +1569,6 @@ function renderTeamTable(){
     }
 
     $("teamTable").innerHTML=rows.map(member=>{
-
-        /* PACKAGE-BASED STATUS */
 
         const active=isPackageActive(member);
 
@@ -1751,10 +1640,6 @@ function renderTeamTable(){
     }).join("");
 
 }
-
-/* ==========================================
-   COMMISSION HISTORY
-========================================== */
 
 async function loadCommissionHistory(){
 
@@ -1850,10 +1735,6 @@ async function loadCommissionHistory(){
 
 }
 
-/* ==========================================
-   REFERRAL LINK COPY
-========================================== */
-
 $("copyLinkBtn").addEventListener(
     "click",
     async function(){
@@ -1919,10 +1800,6 @@ $("copyLinkBtn").addEventListener(
     }
 );
 
-/* ==========================================
-   SEARCH & FILTER
-========================================== */
-
 $("memberSearch").addEventListener(
     "input",
     renderTeamTable
@@ -1932,10 +1809,6 @@ $("levelFilter").addEventListener(
     "change",
     renderTeamTable
 );
-
-/* ==========================================
-   AUTH STATE
-========================================== */
 
 if(db){
 
@@ -1948,10 +1821,6 @@ if(db){
     });
 
 }
-
-/* ==========================================
-   START
-========================================== */
 
 loadIncomeCenter();
 
