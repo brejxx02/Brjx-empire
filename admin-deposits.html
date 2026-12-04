@@ -1,663 +1,140 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080a10">
-
 <title>BRJ EMPIRE | Deposit Management</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script src="supabase.js"></script>
 
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-}
-
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 :root{
---bg:#080a10;
---card:#111823;
---gold:#e6bb58;
---light:#ffe29a;
---text:#f5f6f8;
---muted:#8994a6;
---border:#263140;
---green:#56d59b;
---red:#ff707d;
+--bg:#080a10;--card:#111823;--gold:#e6bb58;--light:#ffe29a;
+--text:#f5f6f8;--muted:#8994a6;--border:#263140;
+--green:#56d59b;--red:#ff707d;--blue:#71baff
 }
-
-body{
-background:
-radial-gradient(ellipse at 75% 0%,#e6bb5809,transparent 35%),
-var(--bg);
-color:var(--text);
-min-height:100vh;
-}
-
+body{background:radial-gradient(ellipse at 75% 0%,#e6bb5809,transparent 35%),var(--bg);color:var(--text);min-height:100vh}
 button,input,select{font:inherit}
-
 button{cursor:pointer}
-
-.sidebar{
-position:fixed;
-top:0;
-left:0;
-bottom:0;
-width:250px;
-background:#0c121c;
-border-right:1px solid var(--border);
-padding:22px 14px;
-z-index:10;
-}
-
-.logo{
-padding:10px 12px 25px;
-border-bottom:1px solid var(--border);
-}
-
-.logo h2{
-font-size:21px;
-font-weight:950;
-letter-spacing:.5px;
-}
-
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:250px;background:#0c121c;border-right:1px solid var(--border);padding:22px 14px;z-index:10}
+.logo{padding:10px 12px 25px;border-bottom:1px solid var(--border)}
+.logo h2{font-size:21px;font-weight:950;letter-spacing:.5px}
 .logo span{color:var(--gold)}
-
-.logo small{
-display:block;
-color:var(--muted);
-font-size:9px;
-letter-spacing:2px;
-margin-top:7px;
-}
-
-.menu-title{
-font-size:9px;
-color:#647185;
-letter-spacing:2px;
-margin:28px 12px 12px;
-}
-
-.nav{
-display:block;
-padding:14px 13px;
-margin-bottom:6px;
-border-radius:10px;
-color:#a0aabb;
-font-size:12px;
-font-weight:650;
-text-decoration:none;
-transition:.2s;
-}
-
-.nav:hover{
-background:#ffffff08;
-color:white;
-}
-
-.nav.active{
-background:linear-gradient(100deg,#e6bb5820,#e6bb5808);
-border:1px solid #e6bb5840;
-color:var(--light);
-}
-
-.sidebar-bottom{
-position:absolute;
-bottom:20px;
-left:20px;
-right:20px;
-}
-
-.sidebar-bottom button{
-width:100%;
-padding:12px;
-border-radius:10px;
-background:#ff707d12;
-border:1px solid #ff707d30;
-color:var(--red);
-font-weight:800;
-}
-
-.main{
-margin-left:250px;
-min-height:100vh;
-}
-
-.topbar{
-height:75px;
-padding:0 30px;
-background:#0c121cdd;
-backdrop-filter:blur(15px);
-border-bottom:1px solid var(--border);
-display:flex;
-align-items:center;
-justify-content:space-between;
-position:sticky;
-top:0;
-z-index:5;
-}
-
+.logo small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:7px}
+.menu-title{font-size:9px;color:#647185;letter-spacing:2px;margin:28px 12px 12px}
+.nav{display:block;padding:14px 13px;margin-bottom:6px;border-radius:10px;color:#a0aabb;font-size:12px;font-weight:650;text-decoration:none}
+.nav:hover{background:#ffffff08;color:white}
+.nav.active{background:linear-gradient(100deg,#e6bb5820,#e6bb5808);border:1px solid #e6bb5840;color:var(--light)}
+.sidebar-bottom{position:absolute;bottom:20px;left:20px;right:20px}
+.sidebar-bottom button{width:100%;padding:12px;border-radius:10px;background:#ff707d12;border:1px solid #ff707d30;color:var(--red);font-weight:800}
+.main{margin-left:250px;min-height:100vh}
+.topbar{height:75px;padding:0 30px;background:#0c121cdd;backdrop-filter:blur(15px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
 .topbar h3{font-size:17px}
-
-.topbar small{
-display:block;
-font-size:10px;
-color:var(--muted);
-margin-top:5px;
-}
-
-.admin-badge{
-font-size:10px;
-padding:9px 13px;
-border:1px solid #56d59b40;
-background:#56d59b10;
-color:var(--green);
-border-radius:20px;
-}
-
-.content{
-padding:30px;
-max-width:1600px;
-margin:auto;
-}
-
-.heading{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:25px;
-gap:15px;
-}
-
-.heading h1{
-font-size:27px;
-font-weight:950;
-}
-
+.topbar small{display:block;font-size:10px;color:var(--muted);margin-top:5px}
+.admin-badge{font-size:10px;padding:9px 13px;border:1px solid #56d59b40;background:#56d59b10;color:var(--green);border-radius:20px}
+.content{padding:30px;max-width:1600px;margin:auto}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:15px}
+.heading h1{font-size:27px;font-weight:950}
 .heading h1 span{color:var(--gold)}
-
-.heading p{
-font-size:12px;
-color:var(--muted);
-margin-top:7px;
-}
-
-.refresh{
-padding:12px 18px;
-background:linear-gradient(135deg,#e6bb5825,#e6bb580c);
-border:1px solid #e6bb5850;
-color:var(--gold);
-border-radius:10px;
-font-weight:850;
-transition:.2s;
-}
-
-.refresh:hover{
-background:#e6bb5830;
-transform:translateY(-1px);
-}
-
-.stats{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:15px;
-margin-bottom:25px;
-}
-
-.stat{
-position:relative;
-padding:22px;
-background:linear-gradient(145deg,#151e2b,#101620);
-border:1px solid var(--border);
-border-radius:16px;
-overflow:hidden;
-transition:.2s;
-}
-
-.stat:hover{
-border-color:#e6bb5850;
-transform:translateY(-2px);
-}
-
-.stat:after{
-content:"";
-position:absolute;
-right:-30px;
-top:-35px;
-width:100px;
-height:100px;
-border-radius:50%;
-background:#e6bb5808;
-}
-
-.stat small{
-color:var(--muted);
-font-size:10px;
-font-weight:850;
-letter-spacing:1px;
-}
-
-.stat h2{
-font-size:29px;
-margin-top:14px;
-font-weight:950;
-}
-
-.gold{color:var(--gold)}
-.green{color:var(--green)}
-.red{color:var(--red)}
-
-.panel{
-background:linear-gradient(145deg,#131c29,#0e141e);
-border:1px solid var(--border);
-border-radius:17px;
-overflow:hidden;
-box-shadow:0 15px 45px #0003;
-}
-
-.panel-head{
-padding:21px;
-border-bottom:1px solid var(--border);
-display:flex;
-justify-content:space-between;
-align-items:center;
-}
-
+.heading p{font-size:12px;color:var(--muted);margin-top:7px}
+.refresh{padding:12px 18px;background:linear-gradient(135deg,#e6bb5825,#e6bb580c);border:1px solid #e6bb5850;color:var(--gold);border-radius:10px;font-weight:850}
+.refresh:disabled{opacity:.5}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:25px}
+.stat{position:relative;padding:22px;background:linear-gradient(145deg,#151e2b,#101620);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.stat small{color:var(--muted);font-size:10px;font-weight:850;letter-spacing:1px}
+.stat h2{font-size:29px;margin-top:14px;font-weight:950}
+.gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}
+.panel{background:linear-gradient(145deg,#131c29,#0e141e);border:1px solid var(--border);border-radius:17px;overflow:hidden;box-shadow:0 15px 45px #0003;margin-bottom:25px}
+.panel-head{padding:21px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}
 .panel-head h3{font-size:15px}
-
-.panel-head p{
-font-size:10px;
-color:var(--muted);
-margin-top:5px;
-}
-
-.live{
-font-size:9px;
-color:var(--green);
-background:#56d59b10;
-border:1px solid #56d59b30;
-padding:7px 10px;
-border-radius:20px;
-}
-
-.filters{
-padding:20px;
-display:flex;
-gap:12px;
-flex-wrap:wrap;
-}
-
-.search,.select{
-height:46px;
-padding:0 14px;
-border-radius:10px;
-background:#090f18;
-border:1px solid var(--border);
-color:white;
-outline:none;
-font-size:12px;
-}
-
-.search{
-flex:1;
-min-width:190px;
-}
-
-.search:focus,.select:focus{
-border-color:var(--gold);
-box-shadow:0 0 0 3px #e6bb5810;
-}
-
-.select option{
-background:#111823;
-}
-
-.tabs{
-display:flex;
-gap:8px;
-padding:0 20px 18px;
-overflow-x:auto;
-}
-
-.tab{
-padding:10px 15px;
-border-radius:9px;
-background:#ffffff06;
-border:1px solid var(--border);
-color:var(--muted);
-font-size:10px;
-font-weight:850;
-white-space:nowrap;
-}
-
-.tab.active{
-background:#e6bb5815;
-border-color:#e6bb5850;
-color:var(--gold);
-}
-
+.panel-head p{font-size:10px;color:var(--muted);margin-top:5px}
+.live{font-size:9px;color:var(--green);background:#56d59b10;border:1px solid #56d59b30;padding:7px 10px;border-radius:20px;white-space:nowrap}
+.usdt-live{color:var(--blue);background:#71baff10;border-color:#71baff40}
+.filters{padding:20px;display:flex;gap:12px;flex-wrap:wrap}
+.search,.select,.field{height:46px;padding:0 14px;border-radius:10px;background:#090f18;border:1px solid var(--border);color:white;outline:none;font-size:12px}
+.search{flex:1;min-width:190px}
+.search:focus,.select:focus,.field:focus{border-color:var(--gold)}
+.select option{background:#111823}
+.tabs{display:flex;gap:8px;padding:0 20px 18px;overflow-x:auto}
+.tab{padding:10px 15px;border-radius:9px;background:#ffffff06;border:1px solid var(--border);color:var(--muted);font-size:10px;font-weight:850;white-space:nowrap}
+.tab.active{background:#e6bb5815;border-color:#e6bb5850;color:var(--gold)}
 .table-wrap{overflow-x:auto}
-
-table{
-width:100%;
-border-collapse:collapse;
-min-width:950px;
-}
-
-th{
-padding:17px 15px;
-text-align:left;
-font-size:9px;
-letter-spacing:1px;
-color:var(--muted);
-border-bottom:1px solid var(--border);
-white-space:nowrap;
-}
-
-td{
-padding:16px 15px;
-font-size:11px;
-border-bottom:1px solid #ffffff08;
-vertical-align:middle;
-}
-
-tbody tr{
-transition:.2s;
-}
-
-tbody tr:hover{
-background:#ffffff04;
-}
-
-.member{
-font-weight:850;
-color:#fff;
-}
-
-.sub{
-color:var(--muted);
-font-size:10px;
-margin-top:5px;
-}
-
-.amount{
-color:var(--gold);
-font-weight:950;
-font-size:13px;
-}
-
-.badge{
-padding:7px 10px;
-border-radius:7px;
-font-size:9px;
-font-weight:900;
-display:inline-block;
-}
-
-.pending{
-background:#e6bb5815;
-color:var(--gold);
-}
-
-.approved{
-background:#56d59b15;
-color:var(--green);
-}
-
-.rejected{
-background:#ff707d15;
-color:var(--red);
-}
-
-.actions{
-display:flex;
-gap:7px;
-align-items:center;
-}
-
-.action-btn{
-padding:9px 11px;
-border-radius:8px;
-font-size:9px;
-font-weight:900;
-border:1px solid;
-transition:.2s;
-white-space:nowrap;
-}
-
-.action-btn:hover{
-transform:translateY(-1px);
-filter:brightness(1.2);
-}
-
-.action-btn:disabled{
-opacity:.4;
-cursor:not-allowed;
-transform:none;
-}
-
-.approve{
-background:#56d59b12;
-border-color:#56d59b40;
-color:var(--green);
-}
-
-.reject{
-background:#ff707d12;
-border-color:#ff707d40;
-color:var(--red);
-}
-
-.view{
-background:#e6bb5812;
-border-color:#e6bb5840;
-color:var(--gold);
-}
-
-.empty{
-text-align:center;
-padding:45px!important;
-color:var(--muted);
-}
-
-.notice{
-display:none;
-padding:15px 17px;
-margin-bottom:18px;
-border-radius:11px;
-font-size:12px;
-line-height:1.6;
-}
-
-.notice.error{
-display:block;
-background:#ff707d12;
-border:1px solid #ff707d40;
-color:#ff9ba4;
-}
-
-.notice.success{
-display:block;
-background:#56d59b12;
-border:1px solid #56d59b40;
-color:var(--green);
-}
-
-.notice.info{
-display:block;
-background:#e6bb5812;
-border:1px solid #e6bb5840;
-color:var(--gold);
-}
-
-.pagination{
-padding:17px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-color:var(--muted);
-font-size:11px;
-}
-
-.page-btn{
-padding:9px 13px;
-background:#e6bb5815;
-border:1px solid #e6bb5830;
-color:var(--gold);
-border-radius:8px;
-}
-
-.page-btn:disabled{
-opacity:.35;
-cursor:not-allowed;
-}
-
-.modal{
-display:none;
-position:fixed;
-inset:0;
-background:#000e;
-backdrop-filter:blur(8px);
-z-index:100;
-align-items:center;
-justify-content:center;
-padding:15px;
-}
-
+table{width:100%;border-collapse:collapse;min-width:950px}
+th{padding:17px 15px;text-align:left;font-size:9px;letter-spacing:1px;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:16px 15px;font-size:11px;border-bottom:1px solid #ffffff08;vertical-align:middle}
+tbody tr:hover{background:#ffffff04}
+.member{font-weight:850;color:#fff}
+.sub{color:var(--muted);font-size:10px;margin-top:5px}
+.amount{color:var(--gold);font-weight:950;font-size:13px}
+.badge{padding:7px 10px;border-radius:7px;font-size:9px;font-weight:900;display:inline-block}
+.pending{background:#e6bb5815;color:var(--gold)}
+.approved{background:#56d59b15;color:var(--green)}
+.rejected{background:#ff707d15;color:var(--red)}
+.actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.action-btn{padding:9px 11px;border-radius:8px;font-size:9px;font-weight:900;border:1px solid;white-space:nowrap}
+.action-btn:disabled{opacity:.4;cursor:not-allowed}
+.approve{background:#56d59b12;border-color:#56d59b40;color:var(--green)}
+.reject{background:#ff707d12;border-color:#ff707d40;color:var(--red)}
+.view{background:#e6bb5812;border-color:#e6bb5840;color:var(--gold)}
+.tx{background:#71baff12;border-color:#71baff40;color:var(--blue)}
+.empty{text-align:center;padding:45px!important;color:var(--muted)}
+.notice{display:none;padding:15px 17px;margin-bottom:18px;border-radius:11px;font-size:12px;line-height:1.6}
+.notice.error{display:block;background:#ff707d12;border:1px solid #ff707d40;color:#ff9ba4}
+.notice.success{display:block;background:#56d59b12;border:1px solid #56d59b40;color:var(--green)}
+.notice.info{display:block;background:#e6bb5812;border:1px solid #e6bb5840;color:var(--gold)}
+.pagination{padding:17px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:11px}
+.page-btn{padding:9px 13px;background:#e6bb5815;border:1px solid #e6bb5830;color:var(--gold);border-radius:8px}
+.page-btn:disabled{opacity:.35;cursor:not-allowed}
+.modal{display:none;position:fixed;inset:0;background:#000e;backdrop-filter:blur(8px);z-index:100;align-items:center;justify-content:center;padding:15px}
 .modal.show{display:flex}
-
-.modal-card{
-width:100%;
-max-width:480px;
-background:linear-gradient(145deg,#172231,#0d141f);
-border:1px solid #e6bb5850;
-border-radius:19px;
-padding:23px;
-box-shadow:0 25px 80px #0009;
-}
-
-.modal-head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:20px;
-}
-
+.modal-card{width:100%;max-width:480px;max-height:90vh;overflow-y:auto;background:linear-gradient(145deg,#172231,#0d141f);border:1px solid #e6bb5850;border-radius:19px;padding:23px;box-shadow:0 25px 80px #0009}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .modal-head h3{font-size:17px}
-
-.modal-head button{
-background:none;
-border:0;
-color:white;
-font-size:27px;
-}
-
-.modal-card img{
-width:100%;
-max-height:400px;
-object-fit:contain;
-background:#090f18;
-border-radius:10px;
-}
-
-.modal-card p{
-font-size:12px;
-color:var(--muted);
-margin-bottom:13px;
-}
-
+.modal-head button{background:none;border:0;color:white;font-size:27px}
+.modal-card img{width:100%;max-height:400px;object-fit:contain;background:#090f18;border-radius:10px}
+.modal-card p{font-size:12px;color:var(--muted);margin-bottom:13px;line-height:1.6;word-break:break-word}
 .modal-card strong{color:var(--gold)}
-
-.loader{
-display:inline-block;
-width:15px;
-height:15px;
-border:2px solid #e6bb5840;
-border-top-color:var(--gold);
-border-radius:50%;
-animation:spin .7s linear infinite;
-vertical-align:middle;
-}
-
-@keyframes spin{
-to{transform:rotate(360deg)}
-}
-
-@media(max-width:1000px){
-.stats{grid-template-columns:repeat(2,1fr)}
-}
-
+.modal-label{display:block;font-size:11px;color:var(--muted);margin:17px 0 7px}
+.modal-card .field{width:100%}
+.modal-submit{width:100%;padding:13px;margin-top:18px;border:1px solid #56d59b50;background:#56d59b15;color:var(--green);border-radius:10px;font-weight:900}
+.modal-submit.reject-submit{background:#ff707d15;border-color:#ff707d50;color:var(--red)}
+.loader{display:inline-block;width:15px;height:15px;border:2px solid #e6bb5840;border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){
-
-.sidebar{
-position:relative;
-width:100%;
-height:auto;
-padding:13px;
-border-right:0;
-border-bottom:1px solid var(--border);
-}
-
-.logo{
-padding:8px 10px;
-border:0;
-}
-
-.sidebar .menu-title,
-.sidebar .nav:not(.active),
-.sidebar-bottom{
-display:none;
-}
-
-.sidebar .nav.active{
-display:inline-block;
-padding:10px;
-margin:5px 0;
-}
-
+.sidebar{position:relative;width:100%;height:auto;padding:13px;border-right:0;border-bottom:1px solid var(--border)}
+.logo{padding:8px 10px;border:0}
+.sidebar .menu-title,.sidebar .nav:not(.active),.sidebar-bottom{display:none}
+.sidebar .nav.active{display:inline-block;padding:10px;margin:5px 0}
 .main{margin-left:0}
-
-.topbar{
-height:65px;
-padding:0 15px;
-}
-
+.topbar{height:65px;padding:0 15px}
 .content{padding:20px 13px}
-
 .heading h1{font-size:22px}
-
 .stats{gap:10px}
-
 .stat{padding:15px}
-
 .stat h2{font-size:23px}
-
 .panel-head{padding:16px}
-
 .admin-badge{font-size:9px}
-
 .pagination{flex-wrap:wrap}
-
 }
 </style>
+
 </head>
 
 <body>
 
 <aside class="sidebar">
-
 <div class="logo">
 <h2>BRJ <span>EMPIRE</span></h2>
 <small>ADMINISTRATION</small>
 </div>
 
 <div class="menu-title">MANAGEMENT</div>
-
 <a class="nav" href="admin-dashboard.html">◈ Overview</a>
 <a class="nav" href="admin-members.html">♙ Members</a>
 <a class="nav active" href="admin-deposits.html">↗ Deposits</a>
@@ -669,20 +146,15 @@ padding:0 15px;
 <div class="sidebar-bottom">
 <button id="logoutBtn">LOGOUT ↗</button>
 </div>
-
 </aside>
 
 <main class="main">
-
 <header class="topbar">
-
 <div>
 <h3>Deposit Management</h3>
 <small>BRJ EMPIRE / DEPOSIT CONTROL</small>
 </div>
-
 <div class="admin-badge">● ADMIN PANEL</div>
-
 </header>
 
 <div class="content">
@@ -690,201 +162,233 @@ padding:0 15px;
 <div id="notice" class="notice"></div>
 
 <div class="heading">
-
 <div>
 <h1>Deposit <span>Management</span></h1>
-<p>Monitor and review member payment requests.</p>
+<p>Manage UPI package payments and USDT wallet deposits separately.</p>
 </div>
-
 <button class="refresh" id="refreshBtn">↻ REFRESH</button>
-
 </div>
+
+<!-- UPI STATS -->
 
 <div class="stats">
-
-<div class="stat">
-<small>TOTAL REQUESTS</small>
-<h2 class="gold" id="totalCount">—</h2>
+<div class="stat"><small>UPI TOTAL REQUESTS</small><h2 class="gold" id="totalCount">—</h2></div>
+<div class="stat"><small>UPI PENDING</small><h2 class="gold" id="pendingCount">—</h2></div>
+<div class="stat"><small>UPI APPROVED</small><h2 class="green" id="approvedCount">—</h2></div>
+<div class="stat"><small>UPI REJECTED</small><h2 class="red" id="rejectedCount">—</h2></div>
 </div>
 
-<div class="stat">
-<small>PENDING REQUESTS</small>
-<h2 class="gold" id="pendingCount">—</h2>
-</div>
+<!-- UPI PACKAGE DEPOSITS -->
 
-<div class="stat">
-<small>APPROVED REQUESTS</small>
-<h2 class="green" id="approvedCount">—</h2>
-</div>
-
-<div class="stat">
-<small>REJECTED REQUESTS</small>
-<h2 class="red" id="rejectedCount">—</h2>
-</div>
-
-</div>
-
-<div class="panel">
-
+<section class="panel">
 <div class="panel-head">
-
-<div>
-<h3>Deposit Requests</h3>
-<p>Live payment records from BRJ EMPIRE database</p>
-</div>
-
-<span class="live">● DATABASE CONNECTED</span>
-
+<div><h3>UPI Package Payment Requests</h3><p>Existing package purchase approval system — unchanged</p></div>
+<span class="live">● UPI DATABASE</span>
 </div>
 
 <div class="filters">
-
-<input
-class="search"
-id="searchInput"
-placeholder="Search Member ID / UTR / Request ID..."
->
-
+<input class="search" id="searchInput" placeholder="Search Member ID / UTR / Request ID...">
 <select class="select" id="statusFilter">
 <option value="all">All Status</option>
 <option value="pending">Pending</option>
 <option value="approved">Approved</option>
 <option value="rejected">Rejected</option>
 </select>
-
 </div>
 
 <div class="tabs">
-
 <button class="tab active" data-status="all">ALL REQUESTS</button>
 <button class="tab" data-status="pending">PENDING</button>
 <button class="tab" data-status="approved">APPROVED</button>
 <button class="tab" data-status="rejected">REJECTED</button>
-
 </div>
 
 <div class="table-wrap">
-
 <table>
-
 <thead>
 <tr>
-<th>REQUEST</th>
-<th>MEMBER ID</th>
-<th>PACKAGE</th>
-<th>AMOUNT</th>
-<th>UTR / TXN ID</th>
-<th>DATE</th>
-<th>STATUS</th>
-<th>ACTION</th>
+<th>REQUEST</th><th>MEMBER ID</th><th>PACKAGE</th><th>AMOUNT</th>
+<th>UTR / TXN ID</th><th>DATE</th><th>STATUS</th><th>ACTION</th>
 </tr>
 </thead>
-
 <tbody id="depositTable">
-<tr>
-<td colspan="8" class="empty">
-Verifying admin access...
-</td>
-</tr>
+<tr><td colspan="8" class="empty">Verifying admin access...</td></tr>
 </tbody>
-
 </table>
-
 </div>
 
 <div class="pagination">
-
 <span id="pageInfo">Loading...</span>
-
 <div>
 <button class="page-btn" id="prevBtn" disabled>← PREVIOUS</button>
 <button class="page-btn" id="nextBtn" disabled>NEXT →</button>
 </div>
+</div>
+</section>
 
+<!-- USDT STATS -->
+
+<div class="stats">
+<div class="stat"><small>USDT TOTAL REQUESTS</small><h2 class="blue" id="usdtTotal">—</h2></div>
+<div class="stat"><small>USDT PENDING</small><h2 class="gold" id="usdtPending">—</h2></div>
+<div class="stat"><small>USDT APPROVED</small><h2 class="green" id="usdtApproved">—</h2></div>
+<div class="stat"><small>USDT REJECTED</small><h2 class="red" id="usdtRejected">—</h2></div>
 </div>
 
+<!-- USDT DEPOSITS -->
+
+<section class="panel">
+<div class="panel-head">
+<div>
+<h3>₮ USDT Wallet Deposit Requests</h3>
+<p>TRC20 deposits — manual INR conversion and wallet credit after approval</p>
+</div>
+<span class="live usdt-live">● USDT DATABASE</span>
 </div>
 
+<div class="filters">
+<input class="search" id="usdtSearch" placeholder="Search Member ID / Transaction Hash / Request ID...">
+<select class="select" id="usdtStatusFilter">
+<option value="all">All Status</option>
+<option value="pending">Pending</option>
+<option value="approved">Approved</option>
+<option value="rejected">Rejected</option>
+</select>
 </div>
 
+<div class="tabs">
+<button class="tab active usdt-tab" data-usdt-status="all">ALL USDT</button>
+<button class="tab usdt-tab" data-usdt-status="pending">PENDING</button>
+<button class="tab usdt-tab" data-usdt-status="approved">APPROVED</button>
+<button class="tab usdt-tab" data-usdt-status="rejected">REJECTED</button>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>REQUEST</th><th>MEMBER ID</th><th>USDT AMOUNT</th>
+<th>NETWORK</th><th>TRANSACTION HASH</th><th>INR VALUE</th>
+<th>DATE</th><th>STATUS</th><th>ACTION</th>
+</tr>
+</thead>
+<tbody id="usdtTable">
+<tr><td colspan="9" class="empty">Loading USDT requests...</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="pagination">
+<span id="usdtPageInfo">Loading...</span>
+<div>
+<button class="page-btn" id="usdtPrev" disabled>← PREVIOUS</button>
+<button class="page-btn" id="usdtNext" disabled>NEXT →</button>
+</div>
+</div>
+</section>
+
+</div>
 </main>
 
-</div>
-
-<!-- PAYMENT PROOF MODAL -->
+<!-- UPI PROOF MODAL -->
 
 <div class="modal" id="imageModal">
-
 <div class="modal-card">
-
 <div class="modal-head">
 <h3>Payment Proof</h3>
 <button id="closeModal">×</button>
 </div>
-
 <p>Transaction reference: <strong id="modalUTR">—</strong></p>
-
 <img id="paymentImage" alt="Payment proof">
-
+</div>
 </div>
 
+<!-- USDT APPROVAL MODAL -->
+
+<div class="modal" id="usdtApproveModal">
+<div class="modal-card">
+<div class="modal-head">
+<h3>Approve USDT Deposit</h3>
+<button id="closeUsdtApprove">×</button>
+</div>
+<p>Request ID: <strong id="approveRequestId">—</strong></p>
+<p>Member ID: <strong id="approveMemberId">—</strong></p>
+<p>USDT Amount: <strong id="approveUsdtAmount">—</strong></p>
+<p>Network: <strong>TRC20</strong></p>
+<p>Transaction Hash: <strong id="approveHash" style="word-break:break-all">—</strong></p>
+
+<label class="modal-label" for="conversionRate">Admin-entered USDT / INR rate</label>
+<input class="field" id="conversionRate" type="number" min="0.0001" step="0.0001" placeholder="Example: 85.50">
+
+<p id="inrPreview" style="margin-top:12px">Estimated wallet credit: <strong>₹—</strong></p>
+<p style="color:#ffb1b7">Approve only after verifying this transaction on the TRON blockchain explorer.</p>
+
+<button class="modal-submit" id="confirmUsdtApprove">CONFIRM APPROVAL & CREDIT WALLET</button>
+
+</div>
+</div>
+
+<!-- USDT REJECTION MODAL -->
+
+<div class="modal" id="usdtRejectModal">
+<div class="modal-card">
+<div class="modal-head">
+<h3>Reject USDT Deposit</h3>
+<button id="closeUsdtReject">×</button>
+</div>
+<p>Request ID: <strong id="rejectRequestId">—</strong></p>
+<p>Member ID: <strong id="rejectMemberId">—</strong></p>
+<label class="modal-label" for="rejectReason">Rejection reason</label>
+<input class="field" id="rejectReason" maxlength="500" placeholder="Enter reason for rejection">
+<button class="modal-submit reject-submit" id="confirmUsdtReject">CONFIRM REJECTION</button>
+</div>
 </div>
 
 <script>
+"use strict";
 
 const DB=window.supabaseClient||window.brjSupabase;
-
 const $=id=>document.getElementById(id);
 
 let deposits=[];
 let filtered=[];
 let page=0;
 
+let usdtDeposits=[];
+let filteredUsdt=[];
+let usdtPage=0;
+let selectedUsdtRequest=null;
+
 const PAGE_SIZE=15;
 
 function escapeHTML(value){
-
 return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[char]));
-
 }
 
 function showMessage(message,type="error"){
-
 $("notice").className="notice "+type;
 $("notice").textContent=message;
 $("notice").style.display="block";
-
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function hideMessage(){
-
 $("notice").style.display="none";
-
 }
 
 /* ADMIN AUTH */
 
 async function verifyAdmin(){
-
-if(!DB?.auth){
-throw new Error("Supabase client not found. Check supabase.js.");
-}
+if(!DB?.auth)throw new Error("Supabase client not found. Check supabase.js.");
 
 const {data,error}=await DB.auth.getSession();
-
 if(error)throw error;
 
 if(!data.session){
-
 location.replace("admin.login.html");
 return false;
-
 }
 
 const user=data.session.user;
@@ -894,42 +398,24 @@ const {data:roles,error:roleError}=await DB
 .select("role")
 .eq("user_id",user.id);
 
-if(roleError){
-
-throw new Error(
-"Admin verification failed: "+roleError.message
-);
-
-}
+if(roleError)throw new Error("Admin verification failed: "+roleError.message);
 
 const valid=(roles||[]).some(row=>
-["admin","main_admin"].includes(
-String(row.role).toLowerCase()
-)
+["admin","main_admin"].includes(String(row.role).toLowerCase())
 );
 
 if(!valid){
-
 await DB.auth.signOut();
-
 location.replace("admin.login.html");
-
 return false;
-
 }
-
 return true;
-
 }
 
-/* OFFICIAL MEMBER IDS */
+/* MEMBER ID MAPPING */
 
-async function loadMemberIDs(){
-
-const userIDs=[
-...new Set(deposits.map(x=>x.user_id).filter(Boolean))
-];
-
+async function mapMemberIDs(records){
+const userIDs=[...new Set(records.map(x=>x.user_id).filter(Boolean))];
 if(!userIDs.length)return;
 
 const {data,error}=await DB
@@ -938,388 +424,172 @@ const {data,error}=await DB
 .in("user_id",userIDs);
 
 if(error){
-
 console.warn("Member ID mapping:",error.message);
-
 return;
-
 }
 
 const map={};
+(data||[]).forEach(row=>map[row.user_id]=row.member_id);
 
-(data||[]).forEach(row=>{
-
-map[row.user_id]=row.member_id;
-
+records.forEach(item=>{
+item.official_member_id=map[item.user_id]??"ID NOT ASSIGNED";
 });
-
-deposits.forEach(item=>{
-
-item.official_member_id=
-map[item.user_id]??"ID NOT ASSIGNED";
-
-});
-
-}
-
-/* HELPERS */
-
-function getAmount(item){
-
-return item.amount??0;
-
 }
 
 function getMember(item){
-
 return item.official_member_id??"—";
-
-}
-
-function getUTR(item){
-
-return item.utr_number??"—";
-
 }
 
 function getStatus(item){
-
-return String(item.status||"PENDING").toLowerCase();
-
+return String(item.status||"pending").toLowerCase();
 }
 
-/* LOAD DEPOSITS */
+/* LOAD UPI PACKAGE REQUESTS */
 
 async function loadDeposits(){
-
 $("depositTable").innerHTML=
-'<tr><td colspan="8" class="empty"><span class="loader"></span> Loading requests...</td></tr>';
+'<tr><td colspan="8" class="empty"><span class="loader"></span> Loading UPI requests...</td></tr>';
 
 const {data,error}=await DB
 .from("payment_requests")
 .select("*")
 .order("created_at",{ascending:false});
 
-if(error){
-
-throw new Error(
-"Payment requests load failed: "+error.message
-);
-
-}
+if(error)throw new Error("UPI payment requests load failed: "+error.message);
 
 deposits=data||[];
-
-await loadMemberIDs();
-
+await mapMemberIDs(deposits);
 updateStats();
-
 applyFilters();
-
 }
-
-/* STATS */
 
 function updateStats(){
-
 $("totalCount").textContent=deposits.length;
-
-$("pendingCount").textContent=
-deposits.filter(x=>getStatus(x)==="pending").length;
-
-$("approvedCount").textContent=
-deposits.filter(x=>getStatus(x)==="approved").length;
-
-$("rejectedCount").textContent=
-deposits.filter(x=>getStatus(x)==="rejected").length;
-
+$("pendingCount").textContent=deposits.filter(x=>getStatus(x)==="pending").length;
+$("approvedCount").textContent=deposits.filter(x=>getStatus(x)==="approved").length;
+$("rejectedCount").textContent=deposits.filter(x=>getStatus(x)==="rejected").length;
 }
 
-/* FILTER */
-
 function applyFilters(){
-
 const search=$("searchInput").value.toLowerCase().trim();
-
 const status=$("statusFilter").value;
 
 filtered=deposits.filter(item=>{
-
-const text=[
-item.id,
-getMember(item),
-getUTR(item),
-item.package_name,
-item.amount
-].join(" ").toLowerCase();
-
-return text.includes(search)&&
-(status==="all"||getStatus(item)===status);
-
+const text=[item.id,getMember(item),item.utr_number,item.package_name,item.amount]
+.join(" ").toLowerCase();
+return text.includes(search)&&(status==="all"||getStatus(item)===status);
 });
 
 page=0;
-
 renderTable();
-
 }
 
-/* SCREENSHOT URL */
+/* UPI PROOF */
 
 async function getProofURL(path){
-
 if(!path)return null;
+if(/^https?:\/\//i.test(path))return path;
 
-if(/^https?:\/\//i.test(path)){
-return path;
-}
-
-const {data,error}=await DB
-.storage
+const {data,error}=await DB.storage
 .from("payment-proofs")
 .createSignedUrl(path,300);
 
-if(error){
-
-throw new Error(
-"Screenshot access failed: "+error.message
-);
-
-}
-
+if(error)throw new Error("Screenshot access failed: "+error.message);
 return data?.signedUrl||null;
-
 }
-
-/* VIEW PROOF */
 
 async function viewProof(path,utr,button){
-
 if(!path){
-
 showMessage("Payment screenshot is not available.");
-
 return;
-
 }
 
 const oldText=button.textContent;
-
 button.disabled=true;
 button.textContent="LOADING...";
 
 try{
-
 const url=await getProofURL(path);
-
-if(!url){
-
-throw new Error("Screenshot URL unavailable.");
-
-}
+if(!url)throw new Error("Screenshot URL unavailable.");
 
 $("paymentImage").src=url;
 $("modalUTR").textContent=utr||"—";
-
 $("imageModal").classList.add("show");
-
 }catch(error){
-
 showMessage(error.message);
-
 }finally{
-
 button.disabled=false;
 button.textContent=oldText;
-
+}
 }
 
-}
-
-/* RENDER TABLE */
+/* RENDER UPI TABLE */
 
 function renderTable(){
-
 const start=page*PAGE_SIZE;
-
-const records=filtered.slice(
-start,
-start+PAGE_SIZE
-);
+const records=filtered.slice(start,start+PAGE_SIZE);
 
 if(!records.length){
-
 $("depositTable").innerHTML=
-'<tr><td colspan="8" class="empty">No payment requests found.</td></tr>';
-
+'<tr><td colspan="8" class="empty">No UPI payment requests found.</td></tr>';
 }else{
-
 $("depositTable").innerHTML=records.map(item=>{
-
 const status=getStatus(item);
-
-const badge=[
-"pending",
-"approved",
-"rejected"
-].includes(status)?status:"pending";
+const badge=["pending","approved","rejected"].includes(status)?status:"pending";
 
 let actions="";
 
 if(status==="pending"){
-
 actions=`
 <div class="actions">
-
-<button
-class="action-btn approve"
-data-action="approve"
-data-id="${escapeHTML(item.id)}">
-APPROVE
-</button>
-
-<button
-class="action-btn reject"
-data-action="reject"
-data-id="${escapeHTML(item.id)}">
-REJECT
-</button>
-
-<button
-class="action-btn view"
-data-proof="${escapeHTML(item.screenshot_path||"")}"
-data-utr="${escapeHTML(getUTR(item))}">
-PROOF
-</button>
-
-</div>
-`;
-
+<button class="action-btn approve" data-action="approve" data-id="${escapeHTML(item.id)}">APPROVE</button>
+<button class="action-btn reject" data-action="reject" data-id="${escapeHTML(item.id)}">REJECT</button>
+<button class="action-btn view" data-proof="${escapeHTML(item.screenshot_path||"")}" data-utr="${escapeHTML(item.utr_number||"")}">PROOF</button>
+</div>`;
 }else{
-
-actions=`
-<button
-class="action-btn view"
-data-proof="${escapeHTML(item.screenshot_path||"")}"
-data-utr="${escapeHTML(getUTR(item))}">
-VIEW PROOF
-</button>
-`;
-
+actions=`<button class="action-btn view" data-proof="${escapeHTML(item.screenshot_path||"")}" data-utr="${escapeHTML(item.utr_number||"")}">VIEW PROOF</button>`;
 }
 
 return `
 <tr>
-
-<td>
-<div class="member">${escapeHTML(String(item.id).slice(0,12))}</div>
-<div class="sub">PAYMENT REQUEST</div>
-</td>
-
-<td>
-<div class="member">${escapeHTML(getMember(item))}</div>
-</td>
-
-<td>
-<div class="member">${escapeHTML(item.package_name||"—")}</div>
-<div class="sub">PACKAGE PURCHASE</div>
-</td>
-
-<td class="amount">
-₹${Number(getAmount(item)).toLocaleString("en-IN")}
-</td>
-
-<td>${escapeHTML(getUTR(item))}</td>
-
-<td>
-${escapeHTML(
-item.created_at?
-new Date(item.created_at).toLocaleString("en-IN"):
-"—"
-)}
-</td>
-
-<td>
-<span class="badge ${badge}">
-${escapeHTML(status.toUpperCase())}
-</span>
-</td>
-
+<td><div class="member">${escapeHTML(String(item.id).slice(0,12))}</div><div class="sub">PACKAGE REQUEST</div></td>
+<td><div class="member">${escapeHTML(getMember(item))}</div></td>
+<td><div class="member">${escapeHTML(item.package_name||"—")}</div><div class="sub">PACKAGE PURCHASE</div></td>
+<td class="amount">₹${Number(item.amount??0).toLocaleString("en-IN")}</td>
+<td>${escapeHTML(item.utr_number||"—")}</td>
+<td>${escapeHTML(item.created_at?new Date(item.created_at).toLocaleString("en-IN"):"—")}</td>
+<td><span class="badge ${badge}">${escapeHTML(status.toUpperCase())}</span></td>
 <td>${actions}</td>
-
-</tr>
-`;
-
+</tr>`;
 }).join("");
-
 }
 
-/* APPROVE / REJECT EVENTS */
-
-$("depositTable")
-.querySelectorAll("[data-action]")
-.forEach(button=>{
-
-button.addEventListener("click",()=>{
-
-processRequest(
-button.dataset.id,
-button.dataset.action,
-button
-);
-
+$("depositTable").querySelectorAll("[data-action]").forEach(button=>{
+button.addEventListener("click",()=>processRequest(button.dataset.id,button.dataset.action,button));
 });
 
-});
-
-/* PROOF EVENTS */
-
-$("depositTable")
-.querySelectorAll("[data-proof]")
-.forEach(button=>{
-
-button.addEventListener("click",()=>{
-
-viewProof(
-button.dataset.proof,
-button.dataset.utr,
-button
-);
-
-});
-
+$("depositTable").querySelectorAll("[data-proof]").forEach(button=>{
+button.addEventListener("click",()=>viewProof(button.dataset.proof,button.dataset.utr,button));
 });
 
 $("pageInfo").textContent=
 `Showing ${filtered.length?start+1:0}–${Math.min(start+PAGE_SIZE,filtered.length)} of ${filtered.length}`;
 
 $("prevBtn").disabled=page===0;
-
-$("nextBtn").disabled=
-(start+PAGE_SIZE)>=filtered.length;
-
+$("nextBtn").disabled=(start+PAGE_SIZE)>=filtered.length;
 }
 
-/* SECURE APPROVAL / REJECTION RPC */
+/* EXISTING UPI RPC — UNCHANGED */
 
 async function processRequest(id,action,button){
-
 if(!["approve","reject"].includes(action))return;
 
-const item=deposits.find(
-x=>String(x.id)===String(id)
-);
-
+const item=deposits.find(x=>String(x.id)===String(id));
 if(!item)return;
 
 if(getStatus(item)!=="pending"){
-
-showMessage(
-"This payment request has already been processed."
-);
-
+showMessage("This payment request has already been processed.");
 return;
-
 }
 
 const message=action==="approve"
@@ -1329,237 +599,468 @@ const message=action==="approve"
 if(!confirm(message))return;
 
 const oldText=button.textContent;
-
 button.disabled=true;
 button.textContent="PROCESSING...";
 
 try{
-
-/*
-Existing secure database RPC.
-It verifies admin access and locks
-the payment request before processing.
-*/
-
-const {data,error}=await DB.rpc(
-"admin_process_package_payment",
-{
+const {data,error}=await DB.rpc("admin_process_package_payment",{
 p_request_id:id,
 p_action:action
-}
-);
+});
 
-if(error){
-
-throw error;
-
-}
-
+if(error)throw error;
 if(!data||data.success!==true){
-
-throw new Error(
-data?.message||"The payment request was not processed."
-);
-
+throw new Error(data?.message||"The payment request was not processed.");
 }
 
-if(action==="approve"){
-
 showMessage(
-`SUCCESS! Member ${getMember(item)} package ${item.package_name} approved and activated. Wallet credit: ₹0.`,
+action==="approve"
+?`Package ${item.package_name} approved. Wallet credit: ₹0.`
+:`Payment request ${String(id).slice(0,12)} rejected successfully.`,
 "success"
 );
-
-}else{
-
-showMessage(
-`Payment request ${String(id).slice(0,12)} rejected successfully.`,
-"success"
-);
-
-}
-
-/* Reload actual database records */
 
 await loadDeposits();
-
 }catch(error){
-
-console.error("Payment processing error:",error);
-
-showMessage(
-error.message||"Unable to process payment request."
-);
-
+console.error(error);
+showMessage(error.message||"Unable to process UPI request.");
 button.disabled=false;
 button.textContent=oldText;
-
+}
 }
 
+/* LOAD USDT REQUESTS */
+
+async function loadUsdtDeposits(){
+$("usdtTable").innerHTML=
+'<tr><td colspan="9" class="empty"><span class="loader"></span> Loading USDT requests...</td></tr>';
+
+const {data,error}=await DB
+.from("deposit_requests")
+.select("*")
+.eq("payment_method","USDT")
+.eq("network","TRC20")
+.order("created_at",{ascending:false});
+
+if(error){
+throw new Error("USDT requests load failed: "+error.message);
 }
 
-/* SEARCH */
+usdtDeposits=data||[];
+await mapMemberIDs(usdtDeposits);
+updateUsdtStats();
+applyUsdtFilters();
+}
 
-$("searchInput").addEventListener(
-"input",
-applyFilters
+function updateUsdtStats(){
+$("usdtTotal").textContent=usdtDeposits.length;
+$("usdtPending").textContent=usdtDeposits.filter(x=>getStatus(x)==="pending").length;
+$("usdtApproved").textContent=usdtDeposits.filter(x=>getStatus(x)==="approved").length;
+$("usdtRejected").textContent=usdtDeposits.filter(x=>getStatus(x)==="rejected").length;
+}
+
+function applyUsdtFilters(){
+const search=$("usdtSearch").value.toLowerCase().trim();
+const status=$("usdtStatusFilter").value;
+
+filteredUsdt=usdtDeposits.filter(item=>{
+const text=[
+item.id,getMember(item),item.utr_number,item.usdt_amount,
+item.network,item.amount,item.conversion_rate
+].join(" ").toLowerCase();
+
+return text.includes(search)&&(status==="all"||getStatus(item)===status);
+});
+
+usdtPage=0;
+renderUsdtTable();
+}
+
+/* TRON TRANSACTION EXPLORER */
+
+function openTransaction(hash){
+if(!/^[a-fA-F0-9]{64}$/.test(String(hash||""))){
+showMessage("Invalid transaction hash format.");
+return;
+}
+
+window.open(
+"https://tronscan.org/#/transaction/"+encodeURIComponent(hash),
+"_blank",
+"noopener,noreferrer"
+);
+}
+
+/* RENDER USDT TABLE */
+
+function renderUsdtTable(){
+const start=usdtPage*PAGE_SIZE;
+const records=filteredUsdt.slice(start,start+PAGE_SIZE);
+
+if(!records.length){
+$("usdtTable").innerHTML=
+'<tr><td colspan="9" class="empty">No USDT deposit requests found.</td></tr>';
+}else{
+$("usdtTable").innerHTML=records.map(item=>{
+const status=getStatus(item);
+const badge=["pending","approved","rejected"].includes(status)?status:"pending";
+const hash=item.utr_number||"";
+const inr=item.amount==null?"Not converted":"₹"+Number(item.amount).toLocaleString("en-IN");
+
+let actions=`
+<div class="actions">
+<button class="action-btn tx" data-tx="${escapeHTML(hash)}">VIEW TX</button>
+`;
+
+if(status==="pending"){
+actions+=`
+<button class="action-btn approve" data-usdt-approve="${escapeHTML(item.id)}">APPROVE</button>
+<button class="action-btn reject" data-usdt-reject="${escapeHTML(item.id)}">REJECT</button>
+`;
+}
+actions+="</div>";
+
+return `
+<tr>
+<td><div class="member">${escapeHTML(String(item.id).slice(0,12))}</div><div class="sub">USDT WALLET DEPOSIT</div></td>
+<td><div class="member">${escapeHTML(getMember(item))}</div></td>
+<td class="amount">${Number(item.usdt_amount||0).toLocaleString("en-IN",{maximumFractionDigits:8})} USDT</td>
+<td>${escapeHTML(item.network||"TRC20")}</td>
+<td><div style="max-width:180px;overflow-wrap:anywhere">${escapeHTML(hash||"—")}</div></td>
+<td><div class="amount">${escapeHTML(inr)}</div>${item.conversion_rate?`<div class="sub">Rate: ₹${escapeHTML(item.conversion_rate)}</div>`:""}</td>
+<td>${escapeHTML(item.created_at?new Date(item.created_at).toLocaleString("en-IN"):"—")}</td>
+<td><span class="badge ${badge}">${escapeHTML(status.toUpperCase())}</span></td>
+<td>${actions}</td>
+</tr>`;
+}).join("");
+}
+
+$("usdtTable").querySelectorAll("[data-tx]").forEach(button=>{
+button.addEventListener("click",()=>openTransaction(button.dataset.tx));
+});
+
+$("usdtTable").querySelectorAll("[data-usdt-approve]").forEach(button=>{
+button.addEventListener("click",()=>openUsdtApprove(button.dataset.usdtApprove));
+});
+
+$("usdtTable").querySelectorAll("[data-usdt-reject]").forEach(button=>{
+button.addEventListener("click",()=>openUsdtReject(button.dataset.usdtReject));
+});
+
+$("usdtPageInfo").textContent=
+`Showing ${filteredUsdt.length?start+1:0}–${Math.min(start+PAGE_SIZE,filteredUsdt.length)} of ${filteredUsdt.length}`;
+
+$("usdtPrev").disabled=usdtPage===0;
+$("usdtNext").disabled=(start+PAGE_SIZE)>=filteredUsdt.length;
+}
+
+/* USDT APPROVAL MODAL */
+
+function openUsdtApprove(id){
+const item=usdtDeposits.find(x=>String(x.id)===String(id));
+if(!item)return;
+
+if(getStatus(item)!=="pending"){
+showMessage("This USDT request has already been processed.");
+return;
+}
+
+selectedUsdtRequest=item;
+$("approveRequestId").textContent=String(item.id);
+$("approveMemberId").textContent=getMember(item);
+$("approveUsdtAmount").textContent=Number(item.usdt_amount||0)+" USDT";
+$("approveHash").textContent=item.utr_number||"—";
+$("conversionRate").value="";
+$("inrPreview").innerHTML="Estimated wallet credit: <strong>₹—</strong>";
+$("usdtApproveModal").classList.add("show");
+}
+
+$("conversionRate").addEventListener("input",()=>{
+const rate=Number($("conversionRate").value);
+const amount=Number(selectedUsdtRequest?.usdt_amount||0);
+
+if(rate>0&&amount>0){
+const inr=Math.round(amount*rate*100)/100;
+$("inrPreview").innerHTML=
+`Estimated wallet credit: <strong>₹${inr.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}</strong>`;
+}else{
+$("inrPreview").innerHTML="Estimated wallet credit: <strong>₹—</strong>";
+}
+});
+
+$("confirmUsdtApprove").addEventListener("click",async()=>{
+if(!selectedUsdtRequest)return;
+
+const rate=Number($("conversionRate").value);
+
+if(!Number.isFinite(rate)||rate<=0){
+showMessage("Please enter a valid USDT to INR conversion rate.");
+return;
+}
+
+const item=selectedUsdtRequest;
+
+if(getStatus(item)!=="pending"){
+showMessage("This request is no longer pending.");
+return;
+}
+
+const expected=Math.round(Number(item.usdt_amount)*rate*100)/100;
+
+if(expected<=0||expected>1000000){
+showMessage("Calculated INR amount is outside the permitted limit.");
+return;
+}
+
+if(!confirm(
+`Confirm approval?\n\n${item.usdt_amount} USDT × ₹${rate}\nWallet credit: ₹${expected.toLocaleString("en-IN")}\n\nHave you verified the transaction on TRON explorer?`
+))return;
+
+const button=$("confirmUsdtApprove");
+button.disabled=true;
+button.textContent="PROCESSING...";
+
+try{
+const {data,error}=await DB.rpc("brj_admin_approve_usdt_deposit",{
+p_request_id:item.id,
+p_conversion_rate:rate
+});
+
+if(error)throw error;
+if(!data||data.success!==true){
+throw new Error(data?.message||"USDT approval failed.");
+}
+
+$("usdtApproveModal").classList.remove("show");
+selectedUsdtRequest=null;
+
+showMessage(
+`USDT deposit approved. Wallet credited with ₹${expected.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}.`,
+"success"
 );
 
-/* STATUS FILTER */
+await loadUsdtDeposits();
+
+}catch(error){
+console.error("USDT approval error:",error);
+showMessage(error.message||"Unable to approve USDT deposit.");
+}finally{
+button.disabled=false;
+button.textContent="CONFIRM APPROVAL & CREDIT WALLET";
+}
+});
+
+/* USDT REJECTION MODAL */
+
+function openUsdtReject(id){
+const item=usdtDeposits.find(x=>String(x.id)===String(id));
+if(!item)return;
+
+if(getStatus(item)!=="pending"){
+showMessage("This USDT request has already been processed.");
+return;
+}
+
+selectedUsdtRequest=item;
+$("rejectRequestId").textContent=String(item.id);
+$("rejectMemberId").textContent=getMember(item);
+$("rejectReason").value="";
+$("usdtRejectModal").classList.add("show");
+}
+
+$("confirmUsdtReject").addEventListener("click",async()=>{
+if(!selectedUsdtRequest)return;
+
+const reason=$("rejectReason").value.trim();
+
+if(!reason){
+showMessage("Please enter a rejection reason.");
+return;
+}
+
+const item=selectedUsdtRequest;
+
+if(getStatus(item)!=="pending"){
+showMessage("This request is no longer pending.");
+return;
+}
+
+if(!confirm("Reject this USDT deposit request? No wallet amount will be credited."))return;
+
+const button=$("confirmUsdtReject");
+button.disabled=true;
+button.textContent="PROCESSING...";
+
+try{
+const {data,error}=await DB.rpc("brj_admin_reject_usdt_deposit",{
+p_request_id:item.id,
+p_reason:reason
+});
+
+if(error)throw error;
+if(!data||data.success!==true){
+throw new Error(data?.message||"USDT rejection failed.");
+}
+
+$("usdtRejectModal").classList.remove("show");
+selectedUsdtRequest=null;
+
+showMessage("USDT deposit request rejected. Wallet was not changed.","success");
+await loadUsdtDeposits();
+
+}catch(error){
+console.error("USDT rejection error:",error);
+showMessage(error.message||"Unable to reject USDT request.");
+}finally{
+button.disabled=false;
+button.textContent="CONFIRM REJECTION";
+}
+});
+
+/* UPI SEARCH AND FILTERS */
+
+$("searchInput").addEventListener("input",applyFilters);
 
 $("statusFilter").addEventListener("change",()=>{
-
 document.querySelectorAll(".tab").forEach(tab=>{
-
-tab.classList.toggle(
-"active",
-tab.dataset.status===$("statusFilter").value
-);
-
+tab.classList.toggle("active",tab.dataset.status===$("statusFilter").value);
 });
-
 applyFilters();
-
 });
 
-/* TABS */
-
-document.querySelectorAll(".tab").forEach(button=>{
-
+document.querySelectorAll(".tab[data-status]").forEach(button=>{
 button.addEventListener("click",()=>{
-
 $("statusFilter").value=button.dataset.status;
-
-document.querySelectorAll(".tab").forEach(tab=>
-tab.classList.remove("active")
-);
-
+document.querySelectorAll(".tab[data-status]").forEach(tab=>tab.classList.remove("active"));
 button.classList.add("active");
-
 applyFilters();
-
+});
 });
 
+/* USDT SEARCH AND FILTERS */
+
+$("usdtSearch").addEventListener("input",applyUsdtFilters);
+
+$("usdtStatusFilter").addEventListener("change",()=>{
+document.querySelectorAll(".usdt-tab").forEach(tab=>{
+tab.classList.toggle("active",tab.dataset.usdtStatus===$("usdtStatusFilter").value);
+});
+applyUsdtFilters();
+});
+
+document.querySelectorAll(".usdt-tab").forEach(button=>{
+button.addEventListener("click",()=>{
+$("usdtStatusFilter").value=button.dataset.usdtStatus;
+document.querySelectorAll(".usdt-tab").forEach(tab=>tab.classList.remove("active"));
+button.classList.add("active");
+applyUsdtFilters();
+});
 });
 
 /* PAGINATION */
 
 $("prevBtn").addEventListener("click",()=>{
-
-if(page>0){
-
-page--;
-renderTable();
-
-}
-
+if(page>0){page--;renderTable();}
 });
 
 $("nextBtn").addEventListener("click",()=>{
-
-if((page+1)*PAGE_SIZE<filtered.length){
-
-page++;
-renderTable();
-
-}
-
+if((page+1)*PAGE_SIZE<filtered.length){page++;renderTable();}
 });
 
-/* REFRESH */
+$("usdtPrev").addEventListener("click",()=>{
+if(usdtPage>0){usdtPage--;renderUsdtTable();}
+});
+
+$("usdtNext").addEventListener("click",()=>{
+if((usdtPage+1)*PAGE_SIZE<filteredUsdt.length){usdtPage++;renderUsdtTable();}
+});
+
+/* REFRESH BOTH SYSTEMS */
 
 $("refreshBtn").addEventListener("click",async()=>{
-
-$("refreshBtn").disabled=true;
-$("refreshBtn").textContent="LOADING...";
+const button=$("refreshBtn");
+button.disabled=true;
+button.textContent="LOADING...";
 
 try{
-
 hideMessage();
-
-await loadDeposits();
-
+await Promise.all([loadDeposits(),loadUsdtDeposits()]);
+showMessage("UPI and USDT deposit records refreshed.","success");
 }catch(error){
-
-showMessage(error.message);
-
+console.error(error);
+showMessage(error.message||"Unable to refresh deposit records.");
 }
 
-$("refreshBtn").disabled=false;
-$("refreshBtn").textContent="↻ REFRESH";
-
+button.disabled=false;
+button.textContent="↻ REFRESH";
 });
 
-/* MODAL */
+/* MODAL CLOSE */
+
+function closeModal(id){
+$(id).classList.remove("show");
+}
 
 $("closeModal").addEventListener("click",()=>{
-
-$("imageModal").classList.remove("show");
-
+closeModal("imageModal");
 $("paymentImage").src="";
-
 });
 
 $("imageModal").addEventListener("click",event=>{
-
 if(event.target===$("imageModal")){
-
-$("imageModal").classList.remove("show");
-
+closeModal("imageModal");
 $("paymentImage").src="";
-
 }
+});
 
+$("closeUsdtApprove").addEventListener("click",()=>closeModal("usdtApproveModal"));
+$("closeUsdtReject").addEventListener("click",()=>closeModal("usdtRejectModal"));
+
+$("usdtApproveModal").addEventListener("click",event=>{
+if(event.target===$("usdtApproveModal"))closeModal("usdtApproveModal");
+});
+
+$("usdtRejectModal").addEventListener("click",event=>{
+if(event.target===$("usdtRejectModal"))closeModal("usdtRejectModal");
 });
 
 /* LOGOUT */
 
 $("logoutBtn").addEventListener("click",async()=>{
-
 if(!confirm("Logout from BRJ EMPIRE Admin Panel?"))return;
 
 const {error}=await DB.auth.signOut();
-
 if(error){
-
 showMessage(error.message);
-
 return;
-
 }
 
 location.replace("admin.login.html");
-
 });
 
 /* START */
 
 (async()=>{
-
 try{
-
 const verified=await verifyAdmin();
-
 if(!verified)return;
 
-await loadDeposits();
+await Promise.all([
+loadDeposits(),
+loadUsdtDeposits()
+]);
 
 }catch(error){
-
 console.error(error);
-
-showMessage(error.message);
+showMessage(error.message||"Unable to load deposit records.");
 
 $("depositTable").innerHTML=
-`<tr><td colspan="8" class="empty">
-Unable to load deposit records.<br><br>
-${escapeHTML(error.message)}
-</td></tr>`;
+`<tr><td colspan="8" class="empty">Unable to load UPI records.<br><br>${escapeHTML(error.message)}</td></tr>`;
 
+$("usdtTable").innerHTML=
+`<tr><td colspan="9" class="empty">Unable to load USDT records.<br><br>${escapeHTML(error.message)}</td></tr>`;
 }
-
 })();
-
 </script>
 
 </body>
