@@ -100,8 +100,6 @@ header{
  padding:25px 17px 70px;
 }
 
-/* HERO */
-
 .hero{
  position:relative;
  overflow:hidden;
@@ -125,6 +123,7 @@ header{
  top:40px;
  box-shadow:0 0 0 20px rgba(255,226,154,.025),
  0 0 0 40px rgba(255,226,154,.02);
+ pointer-events:none;
 }
 
 .hero-label{
@@ -157,6 +156,7 @@ header{
  align-items:center;
  gap:8px;
  margin-top:20px;
+ flex-wrap:wrap;
 }
 
 .hero-badge{
@@ -169,8 +169,6 @@ header{
  font-weight:900;
  letter-spacing:.5px;
 }
-
-/* WALLET */
 
 .wallet-card{
  position:relative;
@@ -234,11 +232,7 @@ header{
  font-size:11px;
 }
 
-/* SECTION */
-
-.section{
- margin-top:32px;
-}
+.section{margin-top:32px}
 
 .section-heading{
  display:flex;
@@ -258,8 +252,6 @@ header{
  color:var(--gold);
  letter-spacing:1px;
 }
-
-/* PACKAGE CARDS */
 
 .package-list{
  display:grid;
@@ -362,6 +354,7 @@ header{
  margin-top:8px;
  font-size:16px;
  color:#fff;
+ overflow-wrap:anywhere;
 }
 
 .metric .green{color:var(--green)}
@@ -387,12 +380,6 @@ header{
  border:0;
  color:#18130a;
 }
-
-.package-card.selected .select-package:after{
- content:" ✓";
-}
-
-/* SUMMARY */
 
 .summary{
  display:none;
@@ -430,8 +417,6 @@ header{
  font-size:17px;
 }
 
-/* BUTTON */
-
 .reinvest-button{
  width:100%;
  margin-top:19px;
@@ -460,6 +445,7 @@ header{
  font-size:11px;
  line-height:1.8;
  overflow-wrap:anywhere;
+ white-space:pre-wrap;
 }
 
 .message.success{
@@ -476,8 +462,6 @@ header{
  color:#ffadb7;
 }
 
-/* HOW IT WORKS */
-
 .steps{
  display:grid;
  grid-template-columns:1fr 1fr;
@@ -491,9 +475,7 @@ header{
  background:linear-gradient(145deg,#151e2b,#10151e);
 }
 
-.step-icon{
- font-size:22px;
-}
+.step-icon{font-size:22px}
 
 .step h3{
  font-size:12px;
@@ -507,8 +489,6 @@ header{
  line-height:1.8;
  margin-top:7px;
 }
-
-/* SECURITY */
 
 .security{
  margin-top:27px;
@@ -531,8 +511,6 @@ header{
  line-height:1.9;
  margin-top:10px;
 }
-
-/* MODAL */
 
 .overlay{
  position:fixed;
@@ -635,8 +613,6 @@ header{
  color:#17120a;
 }
 
-/* SUCCESS */
-
 .success-receipt{
  display:none;
  margin-top:20px;
@@ -660,6 +636,7 @@ header{
  line-height:2.1;
  color:#c4d8cd;
  overflow-wrap:anywhere;
+ white-space:pre-wrap;
 }
 
 .receipt-button{
@@ -673,8 +650,6 @@ header{
  font-weight:950;
  font-size:11px;
 }
-
-/* FOOTER */
 
 .footer{
  text-align:center;
@@ -718,22 +693,18 @@ header{
 
 <main class="wrapper">
 
- <!-- HERO -->
-
  <section class="hero">
-  <div class="hero-label">BRJ EMPIRE · WEALTH MANAGEMENT</div>
+  <div class="hero-label">BRJ EMPIRE · WALLET SERVICES</div>
   <h1>REINVEST <span>YOUR WALLET.</span></h1>
   <p>
-   Choose an available package and use your wallet balance
-   to create a new investment record.
+   Select an available package and use your wallet balance
+   to create a new package purchase.
   </p>
   <div class="hero-bottom">
    <span class="hero-badge">✦ PREMIUM CENTER</span>
    <span class="hero-badge">25 DAY CYCLE</span>
   </div>
  </section>
-
- <!-- WALLET -->
 
  <section class="wallet-card">
   <div class="wallet-top">
@@ -749,8 +720,6 @@ header{
   </div>
  </section>
 
- <!-- PACKAGES -->
-
  <section class="section">
   <div class="section-heading">
    <h2>Choose Your Package</h2>
@@ -758,15 +727,11 @@ header{
   </div>
 
   <div class="package-list" id="packageList">
-
    <div class="package-card">
-    <div class="package-name">Loading Packages</div>
+    <div class="package-name">Loading Packages...</div>
    </div>
-
   </div>
  </section>
-
- <!-- SUMMARY -->
 
  <section class="summary" id="summary">
   <div class="summary-title">✦ YOUR REINVESTMENT SUMMARY</div>
@@ -801,14 +766,13 @@ header{
    <strong id="sumBalance">--</strong>
   </div>
 
-  <button class="reinvest-button" id="reinvestButton" onclick="openConfirmation()" disabled>
+  <button class="reinvest-button" id="reinvestButton"
+   onclick="openConfirmation()" disabled>
    CONFIRM REINVESTMENT →
   </button>
  </section>
 
  <div class="message" id="message"></div>
-
- <!-- SUCCESS RECEIPT -->
 
  <section class="success-receipt" id="successReceipt">
   <div class="receipt-heading">✓ REINVESTMENT SUCCESSFUL</div>
@@ -817,8 +781,6 @@ header{
    VIEW ROI DASHBOARD →
   </button>
  </section>
-
- <!-- PROCESS -->
 
  <section class="section">
   <div class="section-heading">
@@ -853,18 +815,15 @@ header{
   </div>
  </section>
 
- <!-- SECURITY -->
-
  <section class="security">
   <div class="security-title">🛡 SECURE TRANSACTION INFORMATION</div>
   <p>
    Reinvestment requests are processed through the BRJ EMPIRE
-   secure server-side transaction function. Wallet deductions
-   are not performed directly by this page.
-   Each request uses a unique transaction key to protect
-   against duplicate processing.
-   Package rates displayed here are the currently configured
-   rates and are not a guarantee of future earnings.
+   server-side transaction function. Wallet deductions are not
+   performed directly by this page. Each request uses a unique
+   transaction key to protect against duplicate processing.
+   Displayed package rates are configured values and are not
+   a guarantee of future earnings.
   </p>
  </section>
 
@@ -874,8 +833,6 @@ header{
  </div>
 
 </main>
-
-<!-- CONFIRMATION MODAL -->
 
 <div class="overlay" id="confirmationModal">
  <div class="modal">
@@ -918,13 +875,11 @@ header{
   </div>
 
   <div class="modal-actions">
-   <button class="cancel-btn" id="cancelButton" onclick="closeConfirmation()">
-    CANCEL
-   </button>
+   <button class="cancel-btn" id="cancelButton"
+    onclick="closeConfirmation()">CANCEL</button>
 
-   <button class="confirm-btn" id="confirmButton" onclick="processReinvest()">
-    CONFIRM →
-   </button>
+   <button class="confirm-btn" id="confirmButton"
+    onclick="processReinvest()">CONFIRM →</button>
   </div>
 
  </div>
@@ -933,9 +888,9 @@ header{
 <script>
 "use strict";
 
-/* ==================================
+/* =================================
    BRJ EMPIRE REINVEST ENGINE
-================================== */
+================================= */
 
 let db=null;
 let currentUser=null;
@@ -943,12 +898,6 @@ let wallet=null;
 let packages=[];
 let selectedPackage=null;
 let processing=false;
-
-const PACKAGE_IDS={
- starter:"c01584c2-3b23-4319-8360-d0dede5b16f9",
- pro:"c55bd393-9ec3-4276-9a99-b0751b2c515d",
- vip:"b882c977-6283-4558-827d-0a62f954f0f1"
-};
 
 const EXPECTED_PACKAGES={
  "c01584c2-3b23-4319-8360-d0dede5b16f9":{
@@ -975,7 +924,11 @@ function getDatabase(){
 }
 
 function money(value){
- return "₹"+Number(value||0).toLocaleString("en-IN",{
+ const amount=Number(value);
+
+ if(!Number.isFinite(amount))return "₹0.00";
+
+ return "₹"+amount.toLocaleString("en-IN",{
   minimumFractionDigits:2,
   maximumFractionDigits:2
  });
@@ -992,51 +945,80 @@ function clearMessage(){
  $("message").textContent="";
 }
 
-function const requestKey=getRequestKey(currentUser.id,p.id); {
-  const storageKey = `brj_reinvest_${userId}_${packageId}`;
+/* =================================
+   UNIQUE REQUEST KEY
+================================= */
 
-  let requestKey = sessionStorage.getItem(storageKey);
+function getRequestKey(userId,packageId){
 
-  if (requestKey) return requestKey;
+ if(!userId||!packageId){
+  throw new Error("Invalid user or package information.");
+ }
 
-  // Generate UUID with a browser-compatible fallback
-  let uuid;
+ const storageKey=
+  "brj_reinvest_"+userId+"_"+packageId;
 
-  if (crypto.randomUUID) {
-    uuid = crypto.randomUUID();
-  } else if (crypto.getRandomValues) {
-    const bytes = new Uint8Array(16);
-    crypto.getRandomValues(bytes);
+ let requestKey=sessionStorage.getItem(storageKey);
 
-    bytes[6] = (bytes[6] & 0x0f) | 0x40;
-    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+ if(requestKey){
+  return requestKey;
+ }
 
-    const hex = [...bytes].map(b => b.toString(16).padStart(2, "0"));
+ let uuid;
 
-    uuid =
-      hex.slice(0, 4).join("") + "-" +
-      hex.slice(4, 6).join("") + "-" +
-      hex.slice(6, 8).join("") + "-" +
-      hex.slice(8, 10).join("") + "-" +
-      hex.slice(10, 16).join("");
-  } else {
-    throw new Error("Secure random generator unavailable. Open the website using HTTPS.");
-  }
+ if(
+  typeof crypto!=="undefined" &&
+  typeof crypto.randomUUID==="function"
+ ){
+  uuid=crypto.randomUUID();
+ }
+ else if(
+  typeof crypto!=="undefined" &&
+  crypto.getRandomValues
+ ){
+  const bytes=new Uint8Array(16);
 
-  sessionStorage.setItem(storageKey, uuid);
-  return uuid;
+  crypto.getRandomValues(bytes);
+
+  bytes[6]=(bytes[6]&0x0f)|0x40;
+  bytes[8]=(bytes[8]&0x3f)|0x80;
+
+  const hex=[...bytes].map(b=>
+   b.toString(16).padStart(2,"0")
+  );
+
+  uuid=
+   hex.slice(0,4).join("")+"-"+
+   hex.slice(4,6).join("")+"-"+
+   hex.slice(6,8).join("")+"-"+
+   hex.slice(8,10).join("")+"-"+
+   hex.slice(10,16).join("");
+ }
+ else{
+  throw new Error(
+   "Secure random generator unavailable. Open this website using HTTPS."
+  );
+ }
+
+ sessionStorage.setItem(storageKey,uuid);
+
+ return uuid;
 }
 
+/* Only clear the exact user's exact package key */
 function clearRequestKey(packageId){
+
+ if(!currentUser||!packageId)return;
+
  const storageKey=
   "brj_reinvest_"+currentUser.id+"_"+packageId;
 
  sessionStorage.removeItem(storageKey);
 }
 
-/* ==================================
+/* =================================
    INITIALIZATION
-================================== */
+================================= */
 
 async function initialize(){
 
@@ -1066,7 +1048,7 @@ async function initialize(){
 
  }catch(error){
 
-  console.error(error);
+  console.error("INITIALIZATION ERROR:",error);
 
   $("walletStatus").textContent="CONNECTION ERROR";
 
@@ -1079,9 +1061,9 @@ async function initialize(){
 
 }
 
-/* ==================================
+/* =================================
    WALLET
-================================== */
+================================= */
 
 async function loadWallet(){
 
@@ -1093,31 +1075,32 @@ async function loadWallet(){
  if(error)throw error;
 
  if(!data||data.length!==1){
-  throw new Error("Wallet missing or configuration error.");
+  throw new Error(
+   "Wallet missing or wallet configuration error."
+  );
  }
 
  wallet=data[0];
 
  updateWalletUI();
-
 }
 
 function updateWalletUI(){
+
+ if(!wallet)return;
 
  const balance=Number(wallet.available_balance);
 
  $("walletBalance").textContent=money(balance);
  $("walletStatus").textContent="WALLET VERIFIED";
-
  $("walletStatus").style.color="#56d59b";
 
  updateSummary();
-
 }
 
-/* ==================================
-   PACKAGES
-================================== */
+/* =================================
+   LOAD PACKAGES AND ROI SETTINGS
+================================= */
 
 async function loadPackages(){
 
@@ -1136,14 +1119,18 @@ async function loadPackages(){
  if(roiError)throw roiError;
 
  const roiMap=new Map(
-  (roiRows||[]).map(r=>[String(r.package_id),r])
+  (roiRows||[]).map(row=>[
+   String(row.package_id),
+   row
+  ])
  );
 
  packages=(packageRows||[])
   .map(pkg=>{
 
-   const expected=EXPECTED_PACKAGES[String(pkg.id)];
-   const roi=roiMap.get(String(pkg.id));
+   const id=String(pkg.id);
+   const expected=EXPECTED_PACKAGES[id];
+   const roi=roiMap.get(id);
 
    if(!expected||!roi)return null;
 
@@ -1159,17 +1146,21 @@ async function loadPackages(){
     duration!==25||
     Number(pkg.duration_days)!==25
    ){
+    console.warn(
+     "Package configuration mismatch:",
+     pkg.package_name
+    );
+
     return null;
    }
 
    return{
     id:pkg.id,
     name:pkg.package_name,
-    price,
-    daily,
-    duration,
-    totalROI:daily*duration,
-    isActive:pkg.is_active===true
+    price:price,
+    daily:daily,
+    duration:duration,
+    totalROI:daily*duration
    };
 
   })
@@ -1177,8 +1168,11 @@ async function loadPackages(){
   .sort((a,b)=>a.price-b.price);
 
  renderPackages();
-
 }
+
+/* =================================
+   RENDER PACKAGES
+================================= */
 
 function renderPackages(){
 
@@ -1187,9 +1181,10 @@ function renderPackages(){
 
  if(!packages.length){
 
-  container.textContent="No eligible packages available.";
-  return;
+  container.textContent=
+   "No eligible packages available.";
 
+  return;
  }
 
  packages.forEach(pkg=>{
@@ -1200,7 +1195,7 @@ function renderPackages(){
    "package-card"+
    (pkg.name.toLowerCase()==="pro"?" featured":"");
 
-  card.dataset.id=pkg.id;
+  card.dataset.id=String(pkg.id);
 
   const top=document.createElement("div");
   top.className="package-top";
@@ -1211,9 +1206,11 @@ function renderPackages(){
 
   const label=document.createElement("div");
   label.className="package-label";
+
   label.textContent=
    pkg.name.toLowerCase()==="pro"?"POPULAR":
-   pkg.name.toLowerCase()==="vip"?"PREMIUM":"STARTER";
+   pkg.name.toLowerCase()==="vip"?"PREMIUM":
+   "STARTER";
 
   top.append(name,label);
 
@@ -1235,7 +1232,11 @@ function renderPackages(){
    ["DAILY ROI",money(pkg.daily),"green"],
    ["DURATION",pkg.duration+" Days",""],
    ["TOTAL ROI",money(pkg.totalROI),"gold"],
-   ["TOTAL INCLUDING PRINCIPAL",money(pkg.price+pkg.totalROI),"gold"]
+   [
+    "TOTAL INCLUDING PRINCIPAL",
+    money(pkg.price+pkg.totalROI),
+    "gold"
+   ]
   ];
 
   items.forEach(item=>{
@@ -1263,16 +1264,22 @@ function renderPackages(){
    selectPackage(pkg);
   });
 
-  card.append(top,price,divider,metrics,button);
+  card.append(
+   top,
+   price,
+   divider,
+   metrics,
+   button
+  );
+
   container.appendChild(card);
 
  });
-
 }
 
-/* ==================================
-   PACKAGE SELECTION
-================================== */
+/* =================================
+   SELECT PACKAGE
+================================= */
 
 function selectPackage(pkg){
 
@@ -1281,24 +1288,32 @@ function selectPackage(pkg){
  selectedPackage=pkg;
 
  document.querySelectorAll(".package-card").forEach(card=>{
+
   card.classList.toggle(
    "selected",
    card.dataset.id===String(pkg.id)
   );
+
  });
 
  $("summary").classList.add("show");
 
+ $("successReceipt").classList.remove("show");
+
  updateSummary();
+
+ clearMessage();
 
  $("summary").scrollIntoView({
   behavior:"smooth",
   block:"nearest"
  });
 
- clearMessage();
-
 }
+
+/* =================================
+   UPDATE SUMMARY
+================================= */
 
 function updateSummary(){
 
@@ -1315,16 +1330,18 @@ function updateSummary(){
 
  const enough=balance>=p.price;
 
- $("reinvestButton").disabled=!enough||processing;
+ $("reinvestButton").disabled=
+  !enough||processing;
 
  $("reinvestButton").textContent=
-  enough?"CONFIRM REINVESTMENT →":"INSUFFICIENT WALLET BALANCE";
-
+  enough?
+  "CONFIRM REINVESTMENT →":
+  "INSUFFICIENT WALLET BALANCE";
 }
 
-/* ==================================
-   CONFIRMATION
-================================== */
+/* =================================
+   CONFIRMATION MODAL
+================================= */
 
 function openConfirmation(){
 
@@ -1334,17 +1351,22 @@ function openConfirmation(){
  const balance=Number(wallet.available_balance);
 
  if(balance<p.price){
-  showMessage("Insufficient wallet balance.","error");
+
+  showMessage(
+   "Insufficient wallet balance.",
+   "error"
+  );
+
   return;
  }
 
  $("modalName").textContent=p.name;
  $("modalAmount").textContent=money(p.price);
  $("modalDaily").textContent=money(p.daily);
- $("modalBalance").textContent=money(balance-p.price);
+ $("modalBalance").textContent=
+  money(balance-p.price);
 
  $("confirmationModal").classList.add("show");
-
 }
 
 function closeConfirmation(){
@@ -1352,22 +1374,34 @@ function closeConfirmation(){
  if(processing)return;
 
  $("confirmationModal").classList.remove("show");
-
 }
 
-/* ==================================
-   SECURE REINVEST RPC
-================================== */
+/* =================================
+   SECURE REINVESTMENT RPC
+================================= */
 
 async function processReinvest(){
 
- if(processing||!selectedPackage||!currentUser)return;
+ if(
+  processing||
+  !selectedPackage||
+  !currentUser||
+  !wallet
+ ){
+  return;
+ }
 
  const p=selectedPackage;
 
  if(Number(wallet.available_balance)<p.price){
+
   closeConfirmation();
-  showMessage("Insufficient wallet balance.","error");
+
+  showMessage(
+   "Insufficient wallet balance.",
+   "error"
+  );
+
   return;
  }
 
@@ -1375,23 +1409,33 @@ async function processReinvest(){
 
  $("confirmButton").disabled=true;
  $("cancelButton").disabled=true;
- $("confirmButton").textContent="PROCESSING...";
-
  $("reinvestButton").disabled=true;
+
+ $("confirmButton").textContent="PROCESSING...";
 
  try{
 
   /*
-   Same request key is reused after uncertain network
-   failures. This prevents accidental duplicate debits.
+   IMPORTANT:
+   Unique key is generated for this user
+   and this selected package.
+
+   Same key is retained after uncertain errors
+   to prevent duplicate wallet deductions.
   */
 
-  const requestKey=getRequestKey(p.id);
+  const requestKey=getRequestKey(
+   currentUser.id,
+   p.id
+  );
 
-  const {data,error}=await db.rpc("brj_wallet_reinvest",{
-   p_package_id:p.id,
-   p_request_key:requestKey
-  });
+  const {data,error}=await db.rpc(
+   "brj_wallet_reinvest",
+   {
+    p_package_id:p.id,
+    p_request_key:requestKey
+   }
+  );
 
   if(error)throw error;
 
@@ -1402,46 +1446,92 @@ async function processReinvest(){
   }
 
   if(!result||result.success!==true){
+
    throw new Error(
-    result?.message||"Reinvestment unsuccessful."
+    result?.message||
+    "Reinvestment unsuccessful."
    );
+
   }
 
   /*
-   Clear key only after successful server confirmation.
+   Server confirmed success.
+   Clear this package's request key only.
+   A later purchase will receive a fresh UUID.
   */
 
   clearRequestKey(p.id);
 
-  if(result.balance!==undefined){
-   wallet.available_balance=Number(result.balance);
+  /*
+   Use server balance if returned.
+   Otherwise fetch the wallet again.
+  */
+
+  if(
+   result.balance!==undefined&&
+   result.balance!==null
+  ){
+
+   wallet.available_balance=
+    Number(result.balance);
+
   }else{
+
    await loadWallet();
+
   }
 
   $("walletBalance").textContent=
    money(wallet.available_balance);
 
-  $("walletStatus").textContent="TRANSACTION VERIFIED";
+  $("walletStatus").textContent=
+   "TRANSACTION VERIFIED";
 
   $("walletStatus").style.color="#56d59b";
 
   $("confirmationModal").classList.remove("show");
 
-  $("successReceipt").classList.add("show");
+  /*
+   Fallback values support a valid idempotent
+   retry response that may omit ROI details.
+  */
+
+  const receiptDaily=
+   result.daily_roi!==undefined?
+   result.daily_roi:p.daily;
+
+  const receiptDuration=
+   result.duration_days!==undefined?
+   result.duration_days:p.duration;
+
+  const receiptBalance=
+   result.balance!==undefined?
+   result.balance:wallet.available_balance;
 
   $("receiptDetails").textContent=
-   "Purchase ID: "+result.purchase_id+
-   "\nPackage: "+result.package_name+
-   "\nInvestment: "+money(result.amount)+
-   "\nDaily ROI: "+money(result.daily_roi)+
-   "\nDuration: "+result.duration_days+" Days"+
-   "\nNew Wallet Balance: "+money(result.balance);
+   "Purchase ID: "+(result.purchase_id||"Verified")+
+   "\nPackage: "+(result.package_name||p.name)+
+   "\nInvestment: "+money(
+    result.amount!==undefined?result.amount:p.price
+   )+
+   "\nDaily ROI: "+money(receiptDaily)+
+   "\nDuration: "+receiptDuration+" Days"+
+   "\nNew Wallet Balance: "+money(receiptBalance);
+
+  $("successReceipt").classList.add("show");
 
   showMessage(
+   result.already_processed===true?
+   "Your previous transaction was verified. No duplicate wallet deduction was made.":
    "Reinvestment completed successfully. Your package has been activated.",
    "success"
   );
+
+  /*
+   Reset selection.
+   User can now select the same package again.
+   The next request will use a NEW UUID.
+  */
 
   selectedPackage=null;
 
@@ -1458,16 +1548,19 @@ async function processReinvest(){
 
  }catch(error){
 
-  console.error("BRJ REINVEST ERROR:",error);
+  console.error(
+   "BRJ REINVEST ERROR:",
+   error
+  );
 
   /*
-   Keep the same request key after uncertain errors.
-   Retrying uses the same idempotency key.
+   Do not clear the request key after an error.
+   A retry will use the same key safely.
   */
 
   showMessage(
    error.message||
-   "Transaction could not be confirmed. Refresh and verify before retrying.",
+   "Transaction could not be confirmed. Verify your wallet and purchase history before retrying.",
    "error"
   );
 
@@ -1486,11 +1579,29 @@ async function processReinvest(){
 
 }
 
-/* ==================================
-   START
-================================== */
+/* =================================
+   CLOSE MODAL ON BACKDROP CLICK
+================================= */
 
-window.addEventListener("load",initialize);
+$("confirmationModal").addEventListener(
+ "click",
+ function(event){
+
+  if(event.target===this){
+   closeConfirmation();
+  }
+
+ }
+);
+
+/* =================================
+   START APPLICATION
+================================= */
+
+window.addEventListener(
+ "load",
+ initialize
+);
 
 </script>
 
