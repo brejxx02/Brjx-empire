@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -25,7 +24,7 @@ header{height:68px;padding:0 17px;display:flex;align-items:center;gap:13px;backg
 .balance-note{font-size:10px;color:#a5a9ae;margin-top:9px}
 .section-title{margin:28px 0 14px;font-size:12px;font-weight:900;letter-spacing:1.5px;color:#eac66f}
 .methods{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.method{padding:18px 12px;background:#121a26;border:1px solid #303c4e;border-radius:16px;text-align:center;cursor:pointer;transition:.2s}
+.method{padding:17px 10px;background:#121a26;border:1px solid #303c4e;border-radius:16px;text-align:center;cursor:pointer;transition:.2s}
 .method.active{border:1px solid #e7bd60;background:linear-gradient(145deg,#292419,#151b25);box-shadow:0 0 20px rgba(230,187,88,.08)}
 .method-icon{font-size:27px}
 .method h3{font-size:13px;margin-top:10px}
@@ -34,20 +33,20 @@ header{height:68px;padding:0 17px;display:flex;align-items:center;gap:13px;backg
 .form-title{font-size:16px;margin-bottom:19px}
 .field{margin-bottom:17px}
 .field label{display:block;color:#b2bdcc;font-size:11px;margin-bottom:9px}
-.field input{width:100%;padding:14px;border-radius:11px;border:1px solid #344154;outline:none;background:#090e16;color:#fff;font-size:13px}
-.field input:focus{border-color:#e5bb60}
+.field input,.field select{width:100%;padding:14px;border-radius:11px;border:1px solid #344154;outline:none;background:#090e16;color:#fff;font-size:13px}
+.field input:focus,.field select:focus{border-color:#e5bb60}
 .field input::placeholder{color:#697587}
 .amount-wrap{position:relative}
 .amount-wrap span{position:absolute;left:14px;top:14px;color:#eac66f;font-weight:900}
-.amount-wrap input{padding-left:34px}
+.amount-wrap input{padding-left:38px}
 .quick-amounts{display:flex;gap:8px;margin-top:10px}
 .quick-amounts button{flex:1;padding:9px 3px;background:#1c2635;color:#d8c38e;border:1px solid #39485c;border-radius:9px;font-size:10px}
 .details-box{display:none;animation:fade .25s ease}
 .details-box.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 .pin-input{letter-spacing:10px;font-size:19px!important;text-align:center;font-weight:900}
-.withdraw-btn{width:100%;padding:16px;margin-top:7px;border:0;border-radius:12px;background:linear-gradient(135deg,#f4d98e,#d4a443);color:#17130b;font-size:12px;font-weight:900;letter-spacing:1px;box-shadow:0 7px 20px rgba(219,177,86,.12)}
-.withdraw-btn:disabled{opacity:.6}
+.withdraw-btn{width:100%;padding:16px;margin-top:7px;border:0;border-radius:12px;background:linear-gradient(135deg,#f4d98e,#d4a443);color:#17130b;font-size:12px;font-weight:900;letter-spacing:1px;box-shadow:0 7px 20px rgba(219,177,86,.12);cursor:pointer}
+.withdraw-btn:disabled{opacity:.6;cursor:not-allowed}
 .info-box{margin-top:18px;padding:15px;border-radius:13px;background:#111c19;border:1px solid #304c3d;color:#a7c4b0;font-size:10px;line-height:1.8}
 .history-card{margin-top:15px;padding:17px;background:#121a25;border:1px solid #2c3848;border-radius:15px}
 .empty-history{padding:25px 10px;text-align:center;color:#7e8a9b;font-size:11px}
@@ -56,21 +55,35 @@ header{height:68px;padding:0 17px;display:flex;align-items:center;gap:13px;backg
 .history-item:last-child{border-bottom:0}
 .history-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .history-amount{font-size:16px;font-weight:900;color:#f2d58e}
-.history-method{font-size:10px;color:#9ba8ba;margin-top:6px}
+.history-method{font-size:10px;color:#9ba8ba;margin-top:6px;line-height:1.7;word-break:break-word}
 .history-date{font-size:10px;color:#8491a3;margin-top:6px}
-.status{font-size:9px;font-weight:900;padding:6px 9px;border-radius:20px;text-transform:uppercase}
+.status{font-size:9px;font-weight:900;padding:6px 9px;border-radius:20px;text-transform:uppercase;white-space:nowrap}
 .status.pending{background:#463718;color:#f2d17c}
 .status.approved{background:#163d2b;color:#83e4a9}
 .status.rejected{background:#451e25;color:#ff9ba5}
 .history-note{font-size:10px;color:#b7a1a1;margin-top:8px;line-height:1.5}
+.network-badge{display:inline-block;padding:5px 9px;border-radius:7px;background:#203044;color:#9fd0ff;font-size:9px;font-weight:900;margin-top:7px}
+.saved-address{display:flex;align-items:center;gap:10px;padding:13px;margin-bottom:9px;border-radius:11px;background:#0b111b;border:1px solid #303d50;cursor:pointer}
+.saved-address.selected{border-color:#eac16a;background:#211e16}
+.saved-address input{accent-color:#eac16a;width:16px;height:16px}
+.address-content{flex:1;min-width:0}
+.address-content strong{font-size:11px;color:#eac16a;display:block}
+.address-content span{font-size:10px;color:#aab5c5;display:block;margin-top:5px;word-break:break-all}
+.address-delete{background:#351d24;border:1px solid #68333d;color:#ffabb2;border-radius:8px;padding:8px;font-size:10px}
+.small-btn{padding:11px 13px;border:1px solid #695631;background:#282317;color:#f1d58f;border-radius:10px;font-size:10px;font-weight:800;width:100%;margin-top:8px}
+.address-panel{padding:14px;border:1px solid #354256;background:#0d1420;border-radius:13px;margin-bottom:15px}
+.address-panel h3{font-size:12px;color:#eac16a;margin-bottom:13px}
+.address-hint{font-size:10px;color:#8e9aab;line-height:1.7;margin-top:8px}
+.preview-box{padding:13px;background:#211e16;border:1px solid #64512e;border-radius:11px;margin-bottom:15px;font-size:11px;color:#d6c59d;line-height:1.8}
+.hidden{display:none!important}
 .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:100;background:#202b3a;border:1px solid #39495f;padding:13px 18px;border-radius:12px;color:white;font-size:12px;width:max-content;max-width:90%;transition:.25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:360px){.balance-amount{font-size:29px}}
+@media(max-width:360px){.balance-amount{font-size:29px}.form-card{padding:15px}}
 </style>
-
 </head>
 
 <body>
+
 <header>
 <button class="back-btn" onclick="history.back()">‹</button>
 <div class="logo">BRJ <span>EMPIRE</span></div>
@@ -81,7 +94,7 @@ header{height:68px;padding:0 17px;display:flex;align-items:center;gap:13px;backg
 <div class="heading">
 <small>BRJ EMPIRE · FINANCIAL CENTER</small>
 <h1>Withdraw Funds</h1>
-<p>Submit a withdrawal request using your preferred payment method.</p>
+<p>Choose your preferred withdrawal method and submit a secure request.</p>
 </div>
 
 <div class="balance-card">
@@ -93,66 +106,148 @@ header{height:68px;padding:0 17px;display:flex;align-items:center;gap:13px;backg
 <div class="section-title">SELECT WITHDRAWAL METHOD</div>
 
 <div class="methods">
+
 <div class="method active" id="upiMethod" onclick="selectMethod('UPI')">
 <div class="method-icon">📱</div>
 <h3>UPI Transfer</h3>
 <p>Withdraw to your UPI ID</p>
 </div>
+
 <div class="method" id="bankMethod" onclick="selectMethod('BANK')">
 <div class="method-icon">🏦</div>
 <h3>Bank Transfer</h3>
 <p>Withdraw to bank account</p>
 </div>
+
+<div class="method" id="usdtMethod" onclick="selectMethod('USDT')">
+<div class="method-icon">₮</div>
+<h3>USDT Withdrawal</h3>
+<p>TRC20 / BEP20 Network</p>
+</div>
+
 </div>
 
 <div class="form-card">
-<h2 class="form-title">Withdrawal Details</h2>
 
-<div class="field">
+<h2 class="form-title" id="formTitle">Withdrawal Details</h2>
+
+<!-- INR AMOUNT -->
+<div class="field" id="inrAmountBox">
+
 <label>Withdrawal Amount (Minimum ₹200)</label>
+
 <div class="amount-wrap">
 <span>₹</span>
 <input type="number" id="amount" placeholder="Enter amount" min="200" step="0.01">
 </div>
+
 <div class="quick-amounts">
 <button type="button" onclick="setAmount(200)">₹200</button>
 <button type="button" onclick="setAmount(500)">₹500</button>
 <button type="button" onclick="setAmount(1000)">₹1000</button>
 </div>
+
 </div>
 
+<!-- USDT SECTION -->
+<div id="usdtDetails" class="details-box">
+
+<div class="field">
+<label>USDT Network</label>
+<select id="usdtNetwork" onchange="networkChanged()">
+<option value="TRC20">TRC20 (TRON Network)</option>
+<option value="BEP20">BEP20 (BNB Smart Chain)</option>
+</select>
+</div>
+
+<div class="field">
+<label>USDT Withdrawal Amount (Minimum 5 USDT)</label>
+<div class="amount-wrap">
+<span>₮</span>
+<input type="number" id="usdtAmount" min="5" step="0.0001" placeholder="Enter USDT amount">
+</div>
+<div class="address-hint">Final INR deduction will be calculated by admin using the conversion rate at approval time.</div>
+</div>
+
+<div class="field">
+<label>SELECT SAVED WALLET ADDRESS</label>
+<div id="savedAddresses">
+<div class="empty-history">Loading saved addresses...</div>
+</div>
+<button type="button" class="small-btn" onclick="toggleNewAddress()">＋ ADD NEW WALLET ADDRESS</button>
+</div>
+
+<div class="address-panel hidden" id="newAddressPanel">
+
+<h3>ADD NEW USDT WALLET</h3>
+
+<div class="field">
+<label>Wallet Label</label>
+<input id="addressLabel" maxlength="40" placeholder="Example: My Binance Wallet">
+</div>
+
+<div class="field">
+<label>Wallet Address</label>
+<input id="newWalletAddress" placeholder="Enter wallet address" autocomplete="off">
+</div>
+
+<button type="button" class="small-btn" id="saveAddressBtn" onclick="saveAddress()">SAVE WALLET ADDRESS</button>
+
+<div class="address-hint">
+TRC20 addresses generally start with T. BEP20 addresses start with 0x. Always select the correct network.
+</div>
+
+</div>
+
+<div class="preview-box" id="usdtPreview">
+Select a saved wallet address and enter your USDT amount.
+</div>
+
+</div>
+
+<!-- UPI SECTION -->
 <div class="details-box active" id="upiDetails">
+
 <div class="field">
 <label>UPI ID</label>
 <input type="text" id="upiId" placeholder="example@upi" autocomplete="off">
 </div>
+
 <div class="field">
 <label>Account Holder Name</label>
 <input type="text" id="upiName" placeholder="Enter your name" autocomplete="name">
 </div>
+
 </div>
 
+<!-- BANK SECTION -->
 <div class="details-box" id="bankDetails">
+
 <div class="field">
 <label>Account Holder Name</label>
 <input type="text" id="bankName" placeholder="Enter account holder name">
 </div>
+
 <div class="field">
 <label>Bank Account Number</label>
 <input type="text" id="accountNumber" placeholder="Enter account number" inputmode="numeric">
 </div>
+
 <div class="field">
 <label>Confirm Account Number</label>
 <input type="text" id="confirmAccount" placeholder="Re-enter account number" inputmode="numeric">
 </div>
+
 <div class="field">
 <label>IFSC Code</label>
 <input type="text" id="ifsc" placeholder="Example: SBIN0001234" maxlength="11">
 </div>
+
 <div class="field">
 <label>Bank Name</label>
 <input type="text" id="bankNameField" placeholder="Enter bank name">
 </div>
+
 </div>
 
 <div class="field">
@@ -163,13 +258,15 @@ header{height:68px;padding:0 17px;display:flex;align-items:center;gap:13px;backg
 <button class="withdraw-btn" id="withdrawBtn" onclick="submitWithdrawal()">
 SUBMIT WITHDRAWAL REQUEST →
 </button>
+
 </div>
 
 <div class="info-box">
-🔐 Your withdrawal request is subject to account verification and admin approval. Approved requests are manually paid by the admin. Never share your transaction PIN.
+🔐 Withdrawal requests require admin approval. UPI and Bank withdrawals are processed in INR. USDT withdrawals are manually verified and paid by the admin on the selected blockchain network. Wallet balance is not deducted when a request is submitted. Never share your transaction PIN.
 </div>
 
 <div class="section-title">RECENT WITHDRAWAL HISTORY</div>
+
 <div class="history-card" id="historyList">
 <div class="empty-history"><div>📄</div>Loading withdrawal history...</div>
 </div>
@@ -179,14 +276,16 @@ SUBMIT WITHDRAWAL REQUEST →
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script src="supabase.js"></script>
 
 <script>
+
 let selectedMethod="UPI";
 let currentUser=null;
 let walletBalance=0;
 let submitting=false;
+let savedAddresses=[];
+let selectedAddressId=null;
 
 const db=window.brjSupabase||window.supabaseClient;
 
@@ -195,20 +294,28 @@ const toast=document.getElementById("toast");
 toast.textContent=message;
 toast.classList.add("show");
 clearTimeout(window.toastTimer);
-window.toastTimer=setTimeout(()=>toast.classList.remove("show"),3000);
+window.toastTimer=setTimeout(()=>toast.classList.remove("show"),3500);
 }
 
 function money(value){
-return Number(value||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+return Number(value||0).toLocaleString("en-IN",{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+});
 }
 
 function escapeHTML(value){
 return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
 }[char]));
 }
 
 async function loadAccount(){
+
 if(!db){
 showToast("Database connection unavailable.");
 document.getElementById("balance").textContent="Unavailable";
@@ -216,20 +323,31 @@ return;
 }
 
 try{
+
 const {data,error}=await db.auth.getSession();
+
 if(error||!data.session){
 location.href="index.html";
 return;
 }
+
 currentUser=data.session.user;
-await Promise.all([loadBalance(),loadHistory()]);
+
+await Promise.all([
+loadBalance(),
+loadHistory(),
+loadAddresses()
+]);
+
 }catch(error){
 console.error(error);
 showToast("Unable to load account.");
 }
+
 }
 
 async function loadBalance(){
+
 const {data,error}=await db
 .from("wallets")
 .select("available_balance")
@@ -237,7 +355,7 @@ const {data,error}=await db
 .maybeSingle();
 
 if(error){
-console.error("Wallet balance error:",error);
+console.error(error);
 document.getElementById("balance").textContent="Error";
 document.getElementById("balanceNote").textContent="Unable to fetch wallet balance.";
 return;
@@ -251,22 +369,25 @@ return;
 }
 
 walletBalance=Number(data.available_balance||0);
+
 document.getElementById("balance").textContent=money(walletBalance);
-document.getElementById("balanceNote").textContent="Live wallet balance";
+document.getElementById("balanceNote").textContent="Live INR wallet balance";
+
 }
 
 async function loadHistory(){
+
 const box=document.getElementById("historyList");
 
 const {data,error}=await db
 .from("withdrawal_requests")
-.select("id,amount,payout_method,status,admin_note,reviewed_at,created_at")
+.select("id,amount,payout_method,payout_details,status,admin_note,reviewed_at,created_at,network,usdt_amount,conversion_rate,payout_tx_hash")
 .eq("user_id",currentUser.id)
 .order("created_at",{ascending:false})
 .limit(20);
 
 if(error){
-console.error("Withdrawal history error:",error);
+console.error("Withdrawal history:",error);
 box.innerHTML='<div class="empty-history"><div>⚠️</div>Unable to load withdrawal history.</div>';
 return;
 }
@@ -277,36 +398,358 @@ return;
 }
 
 box.innerHTML=data.map(item=>{
+
 const status=String(item.status||"pending").toLowerCase();
-const safeStatus=["pending","approved","rejected"].includes(status)?status:"pending";
-const date=item.created_at?new Date(item.created_at).toLocaleString("en-IN"):"Date unavailable";
+
+const safeStatus=["pending","approved","rejected"].includes(status)
+?status:"pending";
+
+const date=item.created_at
+?new Date(item.created_at).toLocaleString("en-IN")
+:"Date unavailable";
+
+const method=String(item.payout_method||"");
+
+let amountText="";
+let extra="";
+
+if(method==="USDT"){
+
+amountText=`₮${Number(item.usdt_amount||0).toLocaleString("en-US",{maximumFractionDigits:4})}`;
+
+extra=`
+<div class="history-method">
+USDT Withdrawal · ${escapeHTML(item.network||"")}
+<br>Wallet: ${escapeHTML(item.payout_details?.wallet_address||"")}
+${item.conversion_rate?`<br>Rate: ₹${money(item.conversion_rate)}/USDT`:""}
+${item.payout_tx_hash?`<br>TX: ${escapeHTML(item.payout_tx_hash)}`:""}
+${status==="approved"?`<br>INR Deducted: ₹${money(item.amount)}`:""}
+</div>
+<span class="network-badge">${escapeHTML(item.network||"USDT")}</span>
+`;
+
+}else{
+
+amountText=`₹${money(item.amount)}`;
+
+extra=`<div class="history-method">${escapeHTML(method)} Withdrawal</div>`;
+
+}
 
 return `
 <div class="history-item">
+
 <div class="history-top">
-<div class="history-amount">₹${money(item.amount)}</div>
-<span class="status ${safeStatus}">${escapeHTML(safeStatus)}</span>
+
+<div class="history-amount">${amountText}</div>
+
+<span class="status ${safeStatus}">
+${escapeHTML(safeStatus)}
+</span>
+
 </div>
-<div class="history-method">${escapeHTML(item.payout_method||"")} Withdrawal</div>
+
+${extra}
+
 <div class="history-date">${escapeHTML(date)}</div>
+
 ${item.admin_note?`<div class="history-note">Admin note: ${escapeHTML(item.admin_note)}</div>`:""}
-</div>`;
+
+</div>
+`;
+
 }).join("");
+
 }
 
 function selectMethod(method){
+
 selectedMethod=method;
-document.getElementById("upiMethod").classList.toggle("active",method==="UPI");
-document.getElementById("bankMethod").classList.toggle("active",method==="BANK");
+
+["upiMethod","bankMethod","usdtMethod"].forEach(id=>{
+document.getElementById(id).classList.remove("active");
+});
+
+document.getElementById(method.toLowerCase()+"Method").classList.add("active");
+
 document.getElementById("upiDetails").classList.toggle("active",method==="UPI");
 document.getElementById("bankDetails").classList.toggle("active",method==="BANK");
+document.getElementById("usdtDetails").classList.toggle("active",method==="USDT");
+
+document.getElementById("inrAmountBox").classList.toggle("hidden",method==="USDT");
+
+document.getElementById("formTitle").textContent=
+method==="USDT"?"USDT Withdrawal Details":"Withdrawal Details";
+
+document.getElementById("withdrawBtn").textContent=
+method==="USDT"
+?"SUBMIT USDT WITHDRAWAL →"
+:"SUBMIT WITHDRAWAL REQUEST →";
+
+updateUsdtPreview();
+
 }
 
 function setAmount(amount){
 document.getElementById("amount").value=amount;
 }
 
+/* =========================================
+   SAVED ADDRESS SYSTEM
+========================================= */
+
+async function loadAddresses(){
+
+const box=document.getElementById("savedAddresses");
+
+const {data,error}=await db
+.from("brj_usdt_withdrawal_addresses")
+.select("id,network,wallet_address,address_label,is_active,created_at")
+.eq("user_id",currentUser.id)
+.eq("is_active",true)
+.order("created_at",{ascending:false});
+
+if(error){
+console.error("Address load:",error);
+box.innerHTML='<div class="empty-history">Unable to load saved wallet addresses.</div>';
+return;
+}
+
+savedAddresses=data||[];
+
+renderAddresses();
+
+}
+
+function renderAddresses(){
+
+const box=document.getElementById("savedAddresses");
+
+const network=document.getElementById("usdtNetwork").value;
+
+const filtered=savedAddresses.filter(item=>item.network===network);
+
+if(!filtered.length){
+
+selectedAddressId=null;
+
+box.innerHTML=`
+<div class="empty-history">
+<div>👛</div>
+No ${escapeHTML(network)} wallet saved yet.
+<br>Add your wallet address below.
+</div>
+`;
+
+updateUsdtPreview();
+return;
+
+}
+
+if(!filtered.some(item=>item.id===selectedAddressId)){
+selectedAddressId=filtered[0].id;
+}
+
+box.innerHTML=filtered.map(item=>`
+
+<div class="saved-address ${item.id===selectedAddressId?"selected":""}"
+onclick="selectAddress('${item.id}')">
+
+<input type="radio"
+name="savedAddress"
+${item.id===selectedAddressId?"checked":""}
+onclick="event.stopPropagation();selectAddress('${item.id}')">
+
+<div class="address-content">
+<strong>${escapeHTML(item.address_label||"My Wallet")}</strong>
+<span>${escapeHTML(item.wallet_address)}</span>
+</div>
+
+<button type="button"
+class="address-delete"
+onclick="deleteAddress(event,'${item.id}')">
+DELETE
+</button>
+
+</div>
+
+`).join("");
+
+updateUsdtPreview();
+
+}
+
+function selectAddress(id){
+
+selectedAddressId=id;
+renderAddresses();
+
+}
+
+function networkChanged(){
+
+selectedAddressId=null;
+renderAddresses();
+
+}
+
+function toggleNewAddress(){
+
+document.getElementById("newAddressPanel").classList.toggle("hidden");
+
+}
+
+async function saveAddress(){
+
+if(!currentUser||!db)return;
+
+const network=document.getElementById("usdtNetwork").value;
+
+const address=document.getElementById("newWalletAddress").value.trim();
+
+const label=document.getElementById("addressLabel").value.trim()||"My Wallet";
+
+if(!address){
+showToast("Enter your wallet address.");
+return;
+}
+
+if(network==="TRC20"&&!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(address)){
+showToast("Invalid TRC20 wallet address format.");
+return;
+}
+
+if(network==="BEP20"&&!/^0x[a-fA-F0-9]{40}$/.test(address)){
+showToast("Invalid BEP20 wallet address format.");
+return;
+}
+
+const btn=document.getElementById("saveAddressBtn");
+
+btn.disabled=true;
+btn.textContent="SAVING...";
+
+try{
+
+const {data,error}=await db
+.from("brj_usdt_withdrawal_addresses")
+.insert({
+user_id:currentUser.id,
+network:network,
+wallet_address:address,
+address_label:label,
+is_active:true
+})
+.select()
+.single();
+
+if(error)throw error;
+
+document.getElementById("newWalletAddress").value="";
+document.getElementById("addressLabel").value="";
+document.getElementById("newAddressPanel").classList.add("hidden");
+
+await loadAddresses();
+
+if(data?.id){
+selectedAddressId=data.id;
+renderAddresses();
+}
+
+showToast("USDT wallet address saved successfully.");
+
+}catch(error){
+
+console.error("Save address:",error);
+
+showToast(error.code==="23505"
+?"This wallet address is already saved."
+:error.message||"Unable to save address.");
+
+}finally{
+
+btn.disabled=false;
+btn.textContent="SAVE WALLET ADDRESS";
+
+}
+
+}
+
+async function deleteAddress(event,id){
+
+event.stopPropagation();
+
+if(!confirm("Are you sure you want to delete this saved wallet address?"))return;
+
+try{
+
+const {error}=await db
+.from("brj_usdt_withdrawal_addresses")
+.delete()
+.eq("id",id)
+.eq("user_id",currentUser.id);
+
+if(error)throw error;
+
+if(selectedAddressId===id)selectedAddressId=null;
+
+await loadAddresses();
+
+showToast("Wallet address deleted.");
+
+}catch(error){
+
+console.error(error);
+showToast(error.message||"Unable to delete address.");
+
+}
+
+}
+
+function updateUsdtPreview(){
+
+const box=document.getElementById("usdtPreview");
+
+const amount=Number(document.getElementById("usdtAmount").value||0);
+
+const network=document.getElementById("usdtNetwork").value;
+
+const address=savedAddresses.find(item=>item.id===selectedAddressId);
+
+if(!address){
+
+box.textContent=`Select or add a saved ${network} wallet address.`;
+return;
+
+}
+
+if(!Number.isFinite(amount)||amount<5){
+
+box.innerHTML=`
+Network: <strong>${escapeHTML(network)}</strong><br>
+Wallet: ${escapeHTML(address.wallet_address)}<br>
+Enter at least 5 USDT to continue.
+`;
+
+return;
+
+}
+
+box.innerHTML=`
+Network: <strong>${escapeHTML(network)}</strong><br>
+Withdrawal: <strong>${amount.toFixed(4)} USDT</strong><br>
+Wallet: ${escapeHTML(address.wallet_address)}<br>
+INR deduction will be calculated by admin at approval.
+`;
+
+}
+
+/* =========================================
+   WITHDRAWAL SUBMISSION
+========================================= */
+
 async function submitWithdrawal(){
+
 if(submitting)return;
 
 if(!db||!currentUser){
@@ -314,22 +757,60 @@ showToast("Please login first.");
 return;
 }
 
-const amount=Number(document.getElementById("amount").value);
 const pin=document.getElementById("transactionPin").value;
-
-if(!Number.isFinite(amount)||amount<200){
-showToast("Minimum withdrawal amount is ₹200.");
-return;
-}
 
 if(!/^\d{4}$/.test(pin)){
 showToast("Enter your 4-digit transaction PIN.");
 return;
 }
 
+let amount=0;
 let paymentDetails={};
 
+if(selectedMethod==="USDT"){
+
+const usdtAmount=Number(document.getElementById("usdtAmount").value);
+
+const network=document.getElementById("usdtNetwork").value;
+
+if(!Number.isFinite(usdtAmount)||usdtAmount<5||usdtAmount>1000000){
+showToast("USDT withdrawal must be between 5 and 1000000.");
+return;
+}
+
+if(!selectedAddressId){
+showToast("Please select a saved USDT wallet address.");
+return;
+}
+
+const selectedAddress=savedAddresses.find(item=>
+item.id===selectedAddressId&&
+item.network===network&&
+item.is_active
+);
+
+if(!selectedAddress){
+showToast("Selected wallet address is unavailable.");
+return;
+}
+
+if(!confirm(
+`Submit ${usdtAmount} USDT withdrawal on ${network}?\n\nWallet: ${selectedAddress.wallet_address}\n\nINR will be deducted only after admin approval.`
+)){
+return;
+}
+
+}else{
+
+amount=Number(document.getElementById("amount").value);
+
+if(!Number.isFinite(amount)||amount<200||amount>1000000){
+showToast("Withdrawal amount must be between ₹200 and ₹10,00,000.");
+return;
+}
+
 if(selectedMethod==="UPI"){
+
 const upi=document.getElementById("upiId").value.trim();
 const name=document.getElementById("upiName").value.trim();
 
@@ -337,32 +818,40 @@ if(!/^[^\s@]+@[^\s@]+$/.test(upi)){
 showToast("Enter a valid UPI ID.");
 return;
 }
+
 if(!name){
 showToast("Enter account holder name.");
 return;
 }
 
-paymentDetails={upi_id:upi,account_holder:name};
+paymentDetails={
+upi_id:upi,
+account_holder:name
+};
 
 }else{
+
 const name=document.getElementById("bankName").value.trim();
 const account=document.getElementById("accountNumber").value.trim();
-const confirm=document.getElementById("confirmAccount").value.trim();
+const confirmAccount=document.getElementById("confirmAccount").value.trim();
 const ifsc=document.getElementById("ifsc").value.trim().toUpperCase();
 const bank=document.getElementById("bankNameField").value.trim();
 
-if(!name||!account||!confirm||!ifsc||!bank){
+if(!name||!account||!confirmAccount||!ifsc||!bank){
 showToast("Complete all bank details.");
 return;
 }
+
 if(!/^[0-9]{6,20}$/.test(account)){
 showToast("Enter a valid bank account number.");
 return;
 }
-if(account!==confirm){
+
+if(account!==confirmAccount){
 showToast("Bank account numbers do not match.");
 return;
 }
+
 if(!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc)){
 showToast("Enter a valid IFSC code.");
 return;
@@ -374,20 +863,50 @@ account_number:account,
 ifsc_code:ifsc,
 bank_name:bank
 };
+
+}
+
 }
 
 const btn=document.getElementById("withdrawBtn");
+
 submitting=true;
 btn.disabled=true;
 btn.textContent="SUBMITTING...";
 
 try{
-const {data,error}=await db.rpc("submit_withdrawal_request",{
+
+let data,error;
+
+if(selectedMethod==="USDT"){
+
+const usdtAmount=Number(document.getElementById("usdtAmount").value);
+
+const network=document.getElementById("usdtNetwork").value;
+
+const result=await db.rpc("brj_submit_usdt_withdrawal",{
+p_usdt_amount:usdtAmount,
+p_network:network,
+p_wallet_address_id:selectedAddressId,
+p_transaction_pin:pin
+});
+
+data=result.data;
+error=result.error;
+
+}else{
+
+const result=await db.rpc("submit_withdrawal_request",{
 p_amount:amount,
 p_method:selectedMethod,
 p_payment_details:paymentDetails,
 p_transaction_pin:pin
 });
+
+data=result.data;
+error=result.error;
+
+}
 
 if(error)throw error;
 
@@ -396,23 +915,44 @@ throw new Error(data?.message||"Withdrawal request could not be submitted.");
 }
 
 document.getElementById("amount").value="";
+document.getElementById("usdtAmount").value="";
 document.getElementById("transactionPin").value="";
 
 showToast(data.message||"Withdrawal request submitted successfully!");
 
-await Promise.all([loadBalance(),loadHistory()]);
+await Promise.all([
+loadBalance(),
+loadHistory()
+]);
 
 }catch(error){
+
 console.error("Withdrawal submission:",error);
+
 showToast(error.message||"Withdrawal service error.");
+
 }finally{
+
 submitting=false;
 btn.disabled=false;
-btn.textContent="SUBMIT WITHDRAWAL REQUEST →";
-}
+
+btn.textContent=selectedMethod==="USDT"
+?"SUBMIT USDT WITHDRAWAL →"
+:"SUBMIT WITHDRAWAL REQUEST →";
+
 }
 
+}
+
+/* =========================================
+   EVENTS
+========================================= */
+
+document.getElementById("usdtAmount")
+.addEventListener("input",updateUsdtPreview);
+
 loadAccount();
+
 </script>
 
 </body>
