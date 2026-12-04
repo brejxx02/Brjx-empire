@@ -992,22 +992,39 @@ function clearMessage(){
  $("message").textContent="";
 }
 
-function getRequestKey(packageId){
- const storageKey=
-  "brj_reinvest_"+currentUser.id+"_"+packageId;
+function getRequestKey(userId, packageId) {
+  const storageKey = `brj_reinvest_${userId}_${packageId}`;
 
- let key=sessionStorage.getItem(storageKey);
+  let requestKey = sessionStorage.getItem(storageKey);
 
- if(!key){
-  if(!crypto.randomUUID){
-   throw new Error("Secure request ID is unavailable. Update your browser.");
+  if (requestKey) return requestKey;
+
+  // Generate UUID with a browser-compatible fallback
+  let uuid;
+
+  if (crypto.randomUUID) {
+    uuid = crypto.randomUUID();
+  } else if (crypto.getRandomValues) {
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+
+    const hex = [...bytes].map(b => b.toString(16).padStart(2, "0"));
+
+    uuid =
+      hex.slice(0, 4).join("") + "-" +
+      hex.slice(4, 6).join("") + "-" +
+      hex.slice(6, 8).join("") + "-" +
+      hex.slice(8, 10).join("") + "-" +
+      hex.slice(10, 16).join("");
+  } else {
+    throw new Error("Secure random generator unavailable. Open the website using HTTPS.");
   }
 
-  key=crypto.randomUUID();
-  sessionStorage.setItem(storageKey,key);
- }
-
- return key;
+  sessionStorage.setItem(storageKey, uuid);
+  return uuid;
 }
 
 function clearRequestKey(packageId){
