@@ -3,376 +3,221 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080a10">
-<title>BRJ EMPIRE | USDT Deposit</title>
+<title>BRJ EMPIRE | USDT Deposit Center</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script src="supabase.js"></script>
 
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-}
-
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 :root{
---bg:#080a10;
+--bg:#07090e;
 --card:#111722;
 --gold:#e6bb58;
---gold2:#ffe29a;
---text:#f4f5f7;
+--gold2:#ffe8a8;
 --muted:#8792a4;
---border:#283344;
+--border:#293344;
 --green:#56d59b;
+--red:#ff707d;
+--blue:#72aaff;
 }
-
 body{
 background:
-radial-gradient(ellipse at 50% -20%,#252014 0%,transparent 45%),
+radial-gradient(ellipse at 50% -15%,#59421c40,transparent 45%),
+radial-gradient(ellipse at 100% 55%,#15223a30,transparent 45%),
 var(--bg);
-color:var(--text);
+color:#f5f6f8;
 min-height:100vh;
-padding-bottom:35px;
+padding-bottom:40px;
 }
-
-button,a{-webkit-tap-highlight-color:transparent}
-button{cursor:pointer}
-
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 header{
-position:sticky;
-top:0;
-z-index:20;
-background:rgba(8,10,16,.96);
-backdrop-filter:blur(18px);
-border-bottom:1px solid #242b37;
+position:sticky;top:0;z-index:50;
+background:#080a10ed;
+backdrop-filter:blur(22px);
+border-bottom:1px solid #ffffff12;
 }
-
 .header-inner{
-max-width:650px;
-height:65px;
-margin:auto;
-padding:0 16px;
-display:flex;
-align-items:center;
-justify-content:space-between;
+max-width:720px;height:68px;margin:auto;padding:0 17px;
+display:flex;align-items:center;justify-content:space-between;
 }
-
 .back-btn{
-width:40px;
-height:40px;
-border-radius:12px;
-border:1px solid #303746;
-background:#151b26;
-color:white;
-font-size:21px;
+width:41px;height:41px;border-radius:13px;
+background:#151b26;border:1px solid #303746;color:white;font-size:22px;
 }
-
-.brand{
-font-size:17px;
-font-weight:900;
-letter-spacing:1.5px;
-}
-
+.brand{font-size:17px;font-weight:950;letter-spacing:1.5px}
 .brand span{color:var(--gold)}
-
-.header-right{
-font-size:10px;
-color:var(--green);
-border:1px solid #28513c;
-background:#15291f;
-border-radius:20px;
-padding:8px 10px;
+.secure{
+font-size:9px;letter-spacing:1px;font-weight:900;
+color:var(--green);padding:9px 11px;border-radius:30px;
+border:1px solid #56d59b35;background:#56d59b0d;
 }
-
-.wrapper{
-max-width:650px;
-margin:auto;
-padding:22px 15px 40px;
-}
-
+.wrapper{max-width:720px;margin:auto;padding:22px 15px 45px}
 .hero{
-border:1px solid #68542f;
-border-radius:22px;
-padding:24px 20px;
+position:relative;overflow:hidden;
+border:1px solid #a17b3d65;border-radius:25px;
+padding:27px 22px;
 background:
-radial-gradient(circle at 100% 0%,rgba(230,187,88,.2),transparent 45%),
-linear-gradient(135deg,#292317,#141a25 60%,#101620);
-box-shadow:0 15px 40px #0005;
+radial-gradient(circle at 100% 0%,#e6bb5835,transparent 45%),
+linear-gradient(140deg,#292316,#151b25 60%,#0e141d);
+box-shadow:0 20px 65px #0008;
 }
-
-.hero-label{
-font-size:10px;
-font-weight:900;
-letter-spacing:2px;
-color:var(--gold);
-}
-
-.hero h1{
-font-size:25px;
-margin-top:13px;
-}
-
-.hero p{
-font-size:12px;
-line-height:1.7;
-color:#a4afbf;
-margin-top:9px;
-}
-
-.network-badge{
-display:inline-flex;
-align-items:center;
-gap:7px;
-margin-top:17px;
-padding:9px 12px;
-border-radius:30px;
-background:#15291f;
-border:1px solid #28513c;
-color:#69dba2;
-font-size:11px;
-font-weight:800;
-}
-
-.section{
-margin-top:20px;
-}
-
-.card{
-background:linear-gradient(145deg,#151c28,#10151e);
-border:1px solid var(--border);
-border-radius:18px;
-padding:19px;
-}
-
-.section-title{
-font-size:14px;
-font-weight:800;
-margin-bottom:15px;
-}
-
-.address-box{
-border:1px solid #574629;
-background:#171b21;
-border-radius:14px;
-padding:15px;
-}
-
-.address-label{
-color:var(--muted);
-font-size:10px;
-letter-spacing:1px;
-font-weight:800;
-}
-
-.address{
-color:var(--gold2);
-font-size:12px;
-line-height:1.7;
-overflow-wrap:anywhere;
-margin-top:10px;
-font-weight:700;
-}
-
-.copy-btn{
-width:100%;
-margin-top:13px;
-padding:13px;
-border:0;
-border-radius:11px;
-background:linear-gradient(135deg,#f0cc70,#d5a541);
-color:#17140d;
-font-size:12px;
-font-weight:900;
-}
-
-.info-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px;
-margin-top:15px;
-}
-
-.info-item{
-background:#0c121b;
-border:1px solid #273344;
-border-radius:12px;
-padding:13px;
-}
-
-.info-item small{
-display:block;
-font-size:10px;
-color:var(--muted);
-}
-
-.info-item strong{
-display:block;
-margin-top:7px;
-font-size:14px;
-color:var(--gold2);
-}
-
-.field{
-margin-top:17px;
-}
-
-.field label{
-display:block;
-font-size:11px;
-font-weight:800;
-color:#cbd2dc;
-margin-bottom:9px;
-}
-
-.field input{
-width:100%;
-padding:15px;
-background:#090d14;
-border:1px solid #303d50;
-border-radius:12px;
-color:white;
-font-size:14px;
-outline:none;
-transition:.2s;
-}
-
-.field input:focus{
-border-color:var(--gold);
-box-shadow:0 0 0 3px #e6bb5815;
-}
-
-.field input::placeholder{
-color:#667286;
-}
-
-.field-hint{
-font-size:10px;
-color:var(--muted);
-line-height:1.6;
-margin-top:8px;
-}
-
-.amount-preview{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-padding:14px;
-margin-top:17px;
-background:#171b21;
-border:1px solid #574629;
-border-radius:12px;
-}
-
-.amount-preview span{
-font-size:11px;
-color:#a4afbf;
-}
-
-.amount-preview strong{
-font-size:14px;
-color:var(--gold2);
-}
-
-.submit-btn{
-width:100%;
-margin-top:20px;
-padding:16px;
-border:0;
-border-radius:13px;
-background:linear-gradient(135deg,#f0cc70,#d5a541);
-color:#17140d;
-font-size:13px;
-font-weight:950;
-letter-spacing:.5px;
-box-shadow:0 7px 20px #d5a54120;
-}
-
-.submit-btn:disabled{
-opacity:.55;
-cursor:not-allowed;
-}
-
-.notice{
-margin-top:15px;
-padding:14px;
-border:1px solid #574629;
-background:#211d16;
-border-radius:12px;
-font-size:10px;
-line-height:1.8;
-color:#d0c2a1;
-}
-
-.notice strong{
-color:var(--gold2);
-}
-
-.steps{
-display:grid;
-gap:13px;
-}
-
-.step{
-display:flex;
-gap:12px;
-align-items:flex-start;
-}
-
-.step-number{
-min-width:27px;
-height:27px;
-display:grid;
-place-items:center;
-border-radius:9px;
-background:#302819;
-color:var(--gold);
-font-size:11px;
-font-weight:900;
-}
-
-.step-text{
-font-size:11px;
-line-height:1.7;
-color:#aab4c3;
-}
-
-.step-text strong{
-color:#f0f2f5;
-}
-
-.toast{
-position:fixed;
-left:50%;
-bottom:25px;
-transform:translate(-50%,20px);
-opacity:0;
+.hero:after{
+content:"₮";position:absolute;right:15px;top:15px;
+font-size:115px;font-weight:950;color:#e6bb580b;
 pointer-events:none;
-transition:.25s;
-z-index:100;
-background:#202b3a;
-border:1px solid #39495f;
-padding:13px 17px;
-border-radius:12px;
-color:white;
-font-size:12px;
-text-align:center;
-width:max-content;
-max-width:90%;
 }
-
-.toast.show{
-opacity:1;
-transform:translate(-50%,0);
+.hero-label{
+font-size:9px;letter-spacing:3px;font-weight:950;color:var(--gold);
 }
-
-@media(max-width:360px){
-.hero h1{font-size:22px}
-.wrapper{padding-left:12px;padding-right:12px}
+.hero h1{font-size:29px;font-weight:950;margin-top:13px;letter-spacing:-.7px}
+.hero h1 span{color:var(--gold2)}
+.hero p{font-size:12px;color:#aab3c1;line-height:1.8;margin-top:10px;max-width:440px}
+.hero-bottom{display:flex;align-items:center;gap:9px;margin-top:20px;flex-wrap:wrap}
+.pill{
+padding:9px 12px;border-radius:30px;font-size:9px;
+font-weight:900;letter-spacing:.5px;
+border:1px solid #ffffff20;background:#ffffff09;
+}
+.pill.gold{color:var(--gold2);border-color:#e6bb5840}
+.pill.green{color:var(--green);border-color:#56d59b40}
+.section{margin-top:22px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;gap:10px}
+.section-head h2{font-size:15px;font-weight:900}
+.section-head small{font-size:9px;color:var(--muted)}
+.network-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.network{
+position:relative;text-align:left;padding:17px 15px;
+border-radius:17px;background:linear-gradient(145deg,#151d2a,#0e141d);
+border:1px solid var(--border);color:white;transition:.2s;
+}
+.network.active{
+border-color:var(--gold);background:linear-gradient(145deg,#302819,#151b25);
+box-shadow:0 0 0 2px #e6bb5812,0 12px 35px #0005;
+}
+.network.bep.active{border-color:var(--blue);box-shadow:0 0 0 2px #72aaff12}
+.network-top{display:flex;justify-content:space-between;align-items:center}
+.network-icon{
+width:37px;height:37px;border-radius:12px;
+display:grid;place-items:center;font-size:19px;font-weight:950;
+background:#e6bb5817;color:var(--gold);
+}
+.network.bep .network-icon{background:#72aaff18;color:var(--blue)}
+.radio{
+width:17px;height:17px;border:1px solid #647185;border-radius:50%;
+display:grid;place-items:center;
+}
+.network.active .radio{border-color:var(--gold)}
+.network.active .radio:after{
+content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);
+}
+.network h3{font-size:14px;margin-top:13px}
+.network p{font-size:10px;color:var(--muted);margin-top:5px}
+.network-status{
+display:inline-block;margin-top:12px;padding:6px 8px;
+border-radius:7px;font-size:8px;font-weight:900;
+background:#56d59b12;color:var(--green);
+}
+.network.bep .network-status{background:#72aaff12;color:var(--blue)}
+.card{
+background:linear-gradient(145deg,#151d29,#0e141d);
+border:1px solid var(--border);border-radius:19px;padding:19px;
+box-shadow:0 12px 35px #0003;
+}
+.wallet-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wallet-head h3{font-size:14px}
+.network-tag{
+font-size:9px;font-weight:900;padding:7px 10px;border-radius:20px;
+background:#e6bb5814;border:1px solid #e6bb5840;color:var(--gold2);
+}
+.qr-area{
+margin:18px auto 0;width:190px;height:190px;
+border-radius:17px;background:#0a0e15;
+border:1px dashed #a17b3d75;
+display:flex;align-items:center;justify-content:center;
+overflow:hidden;padding:10px;
+}
+.qr-area img{width:100%;height:100%;object-fit:contain;display:none}
+.qr-placeholder{text-align:center;padding:10px}
+.qr-placeholder .qr-icon{font-size:45px;color:var(--gold);opacity:.8}
+.qr-placeholder strong{display:block;font-size:10px;margin-top:10px}
+.qr-placeholder small{display:block;color:var(--muted);font-size:9px;margin-top:6px;line-height:1.6}
+.qr-caption{text-align:center;color:var(--muted);font-size:9px;margin-top:10px}
+.address-box{
+margin-top:20px;padding:15px;border-radius:14px;
+border:1px solid #62502e;background:#11151c;
+}
+.address-label{font-size:9px;color:var(--muted);letter-spacing:1.4px;font-weight:900}
+.address{
+margin-top:10px;color:var(--gold2);font-size:12px;
+font-weight:750;line-height:1.8;overflow-wrap:anywhere;
+}
+.copy-btn{
+width:100%;padding:13px;margin-top:13px;border-radius:11px;
+border:0;background:linear-gradient(135deg,#f4d47f,#d2a344);
+color:#17140d;font-size:11px;font-weight:950;
+}
+.copy-btn:disabled{opacity:.4}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.info{
+background:#0b111a;border:1px solid #293344;border-radius:12px;padding:13px;
+}
+.info small{display:block;color:var(--muted);font-size:9px}
+.info strong{display:block;margin-top:7px;color:var(--gold2);font-size:13px}
+.field{margin-top:18px}
+.field label{display:block;font-size:11px;font-weight:850;margin-bottom:9px;color:#d8deea}
+.field input{
+width:100%;padding:15px;background:#090e16;border:1px solid #303d50;
+border-radius:12px;color:white;font-size:14px;outline:none;
+}
+.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e6bb5814}
+.field input::placeholder{color:#647185}
+.hint{font-size:9px;line-height:1.6;color:var(--muted);margin-top:8px}
+.preview{
+margin-top:17px;padding:14px;border:1px solid #5c4b2d;
+background:#1b1915;border-radius:12px;
+display:flex;justify-content:space-between;gap:10px;
+font-size:10px;color:#aab3c1;
+}
+.preview strong{color:var(--gold2)}
+.submit{
+width:100%;padding:16px;margin-top:19px;border:0;border-radius:13px;
+background:linear-gradient(135deg,#f4d47f,#d2a344);
+color:#17140d;font-size:12px;font-weight:950;letter-spacing:.6px;
+box-shadow:0 9px 28px #d2a34420;
+}
+.submit:disabled{opacity:.5;cursor:not-allowed}
+.notice{
+padding:14px;border-radius:13px;margin-top:15px;
+background:#201d16;border:1px solid #574629;
+color:#d3c6a7;font-size:10px;line-height:1.8;
+}
+.notice strong{color:var(--gold2)}
+.notice.warning{background:#261b1b;border-color:#704044;color:#e8b5b9}
+.notice.info{background:#111c2b;border-color:#334c6b;color:#b4c9e4}
+.steps{display:grid;gap:16px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step-number{
+width:28px;height:28px;flex-shrink:0;display:grid;place-items:center;
+border-radius:9px;background:#302819;color:var(--gold);font-size:10px;font-weight:950;
+}
+.step-text{font-size:10px;line-height:1.8;color:#aab4c3}
+.step-text strong{color:white}
+.footer{text-align:center;color:#657185;font-size:9px;line-height:2;margin-top:25px;letter-spacing:.5px}
+.toast{
+position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);
+opacity:0;pointer-events:none;transition:.25s;z-index:100;
+background:#202b3a;border:1px solid #39495f;padding:13px 17px;
+border-radius:12px;color:white;font-size:11px;text-align:center;width:max-content;max-width:90%;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:390px){
+.hero h1{font-size:25px}
+.network{padding:14px 11px}
+.qr-area{width:170px;height:170px}
 }
 </style>
 
@@ -384,168 +229,151 @@ transform:translate(-50%,0);
 <div class="header-inner">
 <button class="back-btn" onclick="location.href='dashboard.html'">‹</button>
 <div class="brand">BRJ <span>EMPIRE</span></div>
-<div class="header-right">● SECURE</div>
+<div class="secure">● SECURE CENTER</div>
 </div>
 </header>
 
 <main class="wrapper">
 
 <section class="hero">
-<div class="hero-label">BRJ EMPIRE · WALLET SERVICES</div>
-<h1>USDT Deposit</h1>
-<p>Deposit USDT into your BRJ wallet using the TRON network. Your deposit will be reviewed before INR is credited.</p>
-<div class="network-badge">● TRC20 NETWORK</div>
+<div class="hero-label">PREMIUM DIGITAL ASSET SERVICES</div>
+<h1>USDT <span>Deposit Center</span></h1>
+<p>Fund your BRJ EMPIRE wallet through supported blockchain networks. Every transaction is reviewed before your INR wallet is credited.</p>
+<div class="hero-bottom">
+<div class="pill gold">₮ USDT WALLET</div>
+<div class="pill green">● ADMIN VERIFIED</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head">
+<h2>01. Select Network</h2>
+<small>CHOOSE YOUR BLOCKCHAIN</small>
+</div>
+
+<div class="network-grid">
+<button class="network active" id="trcButton" type="button">
+<div class="network-top">
+<div class="network-icon">₮</div>
+<div class="radio"></div>
+</div>
+<h3>TRC20</h3>
+<p>TRON Network</p>
+<div class="network-status">● AVAILABLE</div>
+</button>
+
+<button class="network bep" id="bepButton" type="button">
+<div class="network-top">
+<div class="network-icon">◆</div>
+<div class="radio"></div>
+</div>
+<h3>BEP20</h3>
+<p>BNB Smart Chain</p>
+<div class="network-status">◉ SETUP PENDING</div>
+</button>
+</div>
 </section>
 
 <section class="section">
 <div class="card">
-
-<div class="section-title">① Official USDT Receiving Address</div>
-
-<div class="address-box">
-<div class="address-label">USDT ADDRESS · TRC20 ONLY</div>
-
-<div class="address" id="walletAddress">
-TEXGEqo9ipCsTZTwcSu1mRbxKQ5uZrLv8J
+<div class="wallet-head">
+<h3>02. Official Receiving Wallet</h3>
+<span class="network-tag" id="selectedNetworkTag">TRC20</span>
 </div>
 
-<button class="copy-btn" onclick="copyAddress()">
-COPY USDT ADDRESS
-</button>
+<div class="qr-area">
+<img id="qrImage" alt="USDT deposit QR code">
+<div class="qr-placeholder" id="qrPlaceholder">
+<div class="qr-icon">▦</div>
+<strong id="qrTitle">TRC20 QR CODE</strong>
+<small>QR image will be uploaded here.<br>Scan only after confirming the network.</small>
+</div>
+</div>
+<div class="qr-caption">SCAN QR CODE TO COPY RECEIVING ADDRESS</div>
+
+<div class="address-box">
+<div class="address-label">OFFICIAL USDT RECEIVING ADDRESS</div>
+<div class="address" id="walletAddress">TEXGEqo9ipCsTZTwcSu1mRbxKQ5uZrLv8J</div>
+<button class="copy-btn" id="copyBtn" type="button">COPY WALLET ADDRESS</button>
 </div>
 
 <div class="info-grid">
-<div class="info-item">
-<small>Network</small>
-<strong>TRC20</strong>
+<div class="info">
+<small>Selected Network</small>
+<strong id="networkName">TRON · TRC20</strong>
 </div>
-
-<div class="info-item">
+<div class="info">
 <small>Minimum Deposit</small>
 <strong>5 USDT</strong>
 </div>
 </div>
 
-<div class="notice">
-<strong>Important:</strong> Send USDT only through the TRON (TRC20) network to the address shown above. Do not use ERC20, BEP20 or any other network.
+<div class="notice" id="networkNotice">
+<strong>Important:</strong> Send USDT only through TRC20 to the displayed address. Transfers through other networks may result in permanent loss.
 </div>
-
 </div>
 </section>
 
-<section class="section">
+<section class="section" id="submitSection">
 <div class="card">
-
-<div class="section-title">② Submit Deposit Details</div>
+<div class="section-head">
+<h2>03. Submit Deposit Details</h2>
+<small>TRANSACTION DETAILS</small>
+</div>
 
 <form id="depositForm">
-
 <div class="field">
 <label for="usdtAmount">USDT Amount</label>
-<input
-type="number"
-id="usdtAmount"
-min="5"
-max="1000000"
-step="0.00000001"
-placeholder="Enter USDT amount"
-inputmode="decimal"
-required
->
-<div class="field-hint">
-Minimum deposit: 5 USDT.
-</div>
+<input type="number" id="usdtAmount" min="5" max="1000000" step="0.00000001" placeholder="Enter USDT amount" inputmode="decimal" required>
+<div class="hint">Minimum deposit: 5 USDT.</div>
 </div>
 
 <div class="field">
-<label for="transactionHash">TRC20 Transaction Hash</label>
-<input
-type="text"
-id="transactionHash"
-maxlength="64"
-placeholder="Paste your 64-character transaction hash"
-autocomplete="off"
-spellcheck="false"
-required
->
-<div class="field-hint">
-Enter the transaction hash after sending USDT. Make sure it is correct.
-</div>
+<label for="transactionHash">Blockchain Transaction Hash</label>
+<input type="text" id="transactionHash" maxlength="64" placeholder="Paste your 64-character transaction hash" autocomplete="off" spellcheck="false" required>
+<div class="hint">Enter the transaction hash from your completed transfer.</div>
 </div>
 
-<div class="amount-preview">
+<div class="preview">
 <span>Deposit Network</span>
-<strong>TRON · TRC20</strong>
+<strong id="formNetwork">TRON · TRC20</strong>
 </div>
 
-<button type="submit" class="submit-btn" id="submitBtn">
-SUBMIT DEPOSIT REQUEST →
-</button>
+<button type="submit" class="submit" id="submitBtn">SUBMIT DEPOSIT REQUEST →</button>
 
 </form>
 
-<div class="notice">
-<strong>Approval process:</strong> Your request will remain pending until the admin manually verifies the transaction on the TRON blockchain and enters the applicable USDT/INR conversion rate.
+<div class="notice warning" id="bepNotice" style="display:none">
+<strong>BEP20 setup pending:</strong> The BEP20 receiving address, QR image and backend verification system must be configured before deposits can be submitted. Do not send funds to this network yet.
 </div>
 
+<div class="notice">
+<strong>Verification:</strong> Admin manually checks your blockchain transaction and enters the applicable USDT/INR conversion rate. INR is credited only after approval.
+</div>
 </div>
 </section>
 
 <section class="section">
 <div class="card">
-
-<div class="section-title">③ How It Works</div>
-
+<div class="section-head">
+<h2>04. Deposit Process</h2>
+<small>SECURE WORKFLOW</small>
+</div>
 <div class="steps">
-
-<div class="step">
-<div class="step-number">1</div>
-<div class="step-text">
-<strong>Copy Address</strong><br>
-Copy the official BRJ EMPIRE USDT TRC20 receiving address.
+<div class="step"><div class="step-number">01</div><div class="step-text"><strong>Select Network</strong><br>Choose the supported blockchain network before transferring USDT.</div></div>
+<div class="step"><div class="step-number">02</div><div class="step-text"><strong>Copy Address / Scan QR</strong><br>Use only the receiving details displayed for your selected network.</div></div>
+<div class="step"><div class="step-number">03</div><div class="step-text"><strong>Transfer USDT</strong><br>Send at least 5 USDT and keep your transaction hash.</div></div>
+<div class="step"><div class="step-number">04</div><div class="step-text"><strong>Submit Transaction</strong><br>Enter the exact amount and blockchain transaction hash.</div></div>
+<div class="step"><div class="step-number">05</div><div class="step-text"><strong>Admin Review</strong><br>Admin verifies the transaction and enters the conversion rate.</div></div>
+<div class="step"><div class="step-number">06</div><div class="step-text"><strong>INR Wallet Credit</strong><br>Your converted INR amount is credited after successful approval.</div></div>
 </div>
-</div>
-
-<div class="step">
-<div class="step-number">2</div>
-<div class="step-text">
-<strong>Send USDT</strong><br>
-Transfer at least 5 USDT using the TRC20 network.
-</div>
-</div>
-
-<div class="step">
-<div class="step-number">3</div>
-<div class="step-text">
-<strong>Submit Details</strong><br>
-Enter the exact USDT amount and your transaction hash.
-</div>
-</div>
-
-<div class="step">
-<div class="step-number">4</div>
-<div class="step-text">
-<strong>Admin Verification</strong><br>
-Admin checks the transaction and enters the conversion rate.
-</div>
-</div>
-
-<div class="step">
-<div class="step-number">5</div>
-<div class="step-text">
-<strong>INR Wallet Credit</strong><br>
-After approval, the converted INR amount is credited to your wallet.
-</div>
-</div>
-
-</div>
-
 </div>
 </section>
 
-<div class="notice" style="text-align:center">
-BRJ EMPIRE · USDT WALLET DEPOSIT<br>
-USDT deposits do not automatically purchase or activate membership packages.
+<div class="footer">
+BRJ EMPIRE · PREMIUM WALLET SERVICES<br>
+USDT WALLET DEPOSITS ARE SEPARATE FROM PACKAGE PURCHASES.<br>
+ALL DEPOSITS REQUIRE ADMIN VERIFICATION.
 </div>
 
 </main>
@@ -553,117 +381,188 @@ USDT deposits do not automatically purchase or activate membership packages.
 <div class="toast" id="toast"></div>
 
 <script>
+"use strict";
+
 const db=window.brjSupabase||window.supabaseClient;
 
-const RECEIVING_ADDRESS="TEXGEqo9ipCsTZTwcSu1mRbxKQ5uZrLv8J";
 const MIN_USDT=5;
 const MAX_USDT=1000000;
 
+/*
+NETWORK CONFIGURATION
+
+TRC20:
+Existing receiving address and backend RPC are configured.
+
+BEP20:
+Add the real address and QR image path after providing them.
+Do not activate deposits until backend support is implemented.
+*/
+
+const NETWORKS={
+TRC20:{
+name:"TRON · TRC20",
+tag:"TRC20",
+address:"TEXGEqo9ipCsTZTwcSu1mRbxKQ5uZrLv8J",
+qr:"",
+enabled:true,
+notice:"Send USDT only through TRC20 to this address. Transfers through other networks may result in permanent loss."
+},
+BEP20:{
+name:"BNB SMART CHAIN · BEP20",
+tag:"BEP20",
+address:"",
+qr:"",
+enabled:false,
+notice:"BEP20 setup is pending. The receiving address and backend verification must be configured before sending funds."
+}
+};
+
+let selectedNetwork="TRC20";
 let submitting=false;
 
-function showToast(message){
-const toast=document.getElementById("toast");
+const $=id=>document.getElementById(id);
 
-toast.textContent=message;
-toast.classList.add("show");
-
+function toast(message){
+$("toast").textContent=message;
+$("toast").classList.add("show");
 clearTimeout(window.toastTimer);
-
-window.toastTimer=setTimeout(()=>{
-toast.classList.remove("show");
-},3000);
+window.toastTimer=setTimeout(()=>$("toast").classList.remove("show"),3000);
 }
 
 async function copyAddress(){
+const config=NETWORKS[selectedNetwork];
+
+if(!config.address){
+toast("This network address has not been configured yet.");
+return;
+}
 
 try{
-
 if(navigator.clipboard&&window.isSecureContext){
-await navigator.clipboard.writeText(RECEIVING_ADDRESS);
+await navigator.clipboard.writeText(config.address);
 }else{
 const temp=document.createElement("textarea");
-temp.value=RECEIVING_ADDRESS;
+temp.value=config.address;
 document.body.appendChild(temp);
 temp.select();
 document.execCommand("copy");
 temp.remove();
 }
-
-showToast("USDT address copied!");
-
+toast(selectedNetwork+" address copied!");
 }catch(error){
-showToast("Unable to copy address. Please copy manually.");
+toast("Unable to copy. Please copy manually.");
+}
 }
 
+function renderNetwork(){
+const config=NETWORKS[selectedNetwork];
+const isTrc=selectedNetwork==="TRC20";
+
+$("trcButton").classList.toggle("active",isTrc);
+$("bepButton").classList.toggle("active",!isTrc);
+
+$("selectedNetworkTag").textContent=config.tag;
+$("networkName").textContent=config.name;
+$("formNetwork").textContent=config.name;
+$("walletAddress").textContent=config.address||"Address will be added soon";
+
+$("networkNotice").innerHTML="<strong>Important:</strong> "+config.notice;
+
+$("copyBtn").disabled=!config.address;
+$("copyBtn").textContent=config.address?"COPY WALLET ADDRESS":"ADDRESS NOT AVAILABLE";
+
+$("bepNotice").style.display=isTrc?"none":"block";
+$("submitBtn").disabled=!config.enabled;
+$("submitBtn").textContent=config.enabled
+?"SUBMIT DEPOSIT REQUEST →"
+:"BE P20 DEPOSITS COMING SOON";
+
+const qr=$("qrImage");
+const placeholder=$("qrPlaceholder");
+
+if(config.qr){
+qr.src=config.qr;
+qr.style.display="block";
+placeholder.style.display="none";
+}else{
+qr.removeAttribute("src");
+qr.style.display="none";
+placeholder.style.display="block";
+$("qrTitle").textContent=config.tag+" QR CODE";
 }
+}
+
+$("trcButton").addEventListener("click",()=>{
+selectedNetwork="TRC20";
+renderNetwork();
+});
+
+$("bepButton").addEventListener("click",()=>{
+selectedNetwork="BEP20";
+renderNetwork();
+});
+
+$("copyBtn").addEventListener("click",copyAddress);
 
 function validHash(hash){
 return /^[a-fA-F0-9]{64}$/.test(hash);
 }
 
 async function checkSession(){
-
 if(!db){
-showToast("Supabase connection unavailable.");
-document.getElementById("submitBtn").disabled=true;
+toast("Supabase connection unavailable.");
+$("submitBtn").disabled=true;
 return false;
 }
 
 try{
-
 const {data,error}=await db.auth.getSession();
-
 if(error)throw error;
 
 if(!data.session){
 location.replace("index.html");
 return false;
 }
-
 return true;
-
 }catch(error){
-
 console.error("Session error:",error);
-showToast("Unable to verify login session.");
+toast("Unable to verify login session.");
 return false;
-
+}
 }
 
-}
-
-document.getElementById("depositForm").addEventListener("submit",async function(event){
-
+$("depositForm").addEventListener("submit",async event=>{
 event.preventDefault();
 
 if(submitting)return;
 
-const amountInput=document.getElementById("usdtAmount");
-const hashInput=document.getElementById("transactionHash");
-const submitBtn=document.getElementById("submitBtn");
+if(selectedNetwork!=="TRC20"){
+toast("BEP20 deposits are not active yet.");
+return;
+}
 
-const amount=Number(amountInput.value);
-const hash=hashInput.value.trim();
+const amount=Number($("usdtAmount").value);
+const hash=$("transactionHash").value.trim();
 
 if(!Number.isFinite(amount)||amount<MIN_USDT||amount>MAX_USDT){
-showToast("Minimum deposit is 5 USDT.");
+toast("Minimum deposit is 5 USDT.");
 return;
 }
 
 if(!validHash(hash)){
-showToast("Please enter a valid 64-character transaction hash.");
-hashInput.focus();
+toast("Enter a valid 64-character transaction hash.");
+$("transactionHash").focus();
 return;
 }
 
 if(!await checkSession())return;
 
 submitting=true;
-submitBtn.disabled=true;
-submitBtn.textContent="SUBMITTING REQUEST...";
+$("submitBtn").disabled=true;
+$("submitBtn").textContent="SUBMITTING REQUEST...";
 
 try{
-
 const {data,error}=await db.rpc("brj_submit_usdt_deposit",{
 p_usdt_amount:amount,
 p_transaction_hash:hash
@@ -675,32 +574,26 @@ if(data&&data.success===false){
 throw new Error(data.message||"Deposit request failed.");
 }
 
-showToast("USDT deposit request submitted successfully!");
-
-document.getElementById("depositForm").reset();
-
-console.log("USDT deposit submission result:",data);
+toast("USDT deposit request submitted successfully!");
+$("depositForm").reset();
 
 setTimeout(()=>{
 location.href="transactions.html";
 },1800);
 
 }catch(error){
-
-console.error("USDT deposit submission error:",error);
-
-showToast(error.message||"Unable to submit deposit request.");
-
+console.error("USDT submission error:",error);
+toast(error.message||"Unable to submit deposit request.");
 }finally{
-
 submitting=false;
-submitBtn.disabled=false;
-submitBtn.textContent="SUBMIT DEPOSIT REQUEST →";
-
+$("submitBtn").disabled=!NETWORKS[selectedNetwork].enabled;
+$("submitBtn").textContent=NETWORKS[selectedNetwork].enabled
+?"SUBMIT DEPOSIT REQUEST →"
+:"BEP20 DEPOSITS COMING SOON";
 }
-
 });
 
+renderNetwork();
 checkSession();
 </script>
 
