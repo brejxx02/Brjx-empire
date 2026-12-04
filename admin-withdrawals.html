@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -8,18 +7,18 @@
 <title>BRJ EMPIRE | Withdrawal Control</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script src="supabase.js"></script>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 :root{--bg:#080a10;--card:#111a27;--gold:#e6bb58;--light:#ffe29a;--text:#f5f6f8;--muted:#8994a6;--border:#263140;--green:#56d59b;--red:#ff707d;--blue:#70baff}
 body{background:var(--bg);color:var(--text);min-height:100vh}
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .sidebar{position:fixed;top:0;left:0;bottom:0;width:250px;background:#0c121c;border-right:1px solid var(--border);padding:22px 14px;z-index:10}
 .logo{padding:10px 12px 25px;border-bottom:1px solid var(--border)}
-.logo h2{font-size:21px;font-weight:950}.logo span{color:var(--gold)}
+.logo h2{font-size:21px;font-weight:950}
+.logo span{color:var(--gold)}
 .logo small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:7px}
 .menu-title{font-size:9px;color:#647185;letter-spacing:2px;margin:28px 12px 12px}
 .nav{display:block;padding:14px 13px;margin-bottom:6px;border-radius:10px;color:#a0aabb;font-size:12px;font-weight:650;text-decoration:none}
@@ -28,24 +27,32 @@ button{cursor:pointer}
 .sidebar-bottom button{width:100%;padding:12px;border-radius:10px;background:#ff707d12;border:1px solid #ff707d30;color:var(--red);font-weight:800}
 .main{margin-left:250px;min-height:100vh}
 .topbar{height:75px;padding:0 30px;background:#0c121c;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
-.topbar h3{font-size:17px}.topbar small{display:block;font-size:10px;color:var(--muted);margin-top:5px}
+.topbar h3{font-size:17px}
+.topbar small{display:block;font-size:10px;color:var(--muted);margin-top:5px}
 .admin-badge{font-size:10px;padding:9px 13px;border:1px solid #56d59b40;background:#56d59b10;color:var(--green);border-radius:20px}
 .content{padding:30px;max-width:1600px;margin:auto}
 .heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:15px}
-.heading h1{font-size:25px;font-weight:900}.heading h1 span{color:var(--gold)}
+.heading h1{font-size:25px;font-weight:900}
+.heading h1 span{color:var(--gold)}
 .heading p{font-size:12px;color:var(--muted);margin-top:7px}
 .refresh{padding:11px 17px;background:#e6bb5815;border:1px solid #e6bb5840;color:var(--gold);border-radius:9px;font-weight:800}
+.refresh:disabled{opacity:.5}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:25px}
 .stat{padding:21px;background:linear-gradient(145deg,#151e2b,#101620);border:1px solid var(--border);border-radius:16px}
 .stat small{color:var(--muted);font-size:10px;font-weight:800}
 .stat h2{font-size:27px;margin-top:14px}
-.gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}
+.gold{color:var(--gold)}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.blue{color:var(--blue)}
 .panel{background:linear-gradient(145deg,#131c29,#0e141e);border:1px solid var(--border);border-radius:17px;overflow:hidden}
-.panel-head{padding:21px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-.panel-head h3{font-size:14px}.panel-head p{font-size:10px;color:var(--muted);margin-top:5px}
+.panel-head{padding:21px;border-bottom:1px solid var(--border)}
+.panel-head h3{font-size:14px}
+.panel-head p{font-size:10px;color:var(--muted);margin-top:5px}
 .filters{padding:20px;display:flex;gap:12px;flex-wrap:wrap}
 .search,.select{height:46px;padding:0 14px;border-radius:10px;background:#090f18;border:1px solid var(--border);color:white;outline:none;font-size:12px}
-.search{flex:1;min-width:190px}.search:focus,.select:focus{border-color:var(--gold)}
+.search{flex:1;min-width:190px}
+.search:focus,.select:focus{border-color:var(--gold)}
 .tabs{display:flex;gap:8px;padding:0 20px 18px;overflow-x:auto}
 .tab{padding:10px 15px;border-radius:9px;background:#ffffff06;border:1px solid var(--border);color:var(--muted);font-size:10px;font-weight:800;white-space:nowrap}
 .tab.active{background:#e6bb5815;border-color:#e6bb5850;color:var(--gold)}
@@ -53,7 +60,8 @@ button{cursor:pointer}
 table{width:100%;border-collapse:collapse;min-width:1100px}
 th{padding:16px;text-align:left;font-size:9px;letter-spacing:1px;color:var(--muted);border-bottom:1px solid var(--border)}
 td{padding:16px;font-size:11px;border-bottom:1px solid #ffffff08;vertical-align:middle}
-.member{font-weight:800}.sub{color:var(--muted);font-size:10px;margin-top:5px;overflow-wrap:anywhere}
+.member{font-weight:800}
+.sub{color:var(--muted);font-size:10px;margin-top:5px;overflow-wrap:anywhere}
 .amount{color:var(--gold);font-weight:900}
 .badge{padding:6px 9px;border-radius:7px;font-size:9px;font-weight:800;display:inline-block}
 .pending{background:#e6bb5815;color:var(--gold)}
@@ -65,11 +73,11 @@ td{padding:16px;font-size:11px;border-bottom:1px solid #ffffff08;vertical-align:
 .approve{background:#56d59b12;border-color:#56d59b40;color:var(--green)}
 .reject{background:#ff707d12;border-color:#ff707d40;color:var(--red)}
 .actions{display:flex;gap:7px;flex-wrap:wrap}
-.empty{text-align:center;padding:40px;color:var(--muted)}
+.empty{text-align:center;padding:40px;color:var(--muted);line-height:1.7}
 .pagination{padding:17px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;gap:10px}
 .page-btn{padding:9px 13px;background:#e6bb5815;border:1px solid #e6bb5830;color:var(--gold);border-radius:8px}
 .page-btn:disabled{opacity:.35}
-.notice{display:none;padding:14px;margin-bottom:18px;border-radius:10px;font-size:12px;line-height:1.6}
+.notice{display:none;padding:14px;margin-bottom:18px;border-radius:10px;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 .notice.error{display:block;background:#ff707d12;border:1px solid #ff707d40;color:#ff9ba4}
 .notice.success{display:block;background:#56d59b12;border:1px solid #56d59b40;color:var(--green)}
 .notice.info{display:block;background:#70baff12;border:1px solid #70baff40;color:#9bcfff}
@@ -90,22 +98,26 @@ td{padding:16px;font-size:11px;border-bottom:1px solid #ffffff08;vertical-align:
 .modal-actions button{flex:1;padding:13px;border-radius:9px;font-weight:850;border:1px solid}
 .confirm-btn{background:#56d59b15;border-color:#56d59b50!important;color:var(--green)}
 .cancel-btn{background:#ffffff08;border-color:var(--border)!important;color:#b9c2ce}
+button:disabled{cursor:not-allowed;opacity:.5}
 @media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){
 .sidebar{position:relative;width:100%;height:auto;padding:13px;border-right:0;border-bottom:1px solid var(--border)}
 .logo{padding:8px 10px;border:0}
 .sidebar .menu-title,.sidebar .nav:not(.active),.sidebar-bottom{display:none}
 .sidebar .nav.active{display:inline-block;padding:10px;margin:5px 0}
-.main{margin-left:0}.topbar{height:65px;padding:0 15px}
-.content{padding:20px 13px}.heading h1{font-size:21px}
-.stats{gap:10px}.stat{padding:15px}.stat h2{font-size:23px}
+.main{margin-left:0}
+.topbar{height:65px;padding:0 15px}
+.content{padding:20px 13px}
+.heading h1{font-size:21px}
+.stats{gap:10px}
+.stat{padding:15px}
+.stat h2{font-size:23px}
 .panel-head{padding:16px}
 .filters{padding:14px}
 .search{min-width:100%}
 .pagination{font-size:10px}
 }
 </style>
-
 </head>
 
 <body>
@@ -131,6 +143,7 @@ td{padding:16px;font-size:11px;border-bottom:1px solid #ffffff08;vertical-align:
 </aside>
 
 <main class="main">
+
 <header class="topbar">
 <div>
 <h3>Withdrawal Management</h3>
@@ -159,21 +172,22 @@ td{padding:16px;font-size:11px;border-bottom:1px solid #ffffff08;vertical-align:
 </div>
 
 <div class="panel">
+
 <div class="panel-head">
-<div>
 <h3>Withdrawal Requests</h3>
 <p>Records loaded through secure admin RPC</p>
-</div>
 </div>
 
 <div class="filters">
 <input class="search" id="searchInput" placeholder="Search Member ID / UPI / Address / Request ID...">
+
 <select class="select" id="statusFilter">
 <option value="all">All Status</option>
 <option value="pending">Pending</option>
 <option value="approved">Approved</option>
 <option value="rejected">Rejected</option>
 </select>
+
 <select class="select" id="methodFilter">
 <option value="all">All Methods</option>
 <option value="UPI">UPI</option>
@@ -210,17 +224,16 @@ td{padding:16px;font-size:11px;border-bottom:1px solid #ffffff08;vertical-align:
 </div>
 
 <div class="pagination">
-<span id="pageInfo">Loading...</span>
+<span id="pageInfo">Initializing...</span>
 <div>
 <button class="page-btn" id="prevBtn" disabled>← PREVIOUS</button>
 <button class="page-btn" id="nextBtn" disabled>NEXT →</button>
 </div>
 </div>
+
 </div>
 </div>
 </main>
-
-<!-- DETAILS MODAL -->
 
 <div class="modal" id="detailsModal">
 <div class="modal-card">
@@ -232,8 +245,6 @@ td{padding:16px;font-size:11px;border-bottom:1px solid #ffffff08;vertical-align:
 </div>
 </div>
 
-<!-- ACTION MODAL -->
-
 <div class="modal" id="actionModal">
 <div class="modal-card">
 <div class="modal-head">
@@ -243,7 +254,6 @@ td{padding:16px;font-size:11px;border-bottom:1px solid #ffffff08;vertical-align:
 
 <div id="actionSummary"></div>
 <div id="actionFields"></div>
-
 <p class="modal-note" id="actionNote"></p>
 
 <div class="modal-actions">
@@ -254,6 +264,8 @@ td{padding:16px;font-size:11px;border-bottom:1px solid #ffffff08;vertical-align:
 </div>
 
 <script>
+"use strict";
+
 const DB=window.supabaseClient;
 const $=id=>document.getElementById(id);
 
@@ -268,15 +280,18 @@ const PAGE_SIZE=15;
 
 function escapeHTML(value){
 return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
 }[char]));
 }
 
 function showMessage(message,type="error"){
 $("notice").className="notice "+type;
-$("notice").textContent=message;
+$("notice").textContent=String(message);
 $("notice").style.display="block";
-window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function hideMessage(){
@@ -285,7 +300,7 @@ $("notice").style.display="none";
 
 function pick(item,keys,fallback="—"){
 for(const key of keys){
-if(item[key]!==undefined&&item[key]!==null&&item[key]!==""){
+if(item&&item[key]!==undefined&&item[key]!==null&&item[key]!==""){
 return item[key];
 }
 }
@@ -297,7 +312,13 @@ return String(pick(item,["status"],"pending")).toLowerCase();
 }
 
 function getMethod(item){
-return String(pick(item,["payout_method","payment_method","withdrawal_method","method","type"],"UNKNOWN")).toUpperCase();
+return String(pick(item,[
+"payout_method",
+"payment_method",
+"withdrawal_method",
+"method",
+"type"
+],"UNKNOWN")).toUpperCase();
 }
 
 function getNetwork(item){
@@ -309,7 +330,11 @@ return Number(pick(item,["usdt_amount"],0));
 }
 
 function getAmount(item){
-return Number(pick(item,["amount","requested_amount","withdrawal_amount"],0));
+return Number(pick(item,[
+"amount",
+"requested_amount",
+"withdrawal_amount"
+],0));
 }
 
 function getUserId(item){
@@ -317,7 +342,12 @@ return pick(item,["user_id"],"");
 }
 
 function getMember(item){
-const direct=pick(item,["member_id","official_member_id","bri_member_id"],"");
+const direct=pick(item,[
+"member_id",
+"official_member_id",
+"bri_member_id"
+],"");
+
 if(direct!=="")return direct;
 
 const uid=getUserId(item);
@@ -332,13 +362,18 @@ function getDetails(item){
 let details=item.payout_details;
 
 if(typeof details==="string"){
-try{details=JSON.parse(details)}catch(e){details={raw:details}}
+try{
+details=JSON.parse(details);
+}catch(e){
+details={raw:details};
+}
 }
 
 return details&&typeof details==="object"?details:{};
 }
 
 function getPayoutText(item){
+
 const method=getMethod(item);
 const d=getDetails(item);
 
@@ -375,14 +410,19 @@ return Number.isNaN(date.getTime())?"—":date.toLocaleString("en-IN");
 }
 
 function formatINR(value){
-return "₹"+Number(value||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+return "₹"+Number(value||0).toLocaleString("en-IN",{
+maximumFractionDigits:2
+});
 }
 
 async function verifyAdmin(){
 
-if(!DB?.auth)throw new Error("Supabase client not found. Check supabase.js.");
+if(!DB||!DB.auth){
+throw new Error("Supabase client not found. Check supabase.js and window.supabaseClient.");
+}
 
 const {data,error}=await DB.auth.getSession();
+
 if(error)throw error;
 
 if(!data.session){
@@ -395,7 +435,9 @@ const {data:roles,error:roleError}=await DB
 .select("role")
 .eq("user_id",data.session.user.id);
 
-if(roleError)throw new Error("Admin verification failed: "+roleError.message);
+if(roleError){
+throw new Error("Admin verification failed: "+roleError.message);
+}
 
 const valid=(roles||[]).some(row=>
 ["admin","main_admin","sub_admin","subadmin"].includes(
@@ -426,7 +468,9 @@ return;
 }
 
 (data||[]).forEach(row=>{
-if(row.user_id)memberMap[row.user_id]=row.member_id;
+if(row.user_id){
+memberMap[row.user_id]=row.member_id;
+}
 });
 }
 
@@ -435,20 +479,36 @@ async function loadWithdrawals(){
 $("withdrawalTable").innerHTML=
 '<tr><td colspan="8" class="empty">Loading withdrawal requests...</td></tr>';
 
+$("pageInfo").textContent="Loading records...";
+
+$("totalCount").textContent="...";
+$("pendingCount").textContent="...";
+$("approvedCount").textContent="...";
+$("rejectedCount").textContent="...";
+
 const {data,error}=await DB.rpc("brj_admin_get_withdrawals",{
 p_limit:500
 });
 
-if(error)throw error;
+if(error){
+throw new Error(
+"Withdrawal RPC failed: "+error.message+
+(error.code?" | Code: "+error.code:"")
+);
+}
 
 let rows=data;
 
 if(typeof rows==="string"){
-try{rows=JSON.parse(rows)}catch(e){rows=[]}
+try{
+rows=JSON.parse(rows);
+}catch(e){
+throw new Error("Withdrawal RPC returned invalid JSON.");
+}
 }
 
 if(!Array.isArray(rows)){
-throw new Error("Unexpected response from brj_admin_get_withdrawals.");
+throw new Error("Unexpected response from brj_admin_get_withdrawals. Expected an array.");
 }
 
 withdrawals=rows.sort((a,b)=>
@@ -458,11 +518,23 @@ new Date(getDate(b)||0)-new Date(getDate(a)||0)
 await loadMemberIds();
 
 $("totalCount").textContent=withdrawals.length;
-$("pendingCount").textContent=withdrawals.filter(x=>getStatus(x)==="pending").length;
-$("approvedCount").textContent=withdrawals.filter(x=>getStatus(x)==="approved").length;
-$("rejectedCount").textContent=withdrawals.filter(x=>getStatus(x)==="rejected").length;
+
+$("pendingCount").textContent=
+withdrawals.filter(x=>getStatus(x)==="pending").length;
+
+$("approvedCount").textContent=
+withdrawals.filter(x=>getStatus(x)==="approved").length;
+
+$("rejectedCount").textContent=
+withdrawals.filter(x=>getStatus(x)==="rejected").length;
 
 applyFilters();
+
+if(!withdrawals.length){
+showMessage("RPC connected successfully, but no withdrawal records were returned.","info");
+}else{
+hideMessage();
+}
 }
 
 function applyFilters(){
@@ -512,11 +584,12 @@ const method=getMethod(item);
 const badge=["pending","approved","rejected"].includes(status)?status:"pending";
 const isUSDT=method==="USDT";
 
-let amountHTML=isUSDT
-?`<div class="amount">${escapeHTML(getUSDT(item))} USDT</div><div class="sub">INR equivalent calculated at approval</div>`
+const amountHTML=isUSDT
+?`<div class="amount">${escapeHTML(getUSDT(item))} USDT</div>
+<div class="sub">${item.conversion_rate?escapeHTML(formatINR(getUSDT(item)*Number(item.conversion_rate))):"INR equivalent calculated at approval"}</div>`
 :`<div class="amount">${escapeHTML(formatINR(getAmount(item)))}</div>`;
 
-let methodHTML=isUSDT
+const methodHTML=isUSDT
 ?`<div class="network">USDT ${escapeHTML(getNetwork(item))}</div>`
 :`<div>${escapeHTML(method)}</div>`;
 
@@ -540,7 +613,11 @@ return `
 </td>
 <td>${amountHTML}</td>
 <td>${methodHTML}</td>
-<td><div style="max-width:190px;overflow-wrap:anywhere">${escapeHTML(getPayoutText(item))}</div></td>
+<td>
+<div style="max-width:190px;overflow-wrap:anywhere">
+${escapeHTML(getPayoutText(item))}
+</div>
+</td>
 <td>${escapeHTML(formatDate(getDate(item)))}</td>
 <td><span class="badge ${badge}">${escapeHTML(status.toUpperCase())}</span></td>
 <td><div class="actions">${actions}</div></td>
@@ -581,21 +658,25 @@ $("nextBtn").disabled=start+PAGE_SIZE>=filtered.length;
 
 function showDetails(item){
 
+const d=getDetails(item);
+
 const fields={
 "Request ID":item.id,
 "Official Member ID":getMember(item),
 "User ID":getUserId(item),
 "Withdrawal Method":getMethod(item),
 "Network":getNetwork(item)||"—",
-"INR Amount":getMethod(item)==="USDT"?"Calculated at approval":formatINR(getAmount(item)),
+"INR Amount":getMethod(item)==="USDT"?
+(item.conversion_rate?formatINR(getUSDT(item)*Number(item.conversion_rate)):"Calculated at approval"):
+formatINR(getAmount(item)),
 "USDT Amount":getMethod(item)==="USDT"?getUSDT(item):"—",
 "Conversion Rate":item.conversion_rate??"Not set",
-"Wallet Address":getDetails(item).wallet_address||"—",
-"Address Label":getDetails(item).address_label||"—",
-"UPI ID":getDetails(item).upi_id||"—",
-"Account Holder":getDetails(item).account_holder||"—",
-"Bank Account":getDetails(item).account_number||"—",
-"IFSC":getDetails(item).ifsc_code||"—",
+"Wallet Address":d.wallet_address||"—",
+"Address Label":d.address_label||"—",
+"UPI ID":d.upi_id||"—",
+"Account Holder":d.account_holder||"—",
+"Bank Account":d.account_number||"—",
+"IFSC":d.ifsc_code||"—",
 "Payout TX Hash":item.payout_tx_hash||"—",
 "Status":getStatus(item),
 "Admin Note":item.admin_note||"—",
@@ -625,7 +706,8 @@ currentAction={type:"approve",item};
 
 const isUSDT=getMethod(item)==="USDT";
 
-$("actionTitle").textContent=isUSDT?"Approve USDT Withdrawal":"Approve INR Withdrawal";
+$("actionTitle").textContent=
+isUSDT?"Approve USDT Withdrawal":"Approve INR Withdrawal";
 
 $("actionSummary").innerHTML=`
 <div class="detail"><span>Request ID</span><strong>${escapeHTML(item.id)}</strong></div>
@@ -640,9 +722,14 @@ if(isUSDT){
 $("actionFields").innerHTML=`
 <label class="form-label">Current USDT / INR Conversion Rate</label>
 <input class="form-input" id="conversionRate" type="number" min="0.0001" max="1000000" step="0.0001" placeholder="Example: 90">
+
 <label class="form-label">Blockchain Payout Transaction Hash (64 characters)</label>
-<input class="form-input" id="payoutHash" type="text" maxlength="64" placeholder="Enter payout TX hash">
-<div class="detail"><span>Estimated INR Deduction</span><strong id="estimatedINR" class="gold">Enter rate above</strong></div>
+<input class="form-input" id="payoutHash" type="text" maxlength="64" placeholder="Enter 64-character TX hash">
+
+<div class="detail">
+<span>Estimated INR Deduction</span>
+<strong id="estimatedINR" class="gold">Enter rate above</strong>
+</div>
 `;
 
 $("actionNote").textContent=
@@ -650,14 +737,15 @@ $("actionNote").textContent=
 
 $("confirmAction").textContent="APPROVE USDT";
 
-setTimeout(()=>{
 $("conversionRate").addEventListener("input",updateEstimate);
-},0);
 
 }else{
 
 $("actionFields").innerHTML=`
-<div class="detail"><span>INR Wallet Deduction</span><strong class="gold">${escapeHTML(formatINR(getAmount(item)))}</strong></div>
+<div class="detail">
+<span>INR Wallet Deduction</span>
+<strong class="gold">${escapeHTML(formatINR(getAmount(item)))}</strong>
+</div>
 `;
 
 $("actionNote").textContent=
@@ -679,8 +767,8 @@ $("estimatedINR").textContent="Enter valid rate";
 return;
 }
 
-const total=getUSDT(item)*rate;
-$("estimatedINR").textContent=formatINR(total);
+$("estimatedINR").textContent=
+formatINR(getUSDT(item)*rate);
 }
 
 function openReject(item){
@@ -704,14 +792,14 @@ $("actionSummary").innerHTML=`
 $("actionFields").innerHTML=`
 <label class="form-label">Rejection Reason</label>
 <textarea class="form-input" id="rejectReason" maxlength="500" rows="4" style="height:100px;padding:12px;resize:vertical" placeholder="Enter rejection reason"></textarea>
-
 `;
 
-$(“actionNote”).textContent=
-“Rejection does not deduct the member’s wallet balance.”;
+$("actionNote").textContent=
+"Rejection does not deduct the member's wallet balance.";
 
-$(“confirmAction”).textContent=“REJECT REQUEST”;
-$(“actionModal”).classList.add(“show”);
+$("confirmAction").textContent="REJECT REQUEST";
+
+$("actionModal").classList.add("show");
 }
 
 async function confirmCurrentAction(){
@@ -720,190 +808,243 @@ if(actionBusy||!currentAction)return;
 
 const {type,item}=currentAction;
 
-if(getStatus(item)!==“pending”){
+if(getStatus(item)!=="pending"){
 closeActionModal();
-showMessage(“This request is no longer pending. Refresh the page.”);
+showMessage("This request is no longer pending. Refresh the page.");
 return;
 }
 
 actionBusy=true;
-$(“confirmAction”).disabled=true;
-$(“confirmAction”).textContent=“PROCESSING…”;
+$("confirmAction").disabled=true;
+$("confirmAction").textContent="PROCESSING...";
 
 try{
 
 hideMessage();
 
-if(type===“approve”&&getMethod(item)===“USDT”){
+if(type==="approve"&&getMethod(item)==="USDT"){
 
-const rate=Number($(“conversionRate”).value);
-const hash=$(“payoutHash”).value.trim();
+const rate=Number($("conversionRate").value);
+const hash=$("payoutHash").value.trim();
 
 if(!Number.isFinite(rate)||rate<=0||rate>1000000){
-throw new Error(“Enter a valid USDT conversion rate.”);
+throw new Error("Enter a valid USDT conversion rate.");
 }
 
 if(!/^[a-fA-F0-9]{64}$/.test(hash)){
-throw new Error(“Enter a valid 64-character blockchain transaction hash.”);
+throw new Error("Enter a valid 64-character blockchain transaction hash.");
 }
 
 const confirmed=confirm(
-“Confirm USDT approval?\n\n”+
-“USDT: “+getUSDT(item)+”\n”+
-“Rate: ₹”+rate+”\n”+
-“INR deduction: “+formatINR(getUSDT(item)*rate)+”\n\n”+
-“Make sure the blockchain payout is verified.”
+"Confirm USDT approval?\n\n"+
+"USDT: "+getUSDT(item)+"\n"+
+"Rate: ₹"+rate+"\n"+
+"INR deduction: "+formatINR(getUSDT(item)*rate)+"\n\n"+
+"Make sure the blockchain payout is verified."
 );
 
 if(!confirmed)return;
 
-const {data,error}=await DB.rpc(“brj_admin_approve_usdt_withdrawal”,{
+const {data,error}=await DB.rpc(
+"brj_admin_approve_usdt_withdrawal",
+{
 p_withdrawal_id:item.id,
 p_conversion_rate:rate,
 p_payout_tx_hash:hash
-});
+}
+);
 
 if(error)throw error;
 
-if(data?.success===false)throw new Error(data.message||“USDT approval failed.”);
+if(data?.success===false){
+throw new Error(data.message||"USDT approval failed.");
+}
 
 closeActionModal();
 
 showMessage(
-“USDT withdrawal approved. INR deducted: “+
+"USDT withdrawal approved. INR deducted: "+
 formatINR(data?.inr_deducted??getUSDT(item)*rate),
-“success”
+"success"
 );
 
-}else if(type===“approve”){
+}else if(type==="approve"){
 
 const confirmed=confirm(
-“Approve INR withdrawal of “+formatINR(getAmount(item))+”?\n\n”+
-“Member wallet will be debited after successful approval.”
+"Approve INR withdrawal of "+formatINR(getAmount(item))+"?\n\n"+
+"Member wallet will be debited after successful approval."
 );
 
 if(!confirmed)return;
 
-const {data,error}=await DB.rpc(“brj_admin_approve_withdrawal”,{
+const {data,error}=await DB.rpc(
+"brj_admin_approve_withdrawal",
+{
 p_withdrawal_id:item.id
-});
+}
+);
 
 if(error)throw error;
 
-if(data?.success===false)throw new Error(data.message||“INR approval failed.”);
+if(data?.success===false){
+throw new Error(data.message||"INR approval failed.");
+}
 
 closeActionModal();
 
-showMessage(“INR withdrawal approved successfully. Wallet deduction: “+formatINR(data?.amount??getAmount(item)),“success”);
+showMessage(
+"INR withdrawal approved successfully. Wallet deduction: "+
+formatINR(data?.amount??getAmount(item)),
+"success"
+);
 
 }else{
 
-const reason=$(“rejectReason”).value.trim();
+const reason=$("rejectReason").value.trim();
 
 if(!reason){
-throw new Error(“Please enter a rejection reason.”);
+throw new Error("Please enter a rejection reason.");
 }
 
-if(!confirm(“Reject this withdrawal request?\n\nNo wallet deduction will take place.”))return;
+if(!confirm(
+"Reject this withdrawal request?\n\nNo wallet deduction will take place."
+))return;
 
-const {data,error}=await DB.rpc(“brj_admin_reject_withdrawal”,{
+const {data,error}=await DB.rpc(
+"brj_admin_reject_withdrawal",
+{
 p_withdrawal_id:item.id,
 p_reason:reason
-});
+}
+);
 
 if(error)throw error;
 
-if(data?.success===false)throw new Error(data.message||“Rejection failed.”);
+if(data?.success===false){
+throw new Error(data.message||"Rejection failed.");
+}
 
 closeActionModal();
 
-showMessage(“Withdrawal request rejected. Member wallet was not deducted.”,“success”);
+showMessage(
+"Withdrawal request rejected. Member wallet was not deducted.",
+"success"
+);
 }
 
 await loadWithdrawals();
 
 }catch(error){
 
-console.error(error);
-showMessage(error.message||“Withdrawal action failed.”);
+console.error("Withdrawal action error:",error);
+
+showMessage(error.message||"Withdrawal action failed.");
 
 }finally{
 
 actionBusy=false;
-$(“confirmAction”).disabled=false;
-$(“confirmAction”).textContent=
-currentAction?.type===“reject”?“REJECT REQUEST”:
-(getMethod(currentAction?.item||{})===“USDT”?“APPROVE USDT”:“APPROVE INR”);
+$("confirmAction").disabled=false;
+
+if(currentAction){
+$("confirmAction").textContent=
+currentAction.type==="reject"?"REJECT REQUEST":
+(getMethod(currentAction.item)==="USDT"?"APPROVE USDT":"APPROVE INR");
+}else{
+$("confirmAction").textContent="CONFIRM";
+}
 }
 }
 
 function closeActionModal(){
-$(“actionModal”).classList.remove(“show”);
+$("actionModal").classList.remove("show");
 currentAction=null;
 }
 
-$(“searchInput”).addEventListener(“input”,applyFilters);
-$(“methodFilter”).addEventListener(“change”,applyFilters);
+$("searchInput").addEventListener("input",applyFilters);
+$("methodFilter").addEventListener("change",applyFilters);
 
-$(“statusFilter”).addEventListener(“change”,()=>{
-document.querySelectorAll(”.tab”).forEach(x=>
-x.classList.toggle(“active”,x.dataset.status===$(“statusFilter”).value)
+$("statusFilter").addEventListener("change",()=>{
+
+document.querySelectorAll(".tab").forEach(button=>{
+button.classList.toggle(
+"active",
+button.dataset.status===$("statusFilter").value
 );
+});
+
 applyFilters();
 });
 
-document.querySelectorAll(”.tab”).forEach(button=>{
-button.addEventListener(“click”,()=>{
-$(“statusFilter”).value=button.dataset.status;
+document.querySelectorAll(".tab").forEach(button=>{
 
-document.querySelectorAll(”.tab”).forEach(x=>x.classList.remove(“active”));
-button.classList.add(“active”);
+button.addEventListener("click",()=>{
+
+$("statusFilter").value=button.dataset.status;
+
+document.querySelectorAll(".tab").forEach(x=>{
+x.classList.remove("active");
+});
+
+button.classList.add("active");
 
 applyFilters();
 });
 });
 
-$(“prevBtn”).addEventListener(“click”,()=>{
-if(page>0){page–;renderTable();}
+$("prevBtn").addEventListener("click",()=>{
+if(page>0){
+page--;
+renderTable();
+}
 });
 
-$(“nextBtn”).addEventListener(“click”,()=>{
-if((page+1)*PAGE_SIZE<filtered.length){page++;renderTable();}
+$("nextBtn").addEventListener("click",()=>{
+if((page+1)*PAGE_SIZE<filtered.length){
+page++;
+renderTable();
+}
 });
 
-$(“refreshBtn”).addEventListener(“click”,async()=>{
-$(“refreshBtn”).textContent=“LOADING…”;
-$(“refreshBtn”).disabled=true;
+$("refreshBtn").addEventListener("click",async()=>{
+
+$("refreshBtn").textContent="LOADING...";
+$("refreshBtn").disabled=true;
 
 try{
 hideMessage();
 await loadWithdrawals();
 }catch(error){
+console.error(error);
 showMessage(error.message);
+}finally{
+$("refreshBtn").textContent="↻ REFRESH";
+$("refreshBtn").disabled=false;
 }
-
-$(“refreshBtn”).textContent=“↻ REFRESH”;
-$(“refreshBtn”).disabled=false;
 });
 
-$(“closeDetails”).addEventListener(“click”,()=>
-$(“detailsModal”).classList.remove(“show”)
+$("closeDetails").addEventListener("click",()=>
+$("detailsModal").classList.remove("show")
 );
 
-$(“detailsModal”).addEventListener(“click”,event=>{
-if(event.target===$(“detailsModal”))$(“detailsModal”).classList.remove(“show”);
+$("detailsModal").addEventListener("click",event=>{
+if(event.target===$("detailsModal")){
+$("detailsModal").classList.remove("show");
+}
 });
 
-$(“closeAction”).addEventListener(“click”,closeActionModal);
-$(“cancelAction”).addEventListener(“click”,closeActionModal);
-$(“confirmAction”).addEventListener(“click”,confirmCurrentAction);
+$("closeAction").addEventListener("click",closeActionModal);
+$("cancelAction").addEventListener("click",closeActionModal);
+$("confirmAction").addEventListener("click",confirmCurrentAction);
 
-$(“actionModal”).addEventListener(“click”,event=>{
-if(event.target===$(“actionModal”)&&!actionBusy)closeActionModal();
+$("actionModal").addEventListener("click",event=>{
+if(event.target===$("actionModal")&&!actionBusy){
+closeActionModal();
+}
 });
 
-$(“logoutBtn”).addEventListener(“click”,async()=>{
-if(!confirm(“Logout from Admin Panel?”))return;
+$("logoutBtn").addEventListener("click",async()=>{
+
+if(!confirm("Logout from Admin Panel?"))return;
 
 const {error}=await DB.auth.signOut();
 
@@ -912,24 +1053,43 @@ showMessage(error.message);
 return;
 }
 
-location.replace(“admin-login.html”);
+location.replace("admin-login.html");
 });
 
 (async()=>{
+
 try{
+
+$("withdrawalTable").innerHTML=
+'<tr><td colspan="8" class="empty">Verifying admin access...</td></tr>';
+
 const verified=await verifyAdmin();
+
 if(!verified)return;
 
 await loadWithdrawals();
 
 }catch(error){
-console.error(error);
-showMessage(error.message||“Unable to load withdrawal records.”);
-$(“withdrawalTable”).innerHTML=
-‘<tr><td colspan="8" class="empty">Unable to load withdrawal records. Check admin permissions and RPC access.</td></tr>’;
-}
-})();
-</script>
 
+console.error("Withdrawal page initialization error:",error);
+
+showMessage(
+"Unable to load withdrawal records: "+(error.message||"Unknown error")
+);
+
+$("withdrawalTable").innerHTML=
+'<tr><td colspan="8" class="empty">Unable to load withdrawal records.<br>See the error message above.</td></tr>';
+
+$("totalCount").textContent="!";
+$("pendingCount").textContent="!";
+$("approvedCount").textContent="!";
+$("rejectedCount").textContent="!";
+
+$("pageInfo").textContent="Loading failed";
+}
+
+})();
+
+</script>
 </body>
 </html>
