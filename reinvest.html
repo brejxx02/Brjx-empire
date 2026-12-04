@@ -992,7 +992,7 @@ function clearMessage(){
  $("message").textContent="";
 }
 
-function getRequestKey(userId, packageId) {
+function const requestKey=getRequestKey(currentUser.id,p.id); {
   const storageKey = `brj_reinvest_${userId}_${packageId}`;
 
   let requestKey = sessionStorage.getItem(storageKey);
