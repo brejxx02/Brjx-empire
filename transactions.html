@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#080a10">
 
-<title>BRJ EMPIRE | Premium Transaction Center</title>
+<title>BRJ EMPIRE | Transaction Center</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
@@ -22,6 +22,7 @@
 --green:#36d399;
 --red:#ff647c;
 --blue:#829aff;
+--purple:#bd91ff;
 --border:rgba(255,255,255,.075);
 }
 
@@ -33,7 +34,9 @@ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
 }
 
 body{
-background:var(--bg);
+background:
+radial-gradient(circle at 50% -10%,rgba(230,187,88,.10),transparent 40%),
+var(--bg);
 color:var(--text);
 min-height:100vh;
 }
@@ -42,18 +45,18 @@ button,input{font:inherit}
 button{cursor:pointer}
 
 .app{
-max-width:1150px;
+max-width:1100px;
 margin:auto;
-padding:22px 18px 45px;
+padding:20px 16px 50px;
 }
 
 /* HEADER */
 
 .header{
 display:flex;
-justify-content:space-between;
 align-items:center;
-margin-bottom:32px;
+justify-content:space-between;
+margin-bottom:30px;
 }
 
 .brand{
@@ -70,18 +73,18 @@ display:grid;
 place-items:center;
 background:linear-gradient(135deg,#ffe29a,#b98729);
 color:#17120a;
-font-size:23px;
+font-size:24px;
 font-weight:1000;
-box-shadow:0 5px 25px rgba(230,187,88,.15);
+box-shadow:0 5px 25px rgba(230,187,88,.2);
 }
 
 .brand h2{
-font-size:17px;
+font-size:16px;
 letter-spacing:1px;
 }
 
 .brand p{
-font-size:10px;
+font-size:9px;
 color:var(--muted);
 letter-spacing:2px;
 margin-top:4px;
@@ -89,61 +92,70 @@ margin-top:4px;
 
 .header-actions{
 display:flex;
-gap:8px;
+gap:7px;
 }
 
-.action-btn{
+.btn{
+border:1px solid var(--border);
 background:var(--card2);
 color:var(--gold2);
-border:1px solid var(--border);
-padding:11px 14px;
-border-radius:12px;
-font-size:11px;
-font-weight:800;
+padding:11px 13px;
+border-radius:11px;
+font-size:10px;
+font-weight:850;
 }
 
-/* HEADING */
+/* HERO */
 
-.heading{
-margin-bottom:22px;
+.hero{
+margin-bottom:23px;
 }
 
-.heading h1{
-font-size:30px;
-letter-spacing:-1px;
-font-weight:900;
+.hero-label{
+font-size:10px;
+letter-spacing:3px;
+color:var(--gold);
+margin-bottom:10px;
 }
 
-.heading h1 span{color:var(--gold)}
+.hero h1{
+font-size:32px;
+font-weight:950;
+letter-spacing:-1.5px;
+}
 
-.heading p{
+.hero h1 span{
+color:var(--gold2);
+}
+
+.hero p{
 color:var(--muted);
-font-size:12px;
-margin-top:8px;
-line-height:1.6;
+font-size:11px;
+line-height:1.8;
+margin-top:9px;
 }
 
-/* MEMBER CARD */
+/* MEMBER */
 
-.member-card{
+.member{
 position:relative;
 overflow:hidden;
 background:
-radial-gradient(circle at 100% 0%,rgba(230,187,88,.19),transparent 42%),
-linear-gradient(120deg,#192333,#101722);
-border:1px solid rgba(230,187,88,.2);
+radial-gradient(circle at 100% 0%,rgba(230,187,88,.23),transparent 45%),
+linear-gradient(120deg,#192536,#101722);
+border:1px solid rgba(230,187,88,.25);
 padding:23px;
-border-radius:21px;
-margin-bottom:19px;
+border-radius:20px;
+margin-bottom:18px;
 display:flex;
 justify-content:space-between;
 align-items:center;
-gap:15px;
+gap:12px;
 }
 
 .member-label{
-font-size:10px;
-letter-spacing:1.8px;
+font-size:9px;
+letter-spacing:2px;
 color:var(--muted);
 margin-bottom:9px;
 }
@@ -152,23 +164,21 @@ margin-bottom:9px;
 font-size:25px;
 font-weight:950;
 color:var(--gold2);
-letter-spacing:1px;
 }
 
 .member-name{
-font-size:12px;
-color:#c1c9d6;
+font-size:11px;
+color:#b8c2d1;
 margin-top:6px;
 }
 
 .verified{
-background:rgba(54,211,153,.1);
+font-size:9px;
+font-weight:900;
 color:var(--green);
-border:1px solid rgba(54,211,153,.2);
+background:rgba(54,211,153,.1);
 padding:9px 12px;
 border-radius:30px;
-font-size:10px;
-font-weight:850;
 white-space:nowrap;
 }
 
@@ -177,33 +187,33 @@ white-space:nowrap;
 .summary{
 display:grid;
 grid-template-columns:repeat(4,1fr);
-gap:12px;
-margin-bottom:25px;
+gap:11px;
+margin-bottom:26px;
 }
 
 .stat{
 background:linear-gradient(145deg,#151e2b,#101621);
 border:1px solid var(--border);
-border-radius:17px;
 padding:17px;
+border-radius:16px;
 min-width:0;
 }
 
 .stat-icon{
-font-size:20px;
+font-size:19px;
 margin-bottom:12px;
 }
 
 .stat-label{
-font-size:10px;
-letter-spacing:.6px;
+font-size:9px;
+letter-spacing:.8px;
 color:var(--muted);
 margin-bottom:8px;
 }
 
 .stat-value{
-font-size:21px;
-font-weight:900;
+font-size:20px;
+font-weight:950;
 overflow-wrap:anywhere;
 }
 
@@ -214,19 +224,19 @@ overflow-wrap:anywhere;
 
 /* SECTION */
 
-.section-heading{
+.section-head{
 display:flex;
 justify-content:space-between;
 align-items:center;
-margin-bottom:15px;
+margin-bottom:14px;
 }
 
-.section-heading h2{
-font-size:18px;
-font-weight:850;
+.section-head h2{
+font-size:17px;
+font-weight:900;
 }
 
-.section-heading span{
+.section-head span{
 font-size:10px;
 color:var(--muted);
 }
@@ -245,13 +255,13 @@ scrollbar-width:none;
 
 .filter{
 flex-shrink:0;
+padding:10px 14px;
+border-radius:30px;
+border:1px solid var(--border);
 background:var(--card);
 color:#aab4c4;
-border:1px solid var(--border);
-padding:10px 15px;
-border-radius:30px;
-font-size:11px;
-font-weight:800;
+font-size:10px;
+font-weight:850;
 }
 
 .filter.active{
@@ -260,92 +270,110 @@ color:#17120a;
 border-color:transparent;
 }
 
-/* TOOLBAR */
+/* SEARCH */
 
 .toolbar{
 display:flex;
-gap:10px;
-margin:8px 0 18px;
+gap:9px;
+margin:9px 0 16px;
 }
 
 .search{
 flex:1;
+min-width:0;
+height:47px;
 display:flex;
 align-items:center;
 gap:10px;
-height:49px;
+padding:0 13px;
+border-radius:13px;
 background:var(--card);
 border:1px solid var(--border);
-padding:0 14px;
-border-radius:14px;
-min-width:0;
 }
 
 .search span{
-color:var(--gold);
 font-size:20px;
+color:var(--gold);
 }
 
 .search input{
-flex:1;
+width:100%;
 min-width:0;
 background:transparent;
 border:0;
 outline:0;
 color:white;
-font-size:12px;
+font-size:11px;
 }
 
-.search input::placeholder{color:#687487}
+.search input::placeholder{
+color:#687487;
+}
 
-.export-btn{
+.export{
+padding:0 15px;
+border:0;
+border-radius:12px;
 background:linear-gradient(135deg,#ffe29a,#bd8b34);
 color:#17120a;
-border:0;
-border-radius:13px;
-padding:0 16px;
-font-size:11px;
-font-weight:900;
-white-space:nowrap;
+font-size:10px;
+font-weight:950;
 }
 
 /* STATUS */
 
-.status-overview{
+.status-row{
 display:flex;
-gap:9px;
+gap:8px;
 flex-wrap:wrap;
 margin-bottom:17px;
 }
 
 .status-chip{
-background:#111722;
-border:1px solid var(--border);
-padding:8px 11px;
+padding:9px 11px;
 border-radius:10px;
-font-size:10px;
-color:#aab4c4;
+background:var(--card);
+border:1px solid var(--border);
+font-size:9px;
+color:var(--muted);
 }
 
-.status-chip b{color:var(--text)}
+.status-chip b{
+color:var(--text);
+}
+
+/* ERROR */
+
+.error{
+display:none;
+white-space:pre-line;
+padding:13px;
+margin-bottom:15px;
+border-radius:12px;
+background:rgba(255,100,124,.08);
+border:1px solid rgba(255,100,124,.2);
+color:#ff9bab;
+font-size:10px;
+line-height:1.8;
+}
 
 /* TRANSACTIONS */
 
-.transaction-list{
+.list{
 display:flex;
 flex-direction:column;
 gap:11px;
 }
 
-.transaction{
+.tx{
 background:linear-gradient(135deg,#151e2b,#101722);
 border:1px solid var(--border);
-border-radius:18px;
 padding:17px;
+border-radius:17px;
 transition:.2s;
 }
 
-.transaction:active{
+.tx:active{
 transform:scale(.99);
 }
 
@@ -353,101 +381,112 @@ transform:scale(.99);
 display:flex;
 justify-content:space-between;
 align-items:flex-start;
-gap:12px;
+gap:10px;
 }
 
 .tx-left{
 display:flex;
 align-items:center;
-gap:12px;
+gap:11px;
 min-width:0;
 }
 
 .tx-icon{
-width:45px;
-height:45px;
-border-radius:14px;
+width:44px;
+height:44px;
+flex-shrink:0;
+border-radius:13px;
 display:grid;
 place-items:center;
-font-size:20px;
-flex-shrink:0;
+font-size:19px;
 background:#202b3a;
 }
 
 .tx-icon.deposit,
-.tx-icon.credit,
-.tx-icon.roi{
-background:rgba(54,211,153,.11);
+.tx-icon.roi,
+.tx-icon.credit{
 color:var(--green);
+background:rgba(54,211,153,.11);
 }
 
 .tx-icon.withdrawal,
 .tx-icon.debit{
-background:rgba(255,100,124,.11);
 color:var(--red);
+background:rgba(255,100,124,.11);
 }
 
 .tx-icon.package{
-background:rgba(230,187,88,.12);
 color:var(--gold2);
+background:rgba(230,187,88,.12);
 }
 
 .tx-icon.p2p{
-background:rgba(117,143,255,.13);
 color:var(--blue);
+background:rgba(130,154,255,.12);
 }
 
-.tx-name{
-font-size:13px;
-font-weight:850;
+.tx-icon.usdt{
+color:var(--purple);
+background:rgba(189,145,255,.12);
+}
+
+.tx-title{
+font-size:12px;
+font-weight:900;
 margin-bottom:5px;
 }
 
 .tx-date{
-font-size:10px;
+font-size:9px;
 color:var(--muted);
 }
 
-.tx-amount{
-font-size:16px;
+.amount{
+font-size:15px;
 font-weight:950;
-white-space:nowrap;
 text-align:right;
+white-space:nowrap;
 }
 
-.tx-amount.plus{color:var(--green)}
-.tx-amount.minus{color:var(--red)}
-.tx-amount.neutral{color:var(--gold2)}
+.amount.plus{color:var(--green)}
+.amount.minus{color:var(--red)}
+.amount.neutral{color:var(--gold2)}
+
+.currency{
+font-size:9px;
+display:block;
+margin-top:4px;
+color:var(--muted);
+}
 
 .tx-bottom{
 display:flex;
 justify-content:space-between;
 align-items:center;
-gap:10px;
+gap:9px;
 border-top:1px solid var(--border);
-margin-top:14px;
 padding-top:12px;
+margin-top:13px;
 }
 
 .tx-id{
-font-size:10px;
+font-size:9px;
 color:var(--gold2);
 overflow-wrap:anywhere;
-line-height:1.6;
 }
 
-.tx-description{
-font-size:10px;
+.tx-desc{
+font-size:9px;
 color:var(--muted);
-margin-top:4px;
+margin-top:5px;
+overflow-wrap:anywhere;
 }
 
 .badge{
-font-size:9px;
-font-weight:900;
-padding:7px 10px;
+padding:7px 9px;
 border-radius:30px;
-text-transform:uppercase;
+font-size:8px;
+font-weight:950;
 white-space:nowrap;
 }
 
@@ -471,16 +510,16 @@ background:rgba(150,160,180,.12);
 color:#aab4c4;
 }
 
-.details-btn{
-margin-top:12px;
+.details{
 width:100%;
-padding:10px;
-border:1px solid rgba(230,187,88,.16);
-border-radius:11px;
-background:rgba(230,187,88,.045);
+margin-top:13px;
+padding:11px;
+background:rgba(230,187,88,.05);
+border:1px solid rgba(230,187,88,.17);
 color:var(--gold2);
-font-size:10px;
-font-weight:850;
+border-radius:10px;
+font-size:9px;
+font-weight:900;
 }
 
 /* EMPTY */
@@ -488,23 +527,23 @@ font-weight:850;
 .empty{
 text-align:center;
 padding:55px 20px;
+border-radius:18px;
 background:var(--card);
 border:1px solid var(--border);
-border-radius:18px;
 }
 
 .empty-icon{
 font-size:38px;
-margin-bottom:15px;
+margin-bottom:13px;
 }
 
 .empty h3{
-font-size:16px;
+font-size:15px;
 margin-bottom:8px;
 }
 
 .empty p{
-font-size:11px;
+font-size:10px;
 color:var(--muted);
 line-height:1.8;
 }
@@ -513,14 +552,14 @@ line-height:1.8;
 
 .loader{
 text-align:center;
-padding:55px 15px;
-color:var(--gold);
-font-size:12px;
+padding:55px 10px;
+color:var(--gold2);
+font-size:11px;
 }
 
 .spinner{
-width:34px;
-height:34px;
+width:33px;
+height:33px;
 border:3px solid #293344;
 border-top-color:var(--gold);
 border-radius:50%;
@@ -532,140 +571,111 @@ animation:spin .8s linear infinite;
 to{transform:rotate(360deg)}
 }
 
-/* ERROR */
-
-.error-box{
-display:none;
-white-space:pre-line;
-background:rgba(255,100,124,.08);
-border:1px solid rgba(255,100,124,.2);
-color:#ff9bab;
-padding:14px;
-border-radius:13px;
-font-size:11px;
-line-height:1.7;
-margin-bottom:15px;
-}
-
 /* MODAL */
 
 .modal{
 position:fixed;
 inset:0;
 z-index:1000;
-background:rgba(0,0,0,.82);
-backdrop-filter:blur(8px);
 display:none;
 align-items:center;
 justify-content:center;
-padding:15px;
+padding:14px;
+background:rgba(0,0,0,.85);
+backdrop-filter:blur(8px);
 }
 
 .modal.show{display:flex}
 
 .modal-box{
 width:100%;
-max-width:440px;
+max-width:430px;
 max-height:90vh;
 overflow-y:auto;
 background:#111722;
-border:1px solid rgba(230,187,88,.22);
-border-radius:22px;
-padding:22px;
+border:1px solid rgba(230,187,88,.25);
+border-radius:21px;
+padding:21px;
 }
 
-.modal-header{
+.modal-head{
 display:flex;
 justify-content:space-between;
 align-items:center;
-margin-bottom:22px;
+margin-bottom:20px;
 }
 
-.modal-header h3{
-font-size:17px;
+.modal-head h3{
 color:var(--gold2);
+font-size:16px;
 }
 
 .close{
-width:32px;
-height:32px;
+width:31px;
+height:31px;
 border:0;
-border-radius:10px;
+border-radius:9px;
 background:#202b3a;
 color:white;
-font-size:18px;
+font-size:19px;
 }
 
 .receipt-brand{
 text-align:center;
-padding:15px 0 22px;
+padding:15px 0 20px;
 border-bottom:1px dashed #344052;
 }
 
-.receipt-logo{
-width:48px;
-height:48px;
-margin:auto auto 10px;
-display:grid;
-place-items:center;
-border-radius:14px;
-background:linear-gradient(135deg,#ffe29a,#b98729);
-color:#17120a;
-font-size:22px;
-font-weight:1000;
+.receipt-brand .logo{
+margin:auto auto 11px;
 }
 
 .receipt-brand h2{
 font-size:16px;
-letter-spacing:1px;
+letter-spacing:2px;
 }
 
 .receipt-brand p{
 font-size:9px;
 color:var(--muted);
-margin-top:5px;
-letter-spacing:1px;
+margin-top:6px;
 }
 
 .receipt-amount{
 text-align:center;
-padding:24px 0;
+padding:23px 0;
 }
 
 .receipt-amount strong{
+font-size:28px;
 display:block;
-font-size:29px;
-font-weight:950;
 }
 
 .receipt-amount span{
+display:block;
 font-size:10px;
 color:var(--muted);
-display:block;
 margin-top:7px;
-}
-
-.receipt-details{
-border-top:1px solid var(--border);
-padding-top:10px;
 }
 
 .receipt-row{
 display:flex;
 justify-content:space-between;
 gap:12px;
-padding:11px 0;
+padding:12px 0;
 border-bottom:1px solid var(--border);
 font-size:10px;
 }
 
-.receipt-row span:first-child{color:var(--muted)}
+.receipt-row span:first-child{
+color:var(--muted);
+}
 
 .receipt-row span:last-child{
 text-align:right;
-overflow-wrap:anywhere;
 max-width:65%;
-font-weight:750;
+overflow-wrap:anywhere;
+font-weight:800;
 }
 
 .receipt-actions{
@@ -677,15 +687,15 @@ margin-top:18px;
 
 .receipt-actions button{
 padding:12px;
-border-radius:11px;
 border:1px solid var(--border);
+border-radius:10px;
 background:#202b3a;
 color:var(--gold2);
 font-size:10px;
-font-weight:850;
+font-weight:900;
 }
 
-.receipt-actions button.primary{
+.receipt-actions .primary{
 background:linear-gradient(135deg,#ffe29a,#bd8b34);
 color:#17120a;
 border:0;
@@ -696,9 +706,9 @@ border:0;
 .footer{
 text-align:center;
 padding:35px 10px 10px;
-color:#667286;
 font-size:9px;
-letter-spacing:1.2px;
+letter-spacing:1.5px;
+color:#667286;
 }
 
 .footer span{color:var(--gold)}
@@ -707,19 +717,19 @@ letter-spacing:1.2px;
 position:fixed;
 bottom:25px;
 left:50%;
-transform:translateX(-50%) translateY(100px);
+transform:translate(-50%,100px);
+padding:12px 18px;
 background:#1b2937;
-border:1px solid rgba(230,187,88,.25);
-padding:12px 19px;
+border:1px solid rgba(230,187,88,.3);
 border-radius:12px;
-font-size:11px;
+font-size:10px;
 color:var(--gold2);
 z-index:2000;
 transition:.3s;
 }
 
 .toast.show{
-transform:translateX(-50%) translateY(0);
+transform:translate(-50%,0);
 }
 
 @media(max-width:750px){
@@ -727,16 +737,15 @@ transform:translateX(-50%) translateY(0);
 }
 
 @media(max-width:500px){
-.app{padding:16px 12px 35px}
-.heading h1{font-size:26px}
-.member-card{padding:17px}
+.app{padding:15px 12px 35px}
+.hero h1{font-size:27px}
+.member{padding:17px}
 .member-id{font-size:21px}
 .stat{padding:14px 12px}
 .stat-value{font-size:18px}
-.toolbar{gap:7px}
-.export-btn{padding:0 11px;font-size:10px}
-.tx-amount{font-size:14px}
-.header-actions button{padding:10px}
+.tx{padding:14px}
+.amount{font-size:13px}
+.header-actions .btn{padding:10px 9px}
 }
 
 </style>
@@ -752,23 +761,24 @@ transform:translateX(-50%) translateY(0);
 <div class="logo">B</div>
 <div>
 <h2>BRJ EMPIRE</h2>
-<p>MEMBER PORTAL</p>
+<p>PREMIUM MEMBER PORTAL</p>
 </div>
 </div>
 
 <div class="header-actions">
-<button class="action-btn" onclick="refreshHistory()">↻ Refresh</button>
-<button class="action-btn" onclick="goBack()">← Back</button>
+<button class="btn" onclick="refreshHistory()">↻</button>
+<button class="btn" onclick="goBack()">← Back</button>
 </div>
 
 </header>
 
-<section class="heading">
+<section class="hero">
+<div class="hero-label">◆ FINANCIAL MANAGEMENT</div>
 <h1>Transaction <span>Center</span></h1>
-<p>Your financial activity, transaction records and package history.</p>
+<p>Complete financial history, deposits, withdrawals, rewards and wallet activities.</p>
 </section>
 
-<section class="member-card">
+<section class="member">
 
 <div>
 <div class="member-label">OFFICIAL MEMBER ID</div>
@@ -789,35 +799,37 @@ transform:translateX(-50%) translateY(0);
 </div>
 
 <div class="stat">
-<div class="stat-icon">↗️</div>
+<div class="stat-icon">↗</div>
 <div class="stat-label">TOTAL CREDIT</div>
 <div class="stat-value green" id="totalCredit">₹0</div>
 </div>
 
 <div class="stat">
-<div class="stat-icon">↘️</div>
+<div class="stat-icon">↘</div>
 <div class="stat-label">TOTAL DEBIT</div>
 <div class="stat-value red" id="totalDebit">₹0</div>
 </div>
 
 <div class="stat">
 <div class="stat-icon">◷</div>
-<div class="stat-label">PENDING RECORDS</div>
+<div class="stat-label">PENDING</div>
 <div class="stat-value gold" id="pendingRecords">0</div>
 </div>
 
 </section>
 
-<div class="section-heading">
-<h2>Activity History</h2>
-<span id="resultCount">0 records</span>
+<div class="section-head">
+<h2>Financial Activity</h2>
+<span id="resultCount">0 Records</span>
 </div>
 
 <div class="filters" id="filters">
 
 <button class="filter active" data-filter="all">All</button>
-<button class="filter" data-filter="deposit">Deposits</button>
-<button class="filter" data-filter="withdrawal">Withdrawals</button>
+<button class="filter" data-filter="deposit">INR Deposit</button>
+<button class="filter" data-filter="withdrawal">INR Withdraw</button>
+<button class="filter" data-filter="usdt-deposit">USDT Deposit</button>
+<button class="filter" data-filter="usdt-withdrawal">USDT Withdraw</button>
 <button class="filter" data-filter="p2p">P2P</button>
 <button class="filter" data-filter="roi">ROI</button>
 <button class="filter" data-filter="package">Packages</button>
@@ -831,46 +843,41 @@ transform:translateX(-50%) translateY(0);
 <div class="search">
 <span>⌕</span>
 <input type="search" id="searchInput"
-placeholder="Search Transaction ID, amount...">
+placeholder="Search ID, amount, reference...">
 </div>
 
-<button class="export-btn" onclick="exportCSV()">
-↓ EXPORT
-</button>
+<button class="export" onclick="exportCSV()">↓ EXPORT</button>
 
 </div>
 
-<div class="status-overview">
+<div class="status-row">
 <div class="status-chip">Success: <b id="successCount">0</b></div>
 <div class="status-chip">Pending: <b id="pendingCount">0</b></div>
 <div class="status-chip">Failed: <b id="failedCount">0</b></div>
 </div>
 
-<div class="error-box" id="errorBox"></div>
+<div class="error" id="errorBox"></div>
 
-<div class="transaction-list" id="transactionList">
+<div class="list" id="transactionList">
 
 <div class="loader">
 <div class="spinner"></div>
-Loading financial records...
+Loading transactions...
 </div>
 
 </div>
 
 <footer class="footer">
-BRJ EMPIRE <span>◆</span> PREMIUM FINANCIAL HISTORY
+BRJ EMPIRE <span>◆</span> PREMIUM TRANSACTION CENTER
 </footer>
 
 </div>
-
-
-<!-- RECEIPT MODAL -->
 
 <div class="modal" id="receiptModal">
 
 <div class="modal-box">
 
-<div class="modal-header">
+<div class="modal-head">
 <h3>Transaction Receipt</h3>
 <button class="close" onclick="closeReceipt()">×</button>
 </div>
@@ -883,13 +890,12 @@ BRJ EMPIRE <span>◆</span> PREMIUM FINANCIAL HISTORY
 
 <div class="toast" id="toast"></div>
 
-
 <script>
 
-/* ==========================================
-   BRJ EMPIRE TRANSACTION CENTER V2
-   READ ONLY - NO WALLET MODIFICATION
-========================================== */
+/* =====================================
+BRJ EMPIRE TRANSACTION CENTER V3
+READ ONLY
+===================================== */
 
 const db=window.brjSupabase||window.supabaseClient;
 
@@ -902,39 +908,29 @@ let selectedTransaction=null;
 const $=id=>document.getElementById(id);
 
 
-/* ==========================================
-   HELPERS
-========================================== */
+/* HELPERS */
 
-function money(value){
-
-return "₹"+Number(value||0).toLocaleString("en-IN",{
+function money(v){
+return "₹"+Number(v||0).toLocaleString("en-IN",{
 minimumFractionDigits:2,
 maximumFractionDigits:2
 });
-
 }
 
-function safe(value){
-
-return String(value??"").replace(/[&<>"']/g,c=>({
+function safe(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
 "&":"&amp;",
 "<":"&lt;",
 ">":"&gt;",
 '"':"&quot;",
 "'":"&#039;"
 })[c]);
-
 }
 
-function dateFormat(value){
-
-if(!value)return "Date unavailable";
-
-const d=new Date(value);
-
+function dateFormat(v){
+if(!v)return "Date unavailable";
+const d=new Date(v);
 if(isNaN(d.getTime()))return "Date unavailable";
-
 return d.toLocaleString("en-IN",{
 day:"2-digit",
 month:"short",
@@ -942,41 +938,32 @@ year:"numeric",
 hour:"2-digit",
 minute:"2-digit"
 });
-
 }
 
+function stableId(type,id){
 
-/*
- Stable ID:
- Uses original database record ID.
- Does not change on page refresh.
- Full UUID is retained to avoid short-ID collisions.
-*/
-
-function uniqueId(type,id){
-
-const prefix={
+const prefixes={
 deposit:"DEP",
 withdrawal:"WDR",
+"usdt-deposit":"USD",
+"usdt-withdrawal":"USW",
 p2p:"P2P",
-package:"ACT",
 roi:"ROI",
+package:"ACT",
 credit:"CR",
 debit:"DR",
 generic:"TXN"
-}[type]||"TXN";
+};
 
 const raw=String(id||"")
 .replace(/-/g,"")
 .replace(/[^a-zA-Z0-9]/g,"")
 .toUpperCase();
 
-return "BRJ-"+prefix+"-"+raw;
-
+return "BRJ-"+(prefixes[type]||"TXN")+"-"+raw;
 }
 
-
-function badgeClass(status){
+function statusClass(status){
 
 const s=String(status||"").toLowerCase();
 
@@ -993,92 +980,63 @@ if([
 ].includes(s))return "failed";
 
 return "neutral";
-
 }
 
-
-function normalizedStatus(status){
-
-return String(status||"recorded").toUpperCase();
-
+function toast(message){
+const t=$("toast");
+t.textContent=message;
+t.classList.add("show");
+setTimeout(()=>t.classList.remove("show"),2300);
 }
-
-
-function showToast(message){
-
-const toast=$("toast");
-
-toast.textContent=message;
-toast.classList.add("show");
-
-setTimeout(()=>{
-toast.classList.remove("show");
-},2300);
-
-}
-
 
 function showError(message){
-
-const box=$("errorBox");
-
-box.style.display="block";
-box.textContent=message;
-
+$("errorBox").style.display="block";
+$("errorBox").textContent=message;
 }
-
 
 function hideError(){
-
 $("errorBox").style.display="none";
 $("errorBox").textContent="";
-
 }
-
 
 function goBack(){
-
 if(history.length>1)history.back();
 else location.href="dashboard.html";
-
 }
 
+
+/* DUPLICATE PROTECTION */
 
 function addTransaction(t){
 
 if(!t.sourceId)return;
 
-/* Prevent duplicate source records */
-
-const duplicate=allTransactions.some(x=>
+const exists=allTransactions.some(x=>
 x.source===t.source &&
 String(x.sourceId)===String(t.sourceId)
 );
 
-if(!duplicate)allTransactions.push(t);
+if(exists)return;
+
+allTransactions.push(t);
 
 }
 
 
-/* ==========================================
-   AUTHENTICATION
-========================================== */
+/* AUTH */
 
 async function checkLogin(){
 
-if(!db){
-throw new Error("Supabase client initialize nahi hua. Check supabase.js.");
-}
+if(!db)
+throw new Error("Supabase client not found. Check supabase.js.");
 
 const {data,error}=await db.auth.getUser();
 
 if(error)throw error;
 
 if(!data.user){
-
 location.href="index.html";
 return false;
-
 }
 
 currentUser=data.user;
@@ -1088,9 +1046,7 @@ return true;
 }
 
 
-/* ==========================================
-   OFFICIAL MEMBER
-========================================== */
+/* MEMBER */
 
 async function loadMember(){
 
@@ -1102,42 +1058,28 @@ const {data,error}=await db
 
 if(error)throw error;
 
-if(!data){
-throw new Error("Official Member ID assigned nahi hai.");
-}
+if(!data)
+throw new Error("Official Member ID not assigned.");
 
 officialMemberId=data.member_id;
 
 $("memberId").textContent=officialMemberId;
-
 $("accountStatus").textContent="● VERIFIED";
 
-/* Optional profile name */
-
-try{
-
-const {data:profile}=await db
+const {data:profile,error:profileError}=await db
 .from("profiles")
 .select("full_name")
 .eq("user_id",currentUser.id)
 .maybeSingle();
 
-if(profile?.full_name){
+if(!profileError&&profile?.full_name){
 $("memberName").textContent=profile.full_name;
 }
 
-}catch(e){
-
-console.warn("Profile name unavailable",e);
-
-}
-
 }
 
 
-/* ==========================================
-   SAFE USER DATA READ
-========================================== */
+/* UNIVERSAL MEMBER QUERY */
 
 async function getRows(table){
 
@@ -1154,85 +1096,150 @@ return data||[];
 }
 
 
-/* ==========================================
-   DEPOSITS AND PACKAGES
-========================================== */
+/* =====================================
+INR + USDT DEPOSITS
+===================================== */
 
-async function loadDepositsAndPackages(){
+async function loadDeposits(){
 
-const [deposits,packages]=await Promise.all([
+const rows=await getRows("deposit_requests");
 
-getRows("payment_requests"),
-getRows("member_package_purchases")
+rows.forEach(row=>{
 
-]);
+const isUSDT=
+String(row.payment_method||"").toUpperCase()==="USDT";
 
-const linkedDepositIds=new Set(
-packages
-.map(p=>p.payment_request_id)
-.filter(Boolean)
-.map(String)
-);
-
-
-/* PACKAGE ACTIVATION HISTORY */
-
-packages.forEach(p=>{
-
-const id=p.id;
+const type=isUSDT?"usdt-deposit":"deposit";
 
 addTransaction({
 
-source:"package",
-sourceId:id,
+source:"deposit_requests",
+sourceId:row.id,
+type,
 
-type:"package",
+title:isUSDT?"USDT Deposit":"INR Deposit",
 
-title:(p.package_name||"Package")+" Activation",
+amount:isUSDT?
+row.usdt_amount:
+row.amount,
 
-amount:p.purchase_amount,
+currency:isUSDT?"USDT":"INR",
 
-status:p.purchase_status,
+status:row.status,
 
-reference:p.payment_request_id,
+reference:row.utr_number||row.id,
 
-date:p.activated_at||p.created_at,
+date:row.created_at,
 
-description:"Package: "+(p.package_name||"Package"),
+description:isUSDT?
+"Network: "+(row.network||"TRC20")+
+" | Rate: "+(row.conversion_rate||"Pending"):
+"Method: "+(row.payment_method||"INR"),
 
 direction:"neutral",
 
-activationId:uniqueId("package",id)
+details:{
+INRAmount:row.amount,
+USDTAmount:row.usdt_amount,
+Network:row.network,
+Rate:row.conversion_rate,
+UTR:row.utr_number,
+AdminNote:row.admin_note,
+ReviewedAt:row.reviewed_at
+}
 
 });
 
 });
 
+}
 
-/* UNLINKED DEPOSIT REQUESTS */
 
-deposits.forEach(d=>{
+/* =====================================
+PACKAGE PAYMENT + ACTIVATION
+===================================== */
 
-if(linkedDepositIds.has(String(d.id)))return;
+async function loadPackages(){
+
+const [purchases,payments]=await Promise.all([
+
+getRows("member_package_purchases"),
+
+getRows("payment_requests")
+
+]);
+
+const linked=new Set(
+purchases
+.map(x=>String(x.payment_request_id||""))
+.filter(Boolean)
+);
+
+purchases.forEach(row=>{
 
 addTransaction({
 
-source:"deposit",
-sourceId:d.id,
+source:"member_package_purchases",
+sourceId:row.id,
 
-type:"deposit",
+type:"package",
 
-title:"Deposit Request",
+title:(row.package_name||"Package")+" Activation",
 
-amount:d.amount,
+amount:row.purchase_amount,
 
-status:d.status,
+currency:"INR",
 
-reference:d.utr_number||d.id,
+status:row.purchase_status,
 
-date:d.created_at,
+reference:row.payment_request_id||row.id,
 
-description:"Deposit payment request",
+date:row.activated_at||row.created_at,
+
+description:
+"Package: "+(row.package_name||"Package"),
+
+direction:"neutral",
+
+details:{
+Package:row.package_name,
+PurchaseAmount:row.purchase_amount,
+ActivationDate:row.activated_at,
+ExpiryDate:row.expires_at,
+CompletionDate:row.completed_at
+}
+
+});
+
+});
+
+
+/* Only unlinked package payment requests */
+
+payments.forEach(row=>{
+
+if(linked.has(String(row.id)))return;
+
+addTransaction({
+
+source:"payment_requests",
+sourceId:row.id,
+
+type:"package",
+
+title:"Package Payment Request",
+
+amount:row.amount,
+
+currency:"INR",
+
+status:row.status,
+
+reference:row.utr_number||row.id,
+
+date:row.created_at,
+
+description:"Package: "+(row.package_name||"Package"),
 
 direction:"neutral"
 
@@ -1243,51 +1250,9 @@ direction:"neutral"
 }
 
 
-/* ==========================================
-   WALLET LEDGER
-========================================== */
-
-async function loadWallet(){
-
-const rows=await getRows("wallet_ledger");
-
-rows.forEach(row=>{
-
-const entry=String(row.entry_type||"").toLowerCase();
-
-const isCredit=entry==="credit";
-
-addTransaction({
-
-source:"wallet_ledger",
-sourceId:row.id,
-
-type:isCredit?"credit":"debit",
-
-title:isCredit?"Wallet Credit":"Wallet Debit",
-
-amount:row.amount,
-
-status:"COMPLETED",
-
-reference:row.adjustment_id||row.transfer_id||row.id,
-
-date:row.created_at,
-
-description:row.description||"Wallet ledger entry",
-
-direction:isCredit?"plus":"minus"
-
-});
-
-});
-
-}
-
-
-/* ==========================================
-   WITHDRAWALS
-========================================== */
+/* =====================================
+WITHDRAWALS INR + USDT
+===================================== */
 
 async function loadWithdrawals(){
 
@@ -1295,26 +1260,51 @@ const rows=await getRows("withdrawal_requests");
 
 rows.forEach(row=>{
 
+const isUSDT=
+String(row.payout_method||"").toUpperCase()==="USDT";
+
+const type=isUSDT?"usdt-withdrawal":"withdrawal";
+
 addTransaction({
 
-source:"withdrawal",
+source:"withdrawal_requests",
 sourceId:row.id,
 
-type:"withdrawal",
+type,
 
-title:"Withdrawal Request",
+title:isUSDT?
+"USDT Withdrawal":
+"INR Withdrawal",
 
-amount:row.amount,
+amount:isUSDT?
+row.usdt_amount:
+row.amount,
+
+currency:isUSDT?"USDT":"INR",
 
 status:row.status,
 
-reference:row.id,
+reference:row.payout_tx_hash||row.id,
 
 date:row.created_at,
 
-description:row.payout_method||"Withdrawal request",
+description:isUSDT?
+"Network: "+(row.network||"TRC20"):
+"Method: "+(row.payout_method||"INR"),
 
-direction:"minus"
+direction:"neutral",
+
+details:{
+INRAmount:row.amount,
+USDTAmount:row.usdt_amount,
+Network:row.network,
+ConversionRate:row.conversion_rate,
+PayoutMethod:row.payout_method,
+PayoutDetails:row.payout_details,
+PayoutTransactionHash:row.payout_tx_hash,
+AdminNote:row.admin_note,
+ReviewedAt:row.reviewed_at
+}
 
 });
 
@@ -1323,9 +1313,9 @@ direction:"minus"
 }
 
 
-/* ==========================================
-   P2P HISTORY
-========================================== */
+/* =====================================
+P2P
+===================================== */
 
 async function loadP2P(){
 
@@ -1342,18 +1332,23 @@ if(error)throw error;
 
 (data||[]).forEach(row=>{
 
-const sent=String(row.sender_user_id)===String(currentUser.id);
+const sent=
+String(row.sender_user_id)===String(currentUser.id);
 
 addTransaction({
 
-source:"p2p",
+source:"brj_p2p_transfers",
 sourceId:row.id,
 
 type:"p2p",
 
-title:sent?"P2P Transfer Sent":"P2P Transfer Received",
+title:sent?
+"P2P Transfer Sent":
+"P2P Transfer Received",
 
 amount:row.amount,
+
+currency:"INR",
 
 status:row.status,
 
@@ -1361,11 +1356,16 @@ reference:row.id,
 
 date:row.created_at,
 
-description:sent
-?"To Member #"+row.receiver_member_id
-:"From Member #"+row.sender_member_id,
+description:sent?
+"To Member #"+row.receiver_member_id:
+"From Member #"+row.sender_member_id,
 
-direction:sent?"minus":"plus"
+direction:sent?"minus":"plus",
+
+details:{
+SenderMember:row.sender_member_id,
+ReceiverMember:row.receiver_member_id
+}
 
 });
 
@@ -1374,9 +1374,9 @@ direction:sent?"minus":"plus"
 }
 
 
-/* ==========================================
-   ROI HISTORY
-========================================== */
+/* =====================================
+ROI
+===================================== */
 
 async function loadROI(){
 
@@ -1386,14 +1386,16 @@ rows.forEach(row=>{
 
 addTransaction({
 
-source:"roi",
+source:"brj_roi_claims",
 sourceId:row.id,
 
 type:"roi",
 
-title:"ROI Reward",
+title:"Daily ROI Reward",
 
 amount:row.amount,
+
+currency:"INR",
 
 status:"CLAIMED",
 
@@ -1401,9 +1403,17 @@ reference:row.purchase_id||row.id,
 
 date:row.created_at,
 
-description:"Package ROI reward",
+description:
+"Package ROI | Claim Date: "+
+(row.claim_date||"N/A"),
 
-direction:"plus"
+direction:"plus",
+
+details:{
+PurchaseID:row.purchase_id,
+ClaimDate:row.claim_date,
+WalletBalanceAfter:row.wallet_balance_after
+}
 
 });
 
@@ -1412,11 +1422,184 @@ direction:"plus"
 }
 
 
-/* ==========================================
-   GENERIC TRANSACTIONS
-========================================== */
+/* =====================================
+WALLET LEDGER
+IMPORTANT:
+ROI MIRROR SUPPRESSION
+===================================== */
 
-async function loadGenericTransactions(){
+function isDuplicateROI(row){
+
+const desc=String(row.description||"").toLowerCase();
+
+if(
+desc.includes("roi")||
+desc.includes("return on investment")
+){
+return true;
+}
+
+const ledgerDate=new Date(row.created_at).getTime();
+
+if(!Number.isFinite(ledgerDate))return false;
+
+const amount=Number(row.amount||0);
+
+return allTransactions.some(t=>{
+
+if(t.type!=="roi")return false;
+
+const roiDate=new Date(t.date).getTime();
+
+if(!Number.isFinite(roiDate))return false;
+
+return (
+Number(t.amount)===amount &&
+Math.abs(ledgerDate-roiDate)<=120000
+);
+
+});
+
+}
+
+
+async function loadWallet(){
+
+const rows=await getRows("wallet_ledger");
+
+rows.forEach(row=>{
+
+const entry=
+String(row.entry_type||"").toLowerCase();
+
+const isCredit=entry==="credit";
+
+const type=isCredit?"credit":"debit";
+
+/*
+ROI already displayed from brj_roi_claims.
+Do not show its matching wallet ledger entry again.
+*/
+
+if(isDuplicateROI(row))return;
+
+
+/*
+Skip ledger mirrors of already loaded
+deposit, withdrawal, P2P and package events
+when a source reference is available.
+*/
+
+const refs=[
+row.transfer_id,
+row.adjustment_id
+].filter(Boolean).map(String);
+
+const linked=allTransactions.some(t=>
+refs.includes(String(t.sourceId)) ||
+refs.includes(String(t.reference||""))
+);
+
+if(linked)return;
+
+
+addTransaction({
+
+source:"wallet_ledger",
+sourceId:row.id,
+
+type,
+
+title:isCredit?
+"Wallet Credit":
+"Wallet Debit",
+
+amount:row.amount,
+
+currency:"INR",
+
+status:"COMPLETED",
+
+reference:
+row.adjustment_id||
+row.transfer_id||
+row.id,
+
+date:row.created_at,
+
+description:row.description||"Wallet Entry",
+
+direction:isCredit?"plus":"minus",
+
+details:{
+BalanceBefore:row.balance_before,
+BalanceAfter:row.balance_after,
+WalletID:row.wallet_id
+}
+
+});
+
+});
+
+}
+
+
+/* =====================================
+ADMIN ADJUSTMENTS
+===================================== */
+
+async function loadAdjustments(){
+
+const rows=await getRows("admin_wallet_adjustments");
+
+rows.forEach(row=>{
+
+const credit=
+String(row.adjustment_type||"").toLowerCase()==="credit";
+
+addTransaction({
+
+source:"admin_wallet_adjustments",
+sourceId:row.id,
+
+type:credit?"credit":"debit",
+
+title:credit?
+"Admin Wallet Credit":
+"Admin Wallet Debit",
+
+amount:row.amount,
+
+currency:"INR",
+
+status:"COMPLETED",
+
+reference:row.request_id||row.id,
+
+date:row.created_at,
+
+description:row.reason||"Admin Adjustment",
+
+direction:credit?"plus":"minus",
+
+details:{
+BalanceBefore:row.balance_before,
+BalanceAfter:row.balance_after,
+AdminID:row.admin_user_id
+}
+
+});
+
+});
+
+}
+
+
+/* =====================================
+GENERIC TRANSACTIONS
+===================================== */
+
+async function loadGeneric(){
 
 const rows=await getRows("transactions");
 
@@ -1424,37 +1607,39 @@ rows.forEach(row=>{
 
 const ref=String(row.reference_number||"");
 
-const duplicate=allTransactions.some(t=>{
-
-return String(t.sourceId)===ref ||
-String(t.reference||"")===ref;
-
-});
+const duplicate=allTransactions.some(t=>
+String(t.sourceId)===ref||
+String(t.reference||"")===ref
+);
 
 if(duplicate)return;
 
-const type=String(row.transaction_type||"").toLowerCase();
+const transactionType=
+String(row.transaction_type||"").toLowerCase();
 
 let direction="neutral";
 
 if([
 "credit","deposit","roi","received"
-].includes(type))direction="plus";
+].includes(transactionType))direction="plus";
 
 if([
 "debit","withdrawal","sent"
-].includes(type))direction="minus";
+].includes(transactionType))direction="minus";
 
 addTransaction({
 
-source:"generic",
+source:"transactions",
 sourceId:row.id,
 
-type:"generic",
+type:direction==="plus"?"credit":
+direction==="minus"?"debit":"generic",
 
 title:row.transaction_type||"Transaction",
 
 amount:row.amount,
+
+currency:"INR",
 
 status:row.status,
 
@@ -1464,7 +1649,7 @@ date:row.created_at,
 
 description:row.description||row.payment_method||"Transaction",
 
-direction:direction
+direction
 
 });
 
@@ -1473,63 +1658,51 @@ direction:direction
 }
 
 
-/* ==========================================
-   SUMMARY
-========================================== */
+/* =====================================
+SUMMARY
+===================================== */
 
 function renderSummary(){
-
-/*
- Credit/debit totals use wallet_ledger only.
- Other transaction sources may represent
- the same financial event and are not added
- again to avoid double counting.
-*/
 
 const ledger=allTransactions.filter(t=>
 t.source==="wallet_ledger"
 );
 
 const credits=ledger
-.filter(t=>t.type==="credit")
+.filter(t=>t.direction==="plus")
 .reduce((s,t)=>s+Number(t.amount||0),0);
 
 const debits=ledger
-.filter(t=>t.type==="debit")
+.filter(t=>t.direction==="minus")
 .reduce((s,t)=>s+Number(t.amount||0),0);
 
 const pending=allTransactions.filter(t=>
-badgeClass(t.status)==="pending"
+statusClass(t.status)==="pending"
 ).length;
 
 const success=allTransactions.filter(t=>
-badgeClass(t.status)==="success"
+statusClass(t.status)==="success"
 ).length;
 
 const failed=allTransactions.filter(t=>
-badgeClass(t.status)==="failed"
+statusClass(t.status)==="failed"
 ).length;
 
 $("totalRecords").textContent=allTransactions.length;
-
 $("totalCredit").textContent=money(credits);
-
 $("totalDebit").textContent=money(debits);
-
 $("pendingRecords").textContent=pending;
 
 $("successCount").textContent=success;
-
 $("pendingCount").textContent=pending;
-
 $("failedCount").textContent=failed;
 
 }
 
 
-/* ==========================================
-   FILTERING
-========================================== */
+/* =====================================
+FILTERS
+===================================== */
 
 function matchesFilter(t){
 
@@ -1540,27 +1713,25 @@ return t.type===activeFilter;
 }
 
 
-/* ==========================================
-   TRANSACTION ICONS
-========================================== */
+/* ICONS */
 
 const icons={
-
 deposit:"↓",
 withdrawal:"↑",
+"usdt-deposit":"₮",
+"usdt-withdrawal":"₮",
 p2p:"⇄",
 roi:"◆",
 package:"♛",
 credit:"+",
 debit:"−",
 generic:"↔"
-
 };
 
 
-/* ==========================================
-   RENDER HISTORY
-========================================== */
+/* =====================================
+RENDER
+===================================== */
 
 function renderTransactions(){
 
@@ -1571,24 +1742,22 @@ const filtered=allTransactions.filter(t=>{
 
 if(!matchesFilter(t))return false;
 
-const text=[
-
+const searchable=[
 t.title,
 t.description,
 t.reference,
 t.amount,
+t.currency,
 t.status,
-t.id,
-uniqueId(t.type,t.sourceId)
-
+stableId(t.type,t.sourceId)
 ].join(" ").toLowerCase();
 
-return text.includes(search);
+return searchable.includes(search);
 
 });
 
 $("resultCount").textContent=
-filtered.length+" records";
+filtered.length+" Records";
 
 const list=$("transactionList");
 
@@ -1597,16 +1766,9 @@ if(!filtered.length){
 list.innerHTML=`
 
 <div class="empty">
-
 <div class="empty-icon">📂</div>
-
 <h3>No Transactions Found</h3>
-
-<p>
-No records match your search or selected category.
-Your actual financial activity will appear here.
-</p>
-
+<p>Your matching financial records will appear here.</p>
 </div>
 
 `;
@@ -1623,13 +1785,12 @@ t.direction==="minus"?"minus":"neutral";
 
 const sign=
 t.direction==="plus"?"+":
-t.direction==="minus"?"−":"";
 
-const transactionId=uniqueId(t.type,t.sourceId);
+t.direction==="minus"?"−":"";
 
 return `
 
-<article class="transaction">
+<article class="tx">
 
 <div class="tx-top">
 
@@ -1641,7 +1802,7 @@ ${icons[t.type]||"↔"}
 
 <div>
 
-<div class="tx-name">
+<div class="tx-title">
 ${safe(t.title)}
 </div>
 
@@ -1653,8 +1814,19 @@ ${safe(dateFormat(t.date))}
 
 </div>
 
-<div class="tx-amount ${amountClass}">
-${sign}${money(t.amount)}
+<div>
+
+<div class="amount ${amountClass}">
+${sign}${Number(t.amount||0).toLocaleString("en-IN",{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+})}
+</div>
+
+<span class="currency">
+${safe(t.currency||"INR")}
+</span>
+
 </div>
 
 </div>
@@ -1664,25 +1836,25 @@ ${sign}${money(t.amount)}
 <div>
 
 <div class="tx-id">
-${safe(transactionId)}
+${safe(stableId(t.type,t.sourceId))}
 </div>
 
-<div class="tx-description">
+<div class="tx-desc">
 ${safe(t.description)}
 </div>
 
 </div>
 
-<div class="badge ${badgeClass(t.status)}">
-${safe(normalizedStatus(t.status))}
+<div class="badge ${statusClass(t.status)}">
+${safe(String(t.status||"RECORDED").toUpperCase())}
 </div>
 
 </div>
 
-<button class="details-btn"
+<button class="details"
 data-receipt="${safe(t.source)}:${safe(t.sourceId)}">
 
-VIEW TRANSACTION DETAILS →
+VIEW TRANSACTION RECEIPT →
 
 </button>
 
@@ -1695,105 +1867,82 @@ VIEW TRANSACTION DETAILS →
 }
 
 
-/* ==========================================
-   RECEIPT DETAILS
-========================================== */
+/* =====================================
+RECEIPT
+===================================== */
 
-function openReceipt(source,sourceId){
+function openReceipt(source,id){
 
 const t=allTransactions.find(x=>
-x.source===source &&
-String(x.sourceId)===String(sourceId)
+x.source===source&&
+String(x.sourceId)===String(id)
 );
 
 if(!t)return;
 
 selectedTransaction=t;
 
-const id=uniqueId(t.type,t.sourceId);
+const rows={
+"Transaction ID":stableId(t.type,t.sourceId),
+"Member ID":officialMemberId,
+"Transaction Type":t.type.toUpperCase(),
+"Status":String(t.status||"RECORDED").toUpperCase(),
+"Date":dateFormat(t.date),
+"Reference":t.reference||"N/A",
+"Description":t.description||"N/A"
+};
 
-const isPackage=t.type==="package";
+if(t.details){
 
-const amountColor=
-t.direction==="plus"?"var(--green)":
-t.direction==="minus"?"var(--red)":
-"var(--gold2)";
+Object.entries(t.details).forEach(([k,v])=>{
+if(v!==null&&v!==undefined&&v!==""){
+rows[k]=v;
+}
+});
+
+}
 
 $("receiptContent").innerHTML=`
 
 <div class="receipt-brand">
-
-<div class="receipt-logo">B</div>
-
+<div class="logo">B</div>
 <h2>BRJ EMPIRE</h2>
-
 <p>OFFICIAL TRANSACTION RECORD</p>
-
 </div>
 
 <div class="receipt-amount">
 
-<strong style="color:${amountColor}">
-${money(t.amount)}
+<strong style="color:${
+t.direction==="plus"?"var(--green)":
+t.direction==="minus"?"var(--red)":
+"var(--gold2)"
+}">
+${safe(t.currency==="USDT"?"USDT ":"₹")}${Number(t.amount||0).toLocaleString("en-IN",{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+})}
 </strong>
 
 <span>${safe(t.title)}</span>
 
 </div>
 
-<div class="receipt-details">
+<div>
+
+${Object.entries(rows).map(([k,v])=>`
 
 <div class="receipt-row">
-<span>Transaction ID</span>
-<span>${safe(id)}</span>
+<span>${safe(k)}</span>
+<span>${safe(v)}</span>
 </div>
 
-${isPackage?`
-
-<div class="receipt-row">
-<span>Activation ID</span>
-<span>${safe(t.activationId)}</span>
-</div>
-
-`:""}
-
-<div class="receipt-row">
-<span>Member ID</span>
-<span>${safe(officialMemberId)}</span>
-</div>
-
-<div class="receipt-row">
-<span>Transaction Type</span>
-<span>${safe(t.type.toUpperCase())}</span>
-</div>
-
-<div class="receipt-row">
-<span>Status</span>
-<span>${safe(normalizedStatus(t.status))}</span>
-</div>
-
-<div class="receipt-row">
-<span>Date & Time</span>
-<span>${safe(dateFormat(t.date))}</span>
-</div>
-
-<div class="receipt-row">
-<span>Reference</span>
-<span>${safe(t.reference||"N/A")}</span>
-</div>
-
-<div class="receipt-row">
-<span>Description</span>
-<span>${safe(t.description||"N/A")}</span>
-</div>
+`).join("")}
 
 </div>
 
 <div class="receipt-actions">
 
-<button onclick="copyTransactionId()">
-COPY ID
-</button>
+<button onclick="copyID()">COPY ID</button>
 
 <button class="primary" onclick="printReceipt()">
 PRINT RECEIPT
@@ -1811,39 +1960,31 @@ $("receiptModal").classList.add("show");
 function closeReceipt(){
 
 $("receiptModal").classList.remove("show");
-
 selectedTransaction=null;
 
 }
 
 
-async function copyTransactionId(){
+async function copyID(){
 
 if(!selectedTransaction)return;
 
-const id=uniqueId(
+const id=stableId(
 selectedTransaction.type,
 selectedTransaction.sourceId
 );
 
 try{
-
 await navigator.clipboard.writeText(id);
-
-showToast("Transaction ID copied!");
-
+toast("Transaction ID copied!");
 }catch(e){
-
-showToast("Copy not supported by browser.");
-
+toast("Copy unavailable.");
 }
 
 }
 
 
-/* ==========================================
-   PRINT RECEIPT
-========================================== */
+/* PRINT */
 
 function printReceipt(){
 
@@ -1851,59 +1992,30 @@ if(!selectedTransaction)return;
 
 const t=selectedTransaction;
 
-const id=uniqueId(t.type,t.sourceId);
+const id=stableId(t.type,t.sourceId);
 
 const w=window.open("","_blank");
 
 if(!w){
-
-showToast("Allow popups to print receipt.");
-
+toast("Allow popups to print.");
 return;
-
 }
 
 w.document.write(`
 
-<!DOCTYPE html>
 <html>
 <head>
 <title>BRJ EMPIRE Receipt</title>
 
 <style>
-
-body{
-font-family:Arial,sans-serif;
-padding:30px;
-color:#111;
-}
-
+body{font-family:Arial;padding:30px;color:#111}
 h2{text-align:center}
-
 p{text-align:center;font-size:12px}
-
-.amount{
-text-align:center;
-font-size:28px;
-font-weight:bold;
-margin:30px 0;
-}
-
-.row{
-display:flex;
-justify-content:space-between;
-gap:15px;
-padding:13px 0;
-border-bottom:1px solid #ddd;
-font-size:12px;
-}
-
-.row span:last-child{
-text-align:right;
-overflow-wrap:anywhere;
-}
-
+.amount{text-align:center;font-size:28px;font-weight:bold;margin:30px}
+.row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #ddd;font-size:12px}
+.row span:last-child{text-align:right;overflow-wrap:anywhere}
 </style>
+
 </head>
 
 <body>
@@ -1911,42 +2023,26 @@ overflow-wrap:anywhere;
 <h2>BRJ EMPIRE</h2>
 <p>OFFICIAL TRANSACTION RECEIPT</p>
 
-<div class="amount">${safe(money(t.amount))}</div>
-
-<div class="row">
-<span>Transaction ID</span>
-<strong>${safe(id)}</strong>
+<div class="amount">
+${safe(t.currency==="USDT"?"USDT ":"₹")}${safe(t.amount)}
 </div>
 
-<div class="row">
-<span>Member ID</span>
-<strong>${safe(officialMemberId)}</strong>
-</div>
+${[
+["Transaction ID",id],
+["Member ID",officialMemberId],
+["Transaction",t.title],
+["Status",t.status],
+["Date",dateFormat(t.date)],
+["Reference",t.reference],
+["Description",t.description]
+].map(([k,v])=>`
 
 <div class="row">
-<span>Transaction</span>
-<strong>${safe(t.title)}</strong>
+<span>${safe(k)}</span>
+<strong>${safe(v)}</strong>
 </div>
 
-<div class="row">
-<span>Status</span>
-<strong>${safe(normalizedStatus(t.status))}</strong>
-</div>
-
-<div class="row">
-<span>Date</span>
-<strong>${safe(dateFormat(t.date))}</strong>
-</div>
-
-<div class="row">
-<span>Reference</span>
-<strong>${safe(t.reference||"N/A")}</strong>
-</div>
-
-<div class="row">
-<span>Description</span>
-<strong>${safe(t.description||"N/A")}</strong>
-</div>
+`).join("")}
 
 </body>
 </html>
@@ -1956,34 +2052,29 @@ overflow-wrap:anywhere;
 w.document.close();
 w.focus();
 
-setTimeout(()=>{
-w.print();
-},400);
+setTimeout(()=>w.print(),400);
 
 }
 
 
-/* ==========================================
-   CSV EXPORT
-========================================== */
+/* =====================================
+CSV EXPORT
+===================================== */
 
 function exportCSV(){
 
 if(!allTransactions.length){
-
-showToast("No transaction records to export.");
-
+toast("No records available.");
 return;
-
 }
 
 const headers=[
 "Transaction ID",
-"Activation ID",
 "Member ID",
 "Type",
 "Title",
 "Amount",
+"Currency",
 "Direction",
 "Status",
 "Date",
@@ -1992,42 +2083,31 @@ const headers=[
 ];
 
 const rows=allTransactions.map(t=>[
-
-uniqueId(t.type,t.sourceId),
-
-t.activationId||"",
-
+stableId(t.type,t.sourceId),
 officialMemberId,
-
 t.type,
-
 t.title,
-
-Number(t.amount||0),
-
+t.amount,
+t.currency,
 t.direction,
-
-normalizedStatus(t.status),
-
-t.date||"",
-
-t.reference||"",
-
-t.description||""
-
+t.status,
+t.date,
+t.reference,
+t.description
 ]);
 
-const escapeCSV=value=>
-'"'+String(value??"").replace(/"/g,'""')+'"';
+const escapeCSV=v=>
+'"'+String(v??"").replace(/"/g,'""')+'"';
 
 const csv=[
 headers,
 ...rows
-].map(row=>row.map(escapeCSV).join(",")).join("\r\n");
+].map(r=>r.map(escapeCSV).join(","))
+.join("\r\n");
 
 const blob=new Blob(
 ["\uFEFF"+csv],
-{type:"text/csv;charset=utf-8;"}
+{type:"text/csv;charset=utf-8"}
 );
 
 const url=URL.createObjectURL(blob);
@@ -2035,20 +2115,20 @@ const url=URL.createObjectURL(blob);
 const a=document.createElement("a");
 
 a.href=url;
-a.download="BRJ-Transaction-History.csv";
+a.download="BRJ-EMPIRE-TRANSACTION-HISTORY.csv";
 
 a.click();
 
-URL.revokeObjectURL(url);
+setTimeout(()=>URL.revokeObjectURL(url),1000);
 
-showToast("Transaction statement exported!");
+toast("Statement exported!");
 
 }
 
 
-/* ==========================================
-   LOAD ALL MODULES
-========================================== */
+/* =====================================
+LOAD ALL
+===================================== */
 
 async function loadAllTransactions(){
 
@@ -2059,11 +2139,8 @@ hideError();
 $("transactionList").innerHTML=`
 
 <div class="loader">
-
 <div class="spinner"></div>
-
 Loading financial records...
-
 </div>
 
 `;
@@ -2072,56 +2149,56 @@ await loadMember();
 
 const modules=[
 
-{name:"Deposits & Packages",run:loadDepositsAndPackages},
+["INR / USDT Deposits",loadDeposits],
 
-{name:"Wallet Ledger",run:loadWallet},
+["Package History",loadPackages],
 
-{name:"Withdrawals",run:loadWithdrawals},
+["INR / USDT Withdrawals",loadWithdrawals],
 
-{name:"P2P Transfers",run:loadP2P},
+["P2P Transfers",loadP2P],
 
-{name:"ROI History",run:loadROI},
+["ROI History",loadROI],
 
-{name:"Generic Transactions",run:loadGenericTransactions}
+["Admin Wallet Adjustments",loadAdjustments],
+
+["Wallet Ledger",loadWallet],
+
+["Other Transactions",loadGeneric]
 
 ];
 
 const errors=[];
 
-for(const module of modules){
+for(const [name,fn] of modules){
 
 try{
 
-await module.run();
+await fn();
 
 }catch(error){
 
-console.error(module.name,error);
+console.error(name,error);
 
-errors.push(
-module.name+": "+error.message
+errors.push(name+": "+error.message);
+
+}
+
+}
+
+
+/* NEWEST FIRST */
+
+allTransactions.sort((a,b)=>
+new Date(b.date||0)-new Date(a.date||0)
 );
 
-}
-
-}
-
-/* Latest first */
-
-allTransactions.sort((a,b)=>{
-
-return new Date(b.date||0)-new Date(a.date||0);
-
-});
-
 renderSummary();
-
 renderTransactions();
 
 if(errors.length){
 
 showError(
-"Some history modules could not load:\n"+
+"Some transaction modules could not load:\n"+
 errors.join("\n")
 );
 
@@ -2130,22 +2207,22 @@ errors.join("\n")
 }
 
 
-/* ==========================================
-   EVENTS
-========================================== */
+/* =====================================
+EVENTS
+===================================== */
 
-$("filters").addEventListener("click",event=>{
+$("filters").addEventListener("click",e=>{
 
-const button=event.target.closest(".filter");
+const btn=e.target.closest(".filter");
 
-if(!button)return;
+if(!btn)return;
 
 document.querySelectorAll(".filter")
-.forEach(b=>b.classList.remove("active"));
+.forEach(x=>x.classList.remove("active"));
 
-button.classList.add("active");
+btn.classList.add("active");
 
-activeFilter=button.dataset.filter;
+activeFilter=btn.dataset.filter;
 
 renderTransactions();
 
@@ -2158,22 +2235,23 @@ renderTransactions
 );
 
 
-$("transactionList").addEventListener("click",event=>{
+$("transactionList").addEventListener("click",e=>{
 
-const button=event.target.closest("[data-receipt]");
+const btn=e.target.closest("[data-receipt]");
 
-if(!button)return;
+if(!btn)return;
 
-const [source,...rest]=button.dataset.receipt.split(":");
+const [source,...rest]=
+btn.dataset.receipt.split(":");
 
 openReceipt(source,rest.join(":"));
 
 });
 
 
-$("receiptModal").addEventListener("click",event=>{
+$("receiptModal").addEventListener("click",e=>{
 
-if(event.target===$("receiptModal")){
+if(e.target===$("receiptModal")){
 closeReceipt();
 }
 
@@ -2190,7 +2268,7 @@ await loadAllTransactions();
 
 $("accountStatus").textContent="● VERIFIED";
 
-showToast("History refreshed successfully.");
+toast("History refreshed!");
 
 }catch(error){
 
@@ -2205,9 +2283,9 @@ $("accountStatus").textContent="● ERROR";
 }
 
 
-/* ==========================================
-   START
-========================================== */
+/* =====================================
+START
+===================================== */
 
 async function initialize(){
 
@@ -2221,23 +2299,21 @@ await loadAllTransactions();
 
 }catch(error){
 
-console.error("BRJ Transaction Center:",error);
+console.error(error);
 
 $("transactionList").innerHTML=`
 
 <div class="empty">
-
 <div class="empty-icon">⚠️</div>
-
 <h3>Unable to Load History</h3>
-
 <p>${safe(error.message)}</p>
-
 </div>
 
 `;
 
 showError(error.message);
+
+$("accountStatus").textContent="● ERROR";
 
 }
 
