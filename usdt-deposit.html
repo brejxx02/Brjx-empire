@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a10">
+<title>BRJ EMPIRE | USDT Deposit</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+
+:root{
+--bg:#080a10;
+--card:#111722;
+--gold:#e6bb58;
+--gold2:#ffe29a;
+--text:#f4f5f7;
+--muted:#8792a4;
+--border:#283344;
+--green:#56d59b;
+}
+
+body{
+background:
+radial-gradient(ellipse at 50% -20%,#252014 0%,transparent 45%),
+var(--bg);
+color:var(--text);
+min-height:100vh;
+padding-bottom:35px;
+}
+
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+
+header{
+position:sticky;
+top:0;
+z-index:20;
+background:rgba(8,10,16,.96);
+backdrop-filter:blur(18px);
+border-bottom:1px solid #242b37;
+}
+
+.header-inner{
+max-width:650px;
+height:65px;
+margin:auto;
+padding:0 16px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.back-btn{
+width:40px;
+height:40px;
+border-radius:12px;
+border:1px solid #303746;
+background:#151b26;
+color:white;
+font-size:21px;
+}
+
+.brand{
+font-size:17px;
+font-weight:900;
+letter-spacing:1.5px;
+}
+
+.brand span{color:var(--gold)}
+
+.header-right{
+font-size:10px;
+color:var(--green);
+border:1px solid #28513c;
+background:#15291f;
+border-radius:20px;
+padding:8px 10px;
+}
+
+.wrapper{
+max-width:650px;
+margin:auto;
+padding:22px 15px 40px;
+}
+
+.hero{
+border:1px solid #68542f;
+border-radius:22px;
+padding:24px 20px;
+background:
+radial-gradient(circle at 100% 0%,rgba(230,187,88,.2),transparent 45%),
+linear-gradient(135deg,#292317,#141a25 60%,#101620);
+box-shadow:0 15px 40px #0005;
+}
+
+.hero-label{
+font-size:10px;
+font-weight:900;
+letter-spacing:2px;
+color:var(--gold);
+}
+
+.hero h1{
+font-size:25px;
+margin-top:13px;
+}
+
+.hero p{
+font-size:12px;
+line-height:1.7;
+color:#a4afbf;
+margin-top:9px;
+}
+
+.network-badge{
+display:inline-flex;
+align-items:center;
+gap:7px;
+margin-top:17px;
+padding:9px 12px;
+border-radius:30px;
+background:#15291f;
+border:1px solid #28513c;
+color:#69dba2;
+font-size:11px;
+font-weight:800;
+}
+
+.section{
+margin-top:20px;
+}
+
+.card{
+background:linear-gradient(145deg,#151c28,#10151e);
+border:1px solid var(--border);
+border-radius:18px;
+padding:19px;
+}
+
+.section-title{
+font-size:14px;
+font-weight:800;
+margin-bottom:15px;
+}
+
+.address-box{
+border:1px solid #574629;
+background:#171b21;
+border-radius:14px;
+padding:15px;
+}
+
+.address-label{
+color:var(--muted);
+font-size:10px;
+letter-spacing:1px;
+font-weight:800;
+}
+
+.address{
+color:var(--gold2);
+font-size:12px;
+line-height:1.7;
+overflow-wrap:anywhere;
+margin-top:10px;
+font-weight:700;
+}
+
+.copy-btn{
+width:100%;
+margin-top:13px;
+padding:13px;
+border:0;
+border-radius:11px;
+background:linear-gradient(135deg,#f0cc70,#d5a541);
+color:#17140d;
+font-size:12px;
+font-weight:900;
+}
+
+.info-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:15px;
+}
+
+.info-item{
+background:#0c121b;
+border:1px solid #273344;
+border-radius:12px;
+padding:13px;
+}
+
+.info-item small{
+display:block;
+font-size:10px;
+color:var(--muted);
+}
+
+.info-item strong{
+display:block;
+margin-top:7px;
+font-size:14px;
+color:var(--gold2);
+}
+
+.field{
+margin-top:17px;
+}
+
+.field label{
+display:block;
+font-size:11px;
+font-weight:800;
+color:#cbd2dc;
+margin-bottom:9px;
+}
+
+.field input{
+width:100%;
+padding:15px;
+background:#090d14;
+border:1px solid #303d50;
+border-radius:12px;
+color:white;
+font-size:14px;
+outline:none;
+transition:.2s;
+}
+
+.field input:focus{
+border-color:var(--gold);
+box-shadow:0 0 0 3px #e6bb5815;
+}
+
+.field input::placeholder{
+color:#667286;
+}
+
+.field-hint{
+font-size:10px;
+color:var(--muted);
+line-height:1.6;
+margin-top:8px;
+}
+
+.amount-preview{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+padding:14px;
+margin-top:17px;
+background:#171b21;
+border:1px solid #574629;
+border-radius:12px;
+}
+
+.amount-preview span{
+font-size:11px;
+color:#a4afbf;
+}
+
+.amount-preview strong{
+font-size:14px;
+color:var(--gold2);
+}
+
+.submit-btn{
+width:100%;
+margin-top:20px;
+padding:16px;
+border:0;
+border-radius:13px;
+background:linear-gradient(135deg,#f0cc70,#d5a541);
+color:#17140d;
+font-size:13px;
+font-weight:950;
+letter-spacing:.5px;
+box-shadow:0 7px 20px #d5a54120;
+}
+
+.submit-btn:disabled{
+opacity:.55;
+cursor:not-allowed;
+}
+
+.notice{
+margin-top:15px;
+padding:14px;
+border:1px solid #574629;
+background:#211d16;
+border-radius:12px;
+font-size:10px;
+line-height:1.8;
+color:#d0c2a1;
+}
+
+.notice strong{
+color:var(--gold2);
+}
+
+.steps{
+display:grid;
+gap:13px;
+}
+
+.step{
+display:flex;
+gap:12px;
+align-items:flex-start;
+}
+
+.step-number{
+min-width:27px;
+height:27px;
+display:grid;
+place-items:center;
+border-radius:9px;
+background:#302819;
+color:var(--gold);
+font-size:11px;
+font-weight:900;
+}
+
+.step-text{
+font-size:11px;
+line-height:1.7;
+color:#aab4c3;
+}
+
+.step-text strong{
+color:#f0f2f5;
+}
+
+.toast{
+position:fixed;
+left:50%;
+bottom:25px;
+transform:translate(-50%,20px);
+opacity:0;
+pointer-events:none;
+transition:.25s;
+z-index:100;
+background:#202b3a;
+border:1px solid #39495f;
+padding:13px 17px;
+border-radius:12px;
+color:white;
+font-size:12px;
+text-align:center;
+width:max-content;
+max-width:90%;
+}
+
+.toast.show{
+opacity:1;
+transform:translate(-50%,0);
+}
+
+@media(max-width:360px){
+.hero h1{font-size:22px}
+.wrapper{padding-left:12px;padding-right:12px}
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+<button class="back-btn" onclick="location.href='dashboard.html'">‹</button>
+<div class="brand">BRJ <span>EMPIRE</span></div>
+<div class="header-right">● SECURE</div>
+</div>
+</header>
+
+<main class="wrapper">
+
+<section class="hero">
+<div class="hero-label">BRJ EMPIRE · WALLET SERVICES</div>
+<h1>USDT Deposit</h1>
+<p>Deposit USDT into your BRJ wallet using the TRON network. Your deposit will be reviewed before INR is credited.</p>
+<div class="network-badge">● TRC20 NETWORK</div>
+</section>
+
+<section class="section">
+<div class="card">
+
+<div class="section-title">① Official USDT Receiving Address</div>
+
+<div class="address-box">
+<div class="address-label">USDT ADDRESS · TRC20 ONLY</div>
+
+<div class="address" id="walletAddress">
+TEXGEqo9ipCsTZTwcSu1mRbxKQ5uZrLv8J
+</div>
+
+<button class="copy-btn" onclick="copyAddress()">
+COPY USDT ADDRESS
+</button>
+</div>
+
+<div class="info-grid">
+<div class="info-item">
+<small>Network</small>
+<strong>TRC20</strong>
+</div>
+
+<div class="info-item">
+<small>Minimum Deposit</small>
+<strong>5 USDT</strong>
+</div>
+</div>
+
+<div class="notice">
+<strong>Important:</strong> Send USDT only through the TRON (TRC20) network to the address shown above. Do not use ERC20, BEP20 or any other network.
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<div class="card">
+
+<div class="section-title">② Submit Deposit Details</div>
+
+<form id="depositForm">
+
+<div class="field">
+<label for="usdtAmount">USDT Amount</label>
+<input
+type="number"
+id="usdtAmount"
+min="5"
+max="1000000"
+step="0.00000001"
+placeholder="Enter USDT amount"
+inputmode="decimal"
+required
+>
+<div class="field-hint">
+Minimum deposit: 5 USDT.
+</div>
+</div>
+
+<div class="field">
+<label for="transactionHash">TRC20 Transaction Hash</label>
+<input
+type="text"
+id="transactionHash"
+maxlength="64"
+placeholder="Paste your 64-character transaction hash"
+autocomplete="off"
+spellcheck="false"
+required
+>
+<div class="field-hint">
+Enter the transaction hash after sending USDT. Make sure it is correct.
+</div>
+</div>
+
+<div class="amount-preview">
+<span>Deposit Network</span>
+<strong>TRON · TRC20</strong>
+</div>
+
+<button type="submit" class="submit-btn" id="submitBtn">
+SUBMIT DEPOSIT REQUEST →
+</button>
+
+</form>
+
+<div class="notice">
+<strong>Approval process:</strong> Your request will remain pending until the admin manually verifies the transaction on the TRON blockchain and enters the applicable USDT/INR conversion rate.
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<div class="card">
+
+<div class="section-title">③ How It Works</div>
+
+<div class="steps">
+
+<div class="step">
+<div class="step-number">1</div>
+<div class="step-text">
+<strong>Copy Address</strong><br>
+Copy the official BRJ EMPIRE USDT TRC20 receiving address.
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">2</div>
+<div class="step-text">
+<strong>Send USDT</strong><br>
+Transfer at least 5 USDT using the TRC20 network.
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">3</div>
+<div class="step-text">
+<strong>Submit Details</strong><br>
+Enter the exact USDT amount and your transaction hash.
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">4</div>
+<div class="step-text">
+<strong>Admin Verification</strong><br>
+Admin checks the transaction and enters the conversion rate.
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">5</div>
+<div class="step-text">
+<strong>INR Wallet Credit</strong><br>
+After approval, the converted INR amount is credited to your wallet.
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<div class="notice" style="text-align:center">
+BRJ EMPIRE · USDT WALLET DEPOSIT<br>
+USDT deposits do not automatically purchase or activate membership packages.
+</div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const db=window.brjSupabase||window.supabaseClient;
+
+const RECEIVING_ADDRESS="TEXGEqo9ipCsTZTwcSu1mRbxKQ5uZrLv8J";
+const MIN_USDT=5;
+const MAX_USDT=1000000;
+
+let submitting=false;
+
+function showToast(message){
+const toast=document.getElementById("toast");
+
+toast.textContent=message;
+toast.classList.add("show");
+
+clearTimeout(window.toastTimer);
+
+window.toastTimer=setTimeout(()=>{
+toast.classList.remove("show");
+},3000);
+}
+
+async function copyAddress(){
+
+try{
+
+if(navigator.clipboard&&window.isSecureContext){
+await navigator.clipboard.writeText(RECEIVING_ADDRESS);
+}else{
+const temp=document.createElement("textarea");
+temp.value=RECEIVING_ADDRESS;
+document.body.appendChild(temp);
+temp.select();
+document.execCommand("copy");
+temp.remove();
+}
+
+showToast("USDT address copied!");
+
+}catch(error){
+showToast("Unable to copy address. Please copy manually.");
+}
+
+}
+
+function validHash(hash){
+return /^[a-fA-F0-9]{64}$/.test(hash);
+}
+
+async function checkSession(){
+
+if(!db){
+showToast("Supabase connection unavailable.");
+document.getElementById("submitBtn").disabled=true;
+return false;
+}
+
+try{
+
+const {data,error}=await db.auth.getSession();
+
+if(error)throw error;
+
+if(!data.session){
+location.replace("index.html");
+return false;
+}
+
+return true;
+
+}catch(error){
+
+console.error("Session error:",error);
+showToast("Unable to verify login session.");
+return false;
+
+}
+
+}
+
+document.getElementById("depositForm").addEventListener("submit",async function(event){
+
+event.preventDefault();
+
+if(submitting)return;
+
+const amountInput=document.getElementById("usdtAmount");
+const hashInput=document.getElementById("transactionHash");
+const submitBtn=document.getElementById("submitBtn");
+
+const amount=Number(amountInput.value);
+const hash=hashInput.value.trim();
+
+if(!Number.isFinite(amount)||amount<MIN_USDT||amount>MAX_USDT){
+showToast("Minimum deposit is 5 USDT.");
+return;
+}
+
+if(!validHash(hash)){
+showToast("Please enter a valid 64-character transaction hash.");
+hashInput.focus();
+return;
+}
+
+if(!await checkSession())return;
+
+submitting=true;
+submitBtn.disabled=true;
+submitBtn.textContent="SUBMITTING REQUEST...";
+
+try{
+
+const {data,error}=await db.rpc("brj_submit_usdt_deposit",{
+p_usdt_amount:amount,
+p_transaction_hash:hash
+});
+
+if(error)throw error;
+
+if(data&&data.success===false){
+throw new Error(data.message||"Deposit request failed.");
+}
+
+showToast("USDT deposit request submitted successfully!");
+
+document.getElementById("depositForm").reset();
+
+console.log("USDT deposit submission result:",data);
+
+setTimeout(()=>{
+location.href="transactions.html";
+},1800);
+
+}catch(error){
+
+console.error("USDT deposit submission error:",error);
+
+showToast(error.message||"Unable to submit deposit request.");
+
+}finally{
+
+submitting=false;
+submitBtn.disabled=false;
+submitBtn.textContent="SUBMIT DEPOSIT REQUEST →";
+
+}
+
+});
+
+checkSession();
+</script>
+
+</body>
+</html>
