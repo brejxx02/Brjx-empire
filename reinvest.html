@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#080a10">
+<title>BRJ EMPIRE | Reinvest Center</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif
+}
+
+:root{
+ --bg:#080a10;
+ --card:#111722;
+ --gold:#e6bb58;
+ --gold2:#ffe29a;
+ --muted:#8792a4;
+ --border:#293345;
+ --green:#56d59b;
+ --red:#ef8994;
+}
+
+body{
+ background:
+ radial-gradient(ellipse at 50% -10%,#272319 0%,transparent 42%),
+ radial-gradient(ellipse at bottom,#111a29 0%,#080a10 65%);
+ color:#f4f5f7;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+button{cursor:pointer;font-family:inherit}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+header{
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:rgba(8,10,16,.92);
+ backdrop-filter:blur(22px);
+ border-bottom:1px solid #3a3020;
+}
+
+.header-inner{
+ max-width:950px;
+ height:72px;
+ margin:auto;
+ padding:0 17px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+
+.brand-area{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.back-btn{
+ width:42px;
+ height:42px;
+ border-radius:13px;
+ background:#171e2a;
+ border:1px solid #354052;
+ color:var(--gold);
+ font-size:23px;
+}
+
+.brand{
+ font-size:17px;
+ font-weight:1000;
+ letter-spacing:2px;
+}
+
+.brand span{color:var(--gold)}
+
+.header-tag{
+ font-size:9px;
+ letter-spacing:1px;
+ color:var(--gold2);
+ border:1px solid #66502a;
+ padding:9px 11px;
+ border-radius:9px;
+ background:#211b11;
+ font-weight:900;
+}
+
+.wrapper{
+ max-width:950px;
+ margin:auto;
+ padding:25px 17px 70px;
+}
+
+/* HERO */
+
+.hero{
+ position:relative;
+ overflow:hidden;
+ padding:29px 23px;
+ border-radius:23px;
+ border:1px solid #76602f;
+ background:
+ radial-gradient(circle at 90% 5%,rgba(255,226,154,.22),transparent 35%),
+ linear-gradient(135deg,#292416,#171c27 65%,#10151e);
+ box-shadow:0 18px 55px rgba(0,0,0,.3);
+}
+
+.hero:after{
+ content:"";
+ position:absolute;
+ width:180px;
+ height:180px;
+ border:1px solid rgba(255,226,154,.13);
+ border-radius:50%;
+ right:-65px;
+ top:40px;
+ box-shadow:0 0 0 20px rgba(255,226,154,.025),
+ 0 0 0 40px rgba(255,226,154,.02);
+}
+
+.hero-label{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:3px;
+ font-weight:950;
+}
+
+.hero h1{
+ font-size:32px;
+ line-height:1.2;
+ margin-top:14px;
+ font-weight:1000;
+ letter-spacing:-1px;
+}
+
+.hero h1 span{color:var(--gold2)}
+
+.hero p{
+ font-size:12px;
+ color:#b0b6c1;
+ line-height:1.8;
+ margin-top:12px;
+ max-width:420px;
+}
+
+.hero-bottom{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ margin-top:20px;
+}
+
+.hero-badge{
+ padding:8px 11px;
+ border-radius:9px;
+ background:#ffffff0c;
+ border:1px solid #ffffff19;
+ color:#e9d5a3;
+ font-size:9px;
+ font-weight:900;
+ letter-spacing:.5px;
+}
+
+/* WALLET */
+
+.wallet-card{
+ position:relative;
+ overflow:hidden;
+ margin-top:18px;
+ padding:24px;
+ border:1px solid #816532;
+ border-radius:21px;
+ background:
+ radial-gradient(circle at 100% 0%,rgba(255,220,130,.2),transparent 43%),
+ linear-gradient(120deg,#282115,#151b26);
+ box-shadow:0 14px 40px #0005;
+}
+
+.wallet-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+
+.wallet-label{
+ color:#c7bc9d;
+ font-size:11px;
+ letter-spacing:1px;
+ font-weight:800;
+}
+
+.live-badge{
+ color:var(--green);
+ font-size:9px;
+ font-weight:900;
+}
+
+.wallet-amount{
+ margin-top:13px;
+ color:var(--gold2);
+ font-size:39px;
+ font-weight:1000;
+ letter-spacing:-1px;
+ overflow-wrap:anywhere;
+}
+
+.wallet-bottom{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:18px;
+ padding-top:15px;
+ border-top:1px solid #ffffff17;
+}
+
+.wallet-bottom span{
+ color:#a8b0bd;
+ font-size:10px;
+}
+
+.wallet-bottom strong{
+ color:var(--green);
+ font-size:11px;
+}
+
+/* SECTION */
+
+.section{
+ margin-top:32px;
+}
+
+.section-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:15px;
+}
+
+.section-heading h2{
+ font-size:17px;
+ font-weight:950;
+}
+
+.section-heading span{
+ font-size:9px;
+ color:var(--gold);
+ letter-spacing:1px;
+}
+
+/* PACKAGE CARDS */
+
+.package-list{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:15px;
+}
+
+.package-card{
+ position:relative;
+ overflow:hidden;
+ padding:22px;
+ border-radius:20px;
+ border:1px solid #354052;
+ background:
+ radial-gradient(circle at 100% 0%,rgba(230,187,88,.09),transparent 43%),
+ linear-gradient(145deg,#18202d,#10151e);
+ transition:.25s;
+}
+
+.package-card.selected{
+ border:1px solid var(--gold);
+ box-shadow:0 0 0 1px #e6bb5833,0 15px 40px #0005;
+ transform:translateY(-2px);
+}
+
+.package-card.featured{
+ border-color:#97763a;
+ background:
+ radial-gradient(circle at 100% 0%,rgba(255,226,154,.17),transparent 48%),
+ linear-gradient(145deg,#282318,#131a25);
+}
+
+.package-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+
+.package-name{
+ font-size:18px;
+ font-weight:1000;
+ color:var(--gold2);
+ letter-spacing:1px;
+}
+
+.package-label{
+ padding:7px 10px;
+ border-radius:20px;
+ background:#302818;
+ border:1px solid #725b30;
+ color:var(--gold2);
+ font-size:9px;
+ font-weight:950;
+}
+
+.package-price{
+ font-size:35px;
+ font-weight:1000;
+ margin-top:19px;
+ color:white;
+ letter-spacing:-1px;
+}
+
+.package-price small{
+ font-size:11px;
+ color:var(--muted);
+ font-weight:600;
+ letter-spacing:0;
+}
+
+.package-divider{
+ height:1px;
+ background:#ffffff12;
+ margin:18px 0;
+}
+
+.package-metrics{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.metric{
+ padding:13px;
+ border-radius:12px;
+ background:#080d15;
+ border:1px solid #273140;
+}
+
+.metric small{
+ display:block;
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:.5px;
+}
+
+.metric strong{
+ display:block;
+ margin-top:8px;
+ font-size:16px;
+ color:#fff;
+}
+
+.metric .green{color:var(--green)}
+.metric .gold{color:var(--gold2)}
+
+.select-package{
+ width:100%;
+ padding:15px;
+ margin-top:17px;
+ border-radius:11px;
+ border:1px solid #4b5668;
+ background:#202938;
+ color:#d5dce7;
+ font-size:11px;
+ font-weight:1000;
+ letter-spacing:1px;
+ transition:.2s;
+}
+
+.package-card.selected .select-package,
+.package-card.featured .select-package{
+ background:linear-gradient(110deg,#bd913b,#ffe29a);
+ border:0;
+ color:#18130a;
+}
+
+.package-card.selected .select-package:after{
+ content:" ✓";
+}
+
+/* SUMMARY */
+
+.summary{
+ display:none;
+ padding:19px;
+ border:1px solid #80632b;
+ border-radius:17px;
+ background:linear-gradient(140deg,#292316,#141b26);
+ margin-top:22px;
+}
+
+.summary.show{display:block}
+
+.summary-title{
+ color:var(--gold2);
+ font-size:12px;
+ font-weight:950;
+ letter-spacing:1px;
+}
+
+.summary-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ padding:13px 0;
+ border-bottom:1px solid #ffffff12;
+ font-size:11px;
+}
+
+.summary-row span{color:#a8b1bf}
+.summary-row strong{color:white;text-align:right}
+
+.summary-row.total strong{
+ color:var(--gold2);
+ font-size:17px;
+}
+
+/* BUTTON */
+
+.reinvest-button{
+ width:100%;
+ margin-top:19px;
+ padding:17px;
+ border-radius:13px;
+ border:0;
+ background:linear-gradient(110deg,#b98a35,#ffe29a);
+ color:#17120a;
+ font-size:13px;
+ font-weight:1000;
+ letter-spacing:1px;
+ box-shadow:0 8px 25px #e6bb5824;
+}
+
+.reinvest-button:disabled{
+ background:#252d39;
+ color:#788395;
+ box-shadow:none;
+}
+
+.message{
+ display:none;
+ padding:15px;
+ border-radius:12px;
+ margin-top:15px;
+ font-size:11px;
+ line-height:1.8;
+ overflow-wrap:anywhere;
+}
+
+.message.success{
+ display:block;
+ background:#10291f;
+ border:1px solid #285c43;
+ color:#77e5ad;
+}
+
+.message.error{
+ display:block;
+ background:#301c24;
+ border:1px solid #69313c;
+ color:#ffadb7;
+}
+
+/* HOW IT WORKS */
+
+.steps{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.step{
+ padding:17px;
+ border:1px solid var(--border);
+ border-radius:15px;
+ background:linear-gradient(145deg,#151e2b,#10151e);
+}
+
+.step-icon{
+ font-size:22px;
+}
+
+.step h3{
+ font-size:12px;
+ margin-top:12px;
+ color:var(--gold2);
+}
+
+.step p{
+ font-size:10px;
+ color:var(--muted);
+ line-height:1.8;
+ margin-top:7px;
+}
+
+/* SECURITY */
+
+.security{
+ margin-top:27px;
+ padding:19px;
+ border:1px solid #344052;
+ border-radius:16px;
+ background:#111722;
+}
+
+.security-title{
+ color:var(--gold);
+ font-size:11px;
+ font-weight:950;
+ letter-spacing:1px;
+}
+
+.security p{
+ color:#9ca7b7;
+ font-size:10px;
+ line-height:1.9;
+ margin-top:10px;
+}
+
+/* MODAL */
+
+.overlay{
+ position:fixed;
+ inset:0;
+ z-index:500;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ background:rgba(0,0,0,.82);
+ backdrop-filter:blur(12px);
+}
+
+.overlay.show{display:flex}
+
+.modal{
+ width:100%;
+ max-width:410px;
+ padding:24px;
+ border-radius:21px;
+ border:1px solid #927239;
+ background:
+ radial-gradient(circle at top right,#45351b66,transparent 45%),
+ #111722;
+ box-shadow:0 25px 90px #000b;
+ animation:modalIn .25s ease;
+}
+
+@keyframes modalIn{
+ from{transform:translateY(15px);opacity:0}
+ to{transform:translateY(0);opacity:1}
+}
+
+.modal-icon{
+ width:53px;
+ height:53px;
+ display:grid;
+ place-items:center;
+ border-radius:16px;
+ background:#302719;
+ border:1px solid #745c31;
+ font-size:25px;
+}
+
+.modal h2{
+ color:var(--gold2);
+ font-size:19px;
+ margin-top:17px;
+}
+
+.modal p{
+ color:#aab4c4;
+ font-size:11px;
+ line-height:1.9;
+ margin-top:10px;
+}
+
+.modal-details{
+ margin-top:17px;
+ padding:14px;
+ background:#080d15;
+ border:1px solid #2d3949;
+ border-radius:12px;
+}
+
+.modal-row{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ padding:9px 0;
+ font-size:11px;
+}
+
+.modal-row span{color:#9ca7b7}
+.modal-row strong{color:#fff;text-align:right}
+
+.modal-actions{
+ display:flex;
+ gap:10px;
+ margin-top:20px;
+}
+
+.modal-actions button{
+ flex:1;
+ padding:14px 8px;
+ border-radius:10px;
+ font-size:11px;
+ font-weight:950;
+}
+
+.cancel-btn{
+ background:#252e3c;
+ border:1px solid #414d60;
+ color:#d9e0e9;
+}
+
+.confirm-btn{
+ background:linear-gradient(110deg,#bd913b,#ffe29a);
+ border:0;
+ color:#17120a;
+}
+
+/* SUCCESS */
+
+.success-receipt{
+ display:none;
+ margin-top:20px;
+ padding:19px;
+ border-radius:17px;
+ background:#10271e;
+ border:1px solid #286346;
+}
+
+.success-receipt.show{display:block}
+
+.receipt-heading{
+ color:#70e2a5;
+ font-size:14px;
+ font-weight:1000;
+}
+
+.receipt-details{
+ margin-top:13px;
+ font-size:11px;
+ line-height:2.1;
+ color:#c4d8cd;
+ overflow-wrap:anywhere;
+}
+
+.receipt-button{
+ width:100%;
+ margin-top:14px;
+ padding:13px;
+ border-radius:10px;
+ border:1px solid #377451;
+ background:#163c2b;
+ color:#82e9b1;
+ font-weight:950;
+ font-size:11px;
+}
+
+/* FOOTER */
+
+.footer{
+ text-align:center;
+ margin-top:35px;
+ color:#697587;
+ font-size:10px;
+ line-height:2;
+}
+
+@media(min-width:650px){
+ .package-list{
+  grid-template-columns:repeat(3,1fr);
+  align-items:stretch;
+ }
+ .package-card{padding:20px}
+ .package-price{font-size:30px}
+ .hero{padding:38px}
+ .hero h1{font-size:39px}
+ .steps{grid-template-columns:repeat(4,1fr)}
+}
+
+@media(max-width:380px){
+ .wallet-amount{font-size:32px}
+ .hero h1{font-size:27px}
+ .package-price{font-size:30px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="header-inner">
+  <div class="brand-area">
+   <button class="back-btn" onclick="location.href='dashboard.html'">←</button>
+   <div class="brand">BRJ <span>EMPIRE</span></div>
+  </div>
+  <div class="header-tag">✦ REINVEST CENTER</div>
+ </div>
+</header>
+
+<main class="wrapper">
+
+ <!-- HERO -->
+
+ <section class="hero">
+  <div class="hero-label">BRJ EMPIRE · WEALTH MANAGEMENT</div>
+  <h1>REINVEST <span>YOUR WALLET.</span></h1>
+  <p>
+   Choose an available package and use your wallet balance
+   to create a new investment record.
+  </p>
+  <div class="hero-bottom">
+   <span class="hero-badge">✦ PREMIUM CENTER</span>
+   <span class="hero-badge">25 DAY CYCLE</span>
+  </div>
+ </section>
+
+ <!-- WALLET -->
+
+ <section class="wallet-card">
+  <div class="wallet-top">
+   <div class="wallet-label">AVAILABLE WALLET BALANCE</div>
+   <div class="live-badge">● CONNECTED</div>
+  </div>
+
+  <div class="wallet-amount" id="walletBalance">₹ --</div>
+
+  <div class="wallet-bottom">
+   <span>Wallet Account</span>
+   <strong id="walletStatus">CHECKING...</strong>
+  </div>
+ </section>
+
+ <!-- PACKAGES -->
+
+ <section class="section">
+  <div class="section-heading">
+   <h2>Choose Your Package</h2>
+   <span>01 / SELECT</span>
+  </div>
+
+  <div class="package-list" id="packageList">
+
+   <div class="package-card">
+    <div class="package-name">Loading Packages</div>
+   </div>
+
+  </div>
+ </section>
+
+ <!-- SUMMARY -->
+
+ <section class="summary" id="summary">
+  <div class="summary-title">✦ YOUR REINVESTMENT SUMMARY</div>
+
+  <div class="summary-row">
+   <span>Selected Package</span>
+   <strong id="sumName">--</strong>
+  </div>
+
+  <div class="summary-row">
+   <span>Investment Amount</span>
+   <strong id="sumAmount">--</strong>
+  </div>
+
+  <div class="summary-row">
+   <span>Configured Daily ROI</span>
+   <strong id="sumDaily">--</strong>
+  </div>
+
+  <div class="summary-row">
+   <span>ROI Duration</span>
+   <strong>25 Days</strong>
+  </div>
+
+  <div class="summary-row">
+   <span>Configured Total ROI</span>
+   <strong id="sumROI">--</strong>
+  </div>
+
+  <div class="summary-row total">
+   <span>Balance After Reinvestment</span>
+   <strong id="sumBalance">--</strong>
+  </div>
+
+  <button class="reinvest-button" id="reinvestButton" onclick="openConfirmation()" disabled>
+   CONFIRM REINVESTMENT →
+  </button>
+ </section>
+
+ <div class="message" id="message"></div>
+
+ <!-- SUCCESS RECEIPT -->
+
+ <section class="success-receipt" id="successReceipt">
+  <div class="receipt-heading">✓ REINVESTMENT SUCCESSFUL</div>
+  <div class="receipt-details" id="receiptDetails"></div>
+  <button class="receipt-button" onclick="location.href='roi.html'">
+   VIEW ROI DASHBOARD →
+  </button>
+ </section>
+
+ <!-- PROCESS -->
+
+ <section class="section">
+  <div class="section-heading">
+   <h2>How Reinvestment Works</h2>
+   <span>02 / PROCESS</span>
+  </div>
+
+  <div class="steps">
+   <div class="step">
+    <div class="step-icon">💰</div>
+    <h3>01. Wallet</h3>
+    <p>Check your available wallet balance.</p>
+   </div>
+
+   <div class="step">
+    <div class="step-icon">💎</div>
+    <h3>02. Package</h3>
+    <p>Select an available package.</p>
+   </div>
+
+   <div class="step">
+    <div class="step-icon">🔐</div>
+    <h3>03. Confirm</h3>
+    <p>Review and authorize the request.</p>
+   </div>
+
+   <div class="step">
+    <div class="step-icon">✓</div>
+    <h3>04. Activation</h3>
+    <p>Server verifies and processes the transaction.</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- SECURITY -->
+
+ <section class="security">
+  <div class="security-title">🛡 SECURE TRANSACTION INFORMATION</div>
+  <p>
+   Reinvestment requests are processed through the BRJ EMPIRE
+   secure server-side transaction function. Wallet deductions
+   are not performed directly by this page.
+   Each request uses a unique transaction key to protect
+   against duplicate processing.
+   Package rates displayed here are the currently configured
+   rates and are not a guarantee of future earnings.
+  </p>
+ </section>
+
+ <div class="footer">
+  BRJ EMPIRE · PREMIUM MEMBER SERVICES<br>
+  OFFICIAL REINVESTMENT CENTER
+ </div>
+
+</main>
+
+<!-- CONFIRMATION MODAL -->
+
+<div class="overlay" id="confirmationModal">
+ <div class="modal">
+
+  <div class="modal-icon">🔐</div>
+
+  <h2>Confirm Reinvestment</h2>
+
+  <p>
+   Please review your transaction details carefully.
+   Your wallet balance will be debited after successful
+   server-side verification.
+  </p>
+
+  <div class="modal-details">
+   <div class="modal-row">
+    <span>Package</span>
+    <strong id="modalName">--</strong>
+   </div>
+
+   <div class="modal-row">
+    <span>Investment</span>
+    <strong id="modalAmount">--</strong>
+   </div>
+
+   <div class="modal-row">
+    <span>Daily ROI</span>
+    <strong id="modalDaily">--</strong>
+   </div>
+
+   <div class="modal-row">
+    <span>Duration</span>
+    <strong>25 Days</strong>
+   </div>
+
+   <div class="modal-row">
+    <span>Remaining Balance</span>
+    <strong id="modalBalance">--</strong>
+   </div>
+  </div>
+
+  <div class="modal-actions">
+   <button class="cancel-btn" id="cancelButton" onclick="closeConfirmation()">
+    CANCEL
+   </button>
+
+   <button class="confirm-btn" id="confirmButton" onclick="processReinvest()">
+    CONFIRM →
+   </button>
+  </div>
+
+ </div>
+</div>
+
+<script>
+"use strict";
+
+/* ==================================
+   BRJ EMPIRE REINVEST ENGINE
+================================== */
+
+let db=null;
+let currentUser=null;
+let wallet=null;
+let packages=[];
+let selectedPackage=null;
+let processing=false;
+
+const PACKAGE_IDS={
+ starter:"c01584c2-3b23-4319-8360-d0dede5b16f9",
+ pro:"c55bd393-9ec3-4276-9a99-b0751b2c515d",
+ vip:"b882c977-6283-4558-827d-0a62f954f0f1"
+};
+
+const EXPECTED_PACKAGES={
+ "c01584c2-3b23-4319-8360-d0dede5b16f9":{
+  name:"Starter",
+  price:200,
+  daily:5
+ },
+ "c55bd393-9ec3-4276-9a99-b0751b2c515d":{
+  name:"Pro",
+  price:500,
+  daily:12
+ },
+ "b882c977-6283-4558-827d-0a62f954f0f1":{
+  name:"VIP",
+  price:1000,
+  daily:25
+ }
+};
+
+const $=id=>document.getElementById(id);
+
+function getDatabase(){
+ return window.brjSupabase || window.supabaseClient || null;
+}
+
+function money(value){
+ return "₹"+Number(value||0).toLocaleString("en-IN",{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ });
+}
+
+function showMessage(message,type){
+ const box=$("message");
+ box.className="message "+type;
+ box.textContent=message;
+}
+
+function clearMessage(){
+ $("message").className="message";
+ $("message").textContent="";
+}
+
+function getRequestKey(packageId){
+ const storageKey=
+  "brj_reinvest_"+currentUser.id+"_"+packageId;
+
+ let key=sessionStorage.getItem(storageKey);
+
+ if(!key){
+  if(!crypto.randomUUID){
+   throw new Error("Secure request ID is unavailable. Update your browser.");
+  }
+
+  key=crypto.randomUUID();
+  sessionStorage.setItem(storageKey,key);
+ }
+
+ return key;
+}
+
+function clearRequestKey(packageId){
+ const storageKey=
+  "brj_reinvest_"+currentUser.id+"_"+packageId;
+
+ sessionStorage.removeItem(storageKey);
+}
+
+/* ==================================
+   INITIALIZATION
+================================== */
+
+async function initialize(){
+
+ try{
+
+  db=getDatabase();
+
+  if(!db){
+   throw new Error(
+    "Supabase client not found. Check supabase.js."
+   );
+  }
+
+  const {data,error}=await db.auth.getUser();
+
+  if(error)throw error;
+
+  currentUser=data.user;
+
+  if(!currentUser){
+   location.href="index.html";
+   return;
+  }
+
+  await loadWallet();
+  await loadPackages();
+
+ }catch(error){
+
+  console.error(error);
+
+  $("walletStatus").textContent="CONNECTION ERROR";
+
+  showMessage(
+   error.message||"Unable to initialize reinvestment.",
+   "error"
+  );
+
+ }
+
+}
+
+/* ==================================
+   WALLET
+================================== */
+
+async function loadWallet(){
+
+ const {data,error}=await db
+  .from("wallets")
+  .select("id,available_balance")
+  .eq("user_id",currentUser.id);
+
+ if(error)throw error;
+
+ if(!data||data.length!==1){
+  throw new Error("Wallet missing or configuration error.");
+ }
+
+ wallet=data[0];
+
+ updateWalletUI();
+
+}
+
+function updateWalletUI(){
+
+ const balance=Number(wallet.available_balance);
+
+ $("walletBalance").textContent=money(balance);
+ $("walletStatus").textContent="WALLET VERIFIED";
+
+ $("walletStatus").style.color="#56d59b";
+
+ updateSummary();
+
+}
+
+/* ==================================
+   PACKAGES
+================================== */
+
+async function loadPackages(){
+
+ const {data:packageRows,error:packageError}=await db
+  .from("brj_packages")
+  .select("id,package_name,package_price,duration_days,is_active")
+  .eq("is_active",true);
+
+ if(packageError)throw packageError;
+
+ const {data:roiRows,error:roiError}=await db
+  .from("brj_roi_settings")
+  .select("package_id,daily_rate,duration_days,is_active")
+  .eq("is_active",true);
+
+ if(roiError)throw roiError;
+
+ const roiMap=new Map(
+  (roiRows||[]).map(r=>[String(r.package_id),r])
+ );
+
+ packages=(packageRows||[])
+  .map(pkg=>{
+
+   const expected=EXPECTED_PACKAGES[String(pkg.id)];
+   const roi=roiMap.get(String(pkg.id));
+
+   if(!expected||!roi)return null;
+
+   const price=Number(pkg.package_price);
+   const daily=Number(roi.daily_rate);
+   const duration=Number(roi.duration_days);
+
+   if(
+    !Number.isFinite(price)||
+    !Number.isFinite(daily)||
+    price!==expected.price||
+    daily!==expected.daily||
+    duration!==25||
+    Number(pkg.duration_days)!==25
+   ){
+    return null;
+   }
+
+   return{
+    id:pkg.id,
+    name:pkg.package_name,
+    price,
+    daily,
+    duration,
+    totalROI:daily*duration,
+    isActive:pkg.is_active===true
+   };
+
+  })
+  .filter(Boolean)
+  .sort((a,b)=>a.price-b.price);
+
+ renderPackages();
+
+}
+
+function renderPackages(){
+
+ const container=$("packageList");
+ container.innerHTML="";
+
+ if(!packages.length){
+
+  container.textContent="No eligible packages available.";
+  return;
+
+ }
+
+ packages.forEach(pkg=>{
+
+  const card=document.createElement("div");
+
+  card.className=
+   "package-card"+
+   (pkg.name.toLowerCase()==="pro"?" featured":"");
+
+  card.dataset.id=pkg.id;
+
+  const top=document.createElement("div");
+  top.className="package-top";
+
+  const name=document.createElement("div");
+  name.className="package-name";
+  name.textContent=pkg.name.toUpperCase();
+
+  const label=document.createElement("div");
+  label.className="package-label";
+  label.textContent=
+   pkg.name.toLowerCase()==="pro"?"POPULAR":
+   pkg.name.toLowerCase()==="vip"?"PREMIUM":"STARTER";
+
+  top.append(name,label);
+
+  const price=document.createElement("div");
+  price.className="package-price";
+  price.textContent=money(pkg.price);
+
+  const priceSmall=document.createElement("small");
+  priceSmall.textContent=" / PACKAGE";
+  price.appendChild(priceSmall);
+
+  const divider=document.createElement("div");
+  divider.className="package-divider";
+
+  const metrics=document.createElement("div");
+  metrics.className="package-metrics";
+
+  const items=[
+   ["DAILY ROI",money(pkg.daily),"green"],
+   ["DURATION",pkg.duration+" Days",""],
+   ["TOTAL ROI",money(pkg.totalROI),"gold"],
+   ["TOTAL INCLUDING PRINCIPAL",money(pkg.price+pkg.totalROI),"gold"]
+  ];
+
+  items.forEach(item=>{
+
+   const metric=document.createElement("div");
+   metric.className="metric";
+
+   const small=document.createElement("small");
+   small.textContent=item[0];
+
+   const strong=document.createElement("strong");
+   strong.className=item[2];
+   strong.textContent=item[1];
+
+   metric.append(small,strong);
+   metrics.appendChild(metric);
+
+  });
+
+  const button=document.createElement("button");
+  button.className="select-package";
+  button.textContent="SELECT PACKAGE →";
+
+  button.addEventListener("click",()=>{
+   selectPackage(pkg);
+  });
+
+  card.append(top,price,divider,metrics,button);
+  container.appendChild(card);
+
+ });
+
+}
+
+/* ==================================
+   PACKAGE SELECTION
+================================== */
+
+function selectPackage(pkg){
+
+ if(processing)return;
+
+ selectedPackage=pkg;
+
+ document.querySelectorAll(".package-card").forEach(card=>{
+  card.classList.toggle(
+   "selected",
+   card.dataset.id===String(pkg.id)
+  );
+ });
+
+ $("summary").classList.add("show");
+
+ updateSummary();
+
+ $("summary").scrollIntoView({
+  behavior:"smooth",
+  block:"nearest"
+ });
+
+ clearMessage();
+
+}
+
+function updateSummary(){
+
+ if(!selectedPackage||!wallet)return;
+
+ const p=selectedPackage;
+ const balance=Number(wallet.available_balance);
+
+ $("sumName").textContent=p.name;
+ $("sumAmount").textContent=money(p.price);
+ $("sumDaily").textContent=money(p.daily);
+ $("sumROI").textContent=money(p.totalROI);
+ $("sumBalance").textContent=money(balance-p.price);
+
+ const enough=balance>=p.price;
+
+ $("reinvestButton").disabled=!enough||processing;
+
+ $("reinvestButton").textContent=
+  enough?"CONFIRM REINVESTMENT →":"INSUFFICIENT WALLET BALANCE";
+
+}
+
+/* ==================================
+   CONFIRMATION
+================================== */
+
+function openConfirmation(){
+
+ if(!selectedPackage||processing)return;
+
+ const p=selectedPackage;
+ const balance=Number(wallet.available_balance);
+
+ if(balance<p.price){
+  showMessage("Insufficient wallet balance.","error");
+  return;
+ }
+
+ $("modalName").textContent=p.name;
+ $("modalAmount").textContent=money(p.price);
+ $("modalDaily").textContent=money(p.daily);
+ $("modalBalance").textContent=money(balance-p.price);
+
+ $("confirmationModal").classList.add("show");
+
+}
+
+function closeConfirmation(){
+
+ if(processing)return;
+
+ $("confirmationModal").classList.remove("show");
+
+}
+
+/* ==================================
+   SECURE REINVEST RPC
+================================== */
+
+async function processReinvest(){
+
+ if(processing||!selectedPackage||!currentUser)return;
+
+ const p=selectedPackage;
+
+ if(Number(wallet.available_balance)<p.price){
+  closeConfirmation();
+  showMessage("Insufficient wallet balance.","error");
+  return;
+ }
+
+ processing=true;
+
+ $("confirmButton").disabled=true;
+ $("cancelButton").disabled=true;
+ $("confirmButton").textContent="PROCESSING...";
+
+ $("reinvestButton").disabled=true;
+
+ try{
+
+  /*
+   Same request key is reused after uncertain network
+   failures. This prevents accidental duplicate debits.
+  */
+
+  const requestKey=getRequestKey(p.id);
+
+  const {data,error}=await db.rpc("brj_wallet_reinvest",{
+   p_package_id:p.id,
+   p_request_key:requestKey
+  });
+
+  if(error)throw error;
+
+  let result=data;
+
+  if(typeof result==="string"){
+   result=JSON.parse(result);
+  }
+
+  if(!result||result.success!==true){
+   throw new Error(
+    result?.message||"Reinvestment unsuccessful."
+   );
+  }
+
+  /*
+   Clear key only after successful server confirmation.
+  */
+
+  clearRequestKey(p.id);
+
+  if(result.balance!==undefined){
+   wallet.available_balance=Number(result.balance);
+  }else{
+   await loadWallet();
+  }
+
+  $("walletBalance").textContent=
+   money(wallet.available_balance);
+
+  $("walletStatus").textContent="TRANSACTION VERIFIED";
+
+  $("walletStatus").style.color="#56d59b";
+
+  $("confirmationModal").classList.remove("show");
+
+  $("successReceipt").classList.add("show");
+
+  $("receiptDetails").textContent=
+   "Purchase ID: "+result.purchase_id+
+   "\nPackage: "+result.package_name+
+   "\nInvestment: "+money(result.amount)+
+   "\nDaily ROI: "+money(result.daily_roi)+
+   "\nDuration: "+result.duration_days+" Days"+
+   "\nNew Wallet Balance: "+money(result.balance);
+
+  showMessage(
+   "Reinvestment completed successfully. Your package has been activated.",
+   "success"
+  );
+
+  selectedPackage=null;
+
+  document.querySelectorAll(".package-card").forEach(card=>{
+   card.classList.remove("selected");
+  });
+
+  $("summary").classList.remove("show");
+
+  $("successReceipt").scrollIntoView({
+   behavior:"smooth",
+   block:"center"
+  });
+
+ }catch(error){
+
+  console.error("BRJ REINVEST ERROR:",error);
+
+  /*
+   Keep the same request key after uncertain errors.
+   Retrying uses the same idempotency key.
+  */
+
+  showMessage(
+   error.message||
+   "Transaction could not be confirmed. Refresh and verify before retrying.",
+   "error"
+  );
+
+ }finally{
+
+  processing=false;
+
+  $("confirmButton").disabled=false;
+  $("cancelButton").disabled=false;
+
+  $("confirmButton").textContent="CONFIRM →";
+
+  updateSummary();
+
+ }
+
+}
+
+/* ==================================
+   START
+================================== */
+
+window.addEventListener("load",initialize);
+
+</script>
+
+</body>
+</html>
