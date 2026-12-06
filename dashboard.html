@@ -96,10 +96,7 @@ white-space:nowrap;
 
 .brand span,.sidebar-brand span{color:var(--gold)}
 
-.header-actions{
-display:flex;
-gap:8px;
-}
+.header-actions{display:flex;gap:8px}
 
 .wrapper{
 max-width:1150px;
@@ -175,13 +172,9 @@ color:#70e5ad;
 border:1px solid #28513c;
 font-size:10px;
 font-weight:800;
-letter-spacing:.5px;
 }
 
-.member-id{
-font-size:11px;
-color:#b2bdcc;
-}
+.member-id{font-size:11px;color:#b2bdcc}
 
 /* SECTION */
 
@@ -195,10 +188,7 @@ gap:10px;
 margin-bottom:14px;
 }
 
-.section-head h2{
-font-size:17px;
-font-weight:850;
-}
+.section-head h2{font-size:17px;font-weight:850}
 
 .section-head span{
 font-size:9px;
@@ -265,11 +255,7 @@ letter-spacing:-1px;
 overflow-wrap:anywhere;
 }
 
-.balance-note{
-color:#a0aabb;
-font-size:11px;
-margin-top:8px;
-}
+.balance-note{color:#a0aabb;font-size:11px;margin-top:8px}
 
 .wallet-actions{
 display:grid;
@@ -290,7 +276,6 @@ transition:.2s;
 background:linear-gradient(135deg,#f5d681,#d5a541);
 color:#17140d;
 border:1px solid #f5d681;
-box-shadow:0 5px 15px rgba(213,165,65,.12);
 }
 
 .btn-dark{
@@ -321,10 +306,7 @@ transition:.2s;
 
 .quick:active{transform:scale(.96)}
 
-.quick-icon{
-font-size:22px;
-margin-bottom:9px;
-}
+.quick-icon{font-size:22px;margin-bottom:9px}
 
 .quick span{
 font-size:10px;
@@ -354,10 +336,7 @@ font-size:12px;
 
 .row:last-child{border-bottom:none}
 .row span:first-child{color:var(--muted)}
-.row span:last-child{
-text-align:right;
-overflow-wrap:anywhere;
-}
+.row span:last-child{text-align:right;overflow-wrap:anywhere}
 
 /* PACKAGES */
 
@@ -455,7 +434,7 @@ margin-top:16px;
 }
 
 .package-detail{
-padding:11px;
+padding:12px 10px;
 border:1px solid rgba(255,255,255,.07);
 border-radius:12px;
 background:rgba(0,0,0,.16);
@@ -471,11 +450,22 @@ letter-spacing:.6px;
 .package-detail strong{
 display:block;
 color:#f2f4f7;
-font-size:13px;
-margin-top:5px;
+font-size:14px;
+margin-top:6px;
 }
 
 .package-detail strong.gold{color:var(--gold2)}
+
+.package-detail.total{
+border-color:rgba(230,187,88,.35);
+background:rgba(230,187,88,.07);
+}
+
+.package-detail.profit{
+border-color:rgba(82,221,161,.18);
+}
+
+.package-detail.profit strong{color:var(--green)}
 
 .package button{
 width:100%;
@@ -513,6 +503,28 @@ color:var(--gold2);
 font-size:8px;
 font-weight:900;
 letter-spacing:.6px;
+}
+
+/* PAYOUT EXPLANATION */
+
+.payout-note{
+margin-top:16px;
+padding:16px;
+border:1px solid rgba(230,187,88,.22);
+border-radius:15px;
+background:linear-gradient(145deg,#1b1b19,#111823);
+}
+
+.payout-note h4{
+color:var(--gold2);
+font-size:12px;
+margin-bottom:7px;
+}
+
+.payout-note p{
+color:#a8b2c0;
+font-size:11px;
+line-height:1.8;
 }
 
 /* REFERRAL */
@@ -601,6 +613,7 @@ font-size:21px;
 
 .kyc-info{flex:1;min-width:0}
 .kyc-info h3{font-size:13px}
+
 .kyc-info p{
 color:var(--muted);
 font-size:10px;
@@ -686,10 +699,7 @@ font-weight:650;
 
 .bottom-nav a.active{color:var(--gold)}
 
-.nav-icon{
-font-size:19px;
-margin-bottom:4px;
-}
+.nav-icon{font-size:19px;margin-bottom:4px}
 
 /* SUPPORT */
 
@@ -882,6 +892,7 @@ font-size:12px;
 
 <header>
 <div class="header-inner">
+
 <button class="icon-btn menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
 
 <div class="brand">BRJ <span>EMPIRE</span></div>
@@ -890,6 +901,7 @@ font-size:12px;
 <button class="icon-btn" onclick="location.href='notifications.html'" aria-label="Notifications">♧</button>
 <button class="icon-btn" onclick="goProfile()" aria-label="Profile">👤</button>
 </div>
+
 </div>
 </header>
 
@@ -937,6 +949,8 @@ font-size:12px;
 
 <main class="wrapper">
 
+<!-- HERO -->
+
 <section class="hero">
 
 <div class="hero-label">✦ BRJ EMPIRE · MEMBER PORTAL</div>
@@ -951,6 +965,8 @@ font-size:12px;
 </div>
 
 </section>
+
+<!-- WALLET -->
 
 <section class="section" id="walletSection">
 
@@ -972,6 +988,8 @@ font-size:12px;
 
 </div>
 </section>
+
+<!-- QUICK SERVICES -->
 
 <section class="section">
 
@@ -1005,6 +1023,8 @@ font-size:12px;
 </div>
 </section>
 
+<!-- ROI -->
+
 <section class="section" id="roiSection">
 
 <div class="section-head">
@@ -1037,6 +1057,8 @@ font-size:12px;
 </div>
 </section>
 
+<!-- MEMBERSHIP PACKAGES -->
+
 <section class="section" id="packagesSection">
 
 <div class="section-head">
@@ -1046,155 +1068,251 @@ font-size:12px;
 
 <div class="packages">
 
+<!-- STARTER -->
+
 <div class="package">
 
 <div class="package-tag">BRJ STARTER</div>
+
 <h3>Starter Package</h3>
+
 <div class="price">₹200</div>
-<p class="package-description">Starter membership package.</p>
+
+<p class="package-description">Starter membership package · 25 Days.</p>
 
 <div class="package-details">
+
 <div class="package-detail">
-<small>DAILY ROI</small>
-<strong class="gold">₹5</strong>
+<small>DAILY PROFIT</small>
+<strong class="gold">₹2</strong>
 </div>
+
 <div class="package-detail">
 <small>DURATION</small>
 <strong>25 Days</strong>
 </div>
+
 <div class="package-detail">
-<small>25-DAY ROI</small>
-<strong>₹125</strong>
+<small>FUND RECOVERY</small>
+<strong>₹200</strong>
 </div>
-<div class="package-detail">
-<small>PACKAGE TOTAL</small>
-<strong class="gold">₹325</strong>
+
+<div class="package-detail profit">
+<small>25-DAY PROFIT</small>
+<strong>₹50</strong>
 </div>
+
+<div class="package-detail total" style="grid-column:1/-1">
+<small>TOTAL PAYOUT</small>
+<strong class="gold">₹250</strong>
+</div>
+
 </div>
 
 <button onclick="selectPackage('Starter',200)">SELECT PACKAGE →</button>
+
 </div>
+
+<!-- PRO -->
 
 <div class="package pro">
 
 <div class="package-tag">★ BRJ PRO</div>
+
 <h3>Pro Package</h3>
+
 <div class="price">₹500</div>
-<p class="package-description">Pro membership package.</p>
+
+<p class="package-description">Pro membership package · 25 Days.</p>
 
 <div class="package-details">
+
 <div class="package-detail">
-<small>DAILY ROI</small>
-<strong class="gold">₹12</strong>
+<small>DAILY PROFIT</small>
+<strong class="gold">₹5</strong>
 </div>
+
 <div class="package-detail">
 <small>DURATION</small>
 <strong>25 Days</strong>
 </div>
+
 <div class="package-detail">
-<small>25-DAY ROI</small>
-<strong>₹300</strong>
+<small>FUND RECOVERY</small>
+<strong>₹500</strong>
 </div>
-<div class="package-detail">
-<small>PACKAGE TOTAL</small>
-<strong class="gold">₹800</strong>
+
+<div class="package-detail profit">
+<small>25-DAY PROFIT</small>
+<strong>₹125</strong>
 </div>
+
+<div class="package-detail total" style="grid-column:1/-1">
+<small>TOTAL PAYOUT</small>
+<strong class="gold">₹625</strong>
+</div>
+
 </div>
 
 <button onclick="selectPackage('Pro',500)">SELECT PACKAGE →</button>
+
 </div>
+
+<!-- VIP -->
 
 <div class="package vip">
 
 <div class="package-tag">✦ BRJ VIP</div>
+
 <h3>VIP Package</h3>
+
 <div class="price">₹1,000</div>
-<p class="package-description">VIP membership package.</p>
+
+<p class="package-description">VIP membership package · 25 Days.</p>
 
 <div class="package-details">
+
 <div class="package-detail">
-<small>DAILY ROI</small>
-<strong class="gold">₹25</strong>
+<small>DAILY PROFIT</small>
+<strong class="gold">₹10</strong>
 </div>
+
 <div class="package-detail">
 <small>DURATION</small>
 <strong>25 Days</strong>
 </div>
+
 <div class="package-detail">
-<small>25-DAY ROI</small>
-<strong>₹625</strong>
+<small>FUND RECOVERY</small>
+<strong>₹1,000</strong>
 </div>
-<div class="package-detail">
-<small>PACKAGE TOTAL</small>
-<strong class="gold">₹1,625</strong>
+
+<div class="package-detail profit">
+<small>25-DAY PROFIT</small>
+<strong>₹250</strong>
 </div>
+
+<div class="package-detail total" style="grid-column:1/-1">
+<small>TOTAL PAYOUT</small>
+<strong class="gold">₹1,250</strong>
+</div>
+
 </div>
 
 <button onclick="selectPackage('VIP',1000)">SELECT PACKAGE →</button>
+
 </div>
+
+<!-- PREMIUM -->
 
 <div class="package premium">
 
 <div class="package-badge">PREMIUM</div>
+
 <div class="package-tag">✦ BRJ PREMIUM</div>
+
 <h3>Premium Package</h3>
+
 <div class="price">₹5,000</div>
-<p class="package-description">Premium membership package.</p>
+
+<p class="package-description">Premium membership package · 25 Days.</p>
 
 <div class="package-details">
+
 <div class="package-detail">
-<small>DAILY ROI</small>
-<strong class="gold">₹250</strong>
+<small>DAILY PROFIT</small>
+<strong class="gold">₹50</strong>
 </div>
+
 <div class="package-detail">
 <small>DURATION</small>
 <strong>25 Days</strong>
 </div>
+
 <div class="package-detail">
-<small>25-DAY ROI</small>
-<strong>₹6,250</strong>
+<small>FUND RECOVERY</small>
+<strong>₹5,000</strong>
 </div>
-<div class="package-detail">
-<small>PACKAGE TOTAL</small>
-<strong class="gold">₹11,250</strong>
+
+<div class="package-detail profit">
+<small>25-DAY PROFIT</small>
+<strong>₹1,250</strong>
 </div>
+
+<div class="package-detail total" style="grid-column:1/-1">
+<small>TOTAL PAYOUT</small>
+<strong class="gold">₹6,250</strong>
+</div>
+
 </div>
 
 <button onclick="selectPackage('Premium',5000)">SELECT PACKAGE →</button>
+
 </div>
+
+<!-- ELITE -->
 
 <div class="package elite">
 
 <div class="package-badge">ELITE</div>
+
 <div class="package-tag">✦ BRJ ELITE</div>
+
 <h3>Elite Package</h3>
+
 <div class="price">₹10,000</div>
-<p class="package-description">Elite membership package.</p>
+
+<p class="package-description">Elite membership package · 25 Days.</p>
 
 <div class="package-details">
+
 <div class="package-detail">
-<small>DAILY ROI</small>
-<strong class="gold">₹500</strong>
+<small>DAILY PROFIT</small>
+<strong class="gold">₹100</strong>
 </div>
+
 <div class="package-detail">
 <small>DURATION</small>
 <strong>25 Days</strong>
 </div>
+
 <div class="package-detail">
-<small>25-DAY ROI</small>
-<strong>₹12,500</strong>
+<small>FUND RECOVERY</small>
+<strong>₹10,000</strong>
 </div>
-<div class="package-detail">
-<small>PACKAGE TOTAL</small>
-<strong class="gold">₹22,500</strong>
+
+<div class="package-detail profit">
+<small>25-DAY PROFIT</small>
+<strong>₹2,500</strong>
 </div>
+
+<div class="package-detail total" style="grid-column:1/-1">
+<small>TOTAL PAYOUT</small>
+<strong class="gold">₹12,500</strong>
+</div>
+
 </div>
 
 <button onclick="selectPackage('Elite',10000)">SELECT PACKAGE →</button>
+
 </div>
 
 </div>
+
+<div class="payout-note">
+
+<h4>✦ 25-DAY PACKAGE BREAKDOWN</h4>
+
+<p>
+Fund Recovery + 25-Day Profit = Total Payout.<br>
+Package fund is counted only once. No additional fund amount is added to the total payout.
+</p>
+
+</div>
+
 </section>
+
+<!-- REFERRAL -->
 
 <section class="section">
 
@@ -1213,6 +1331,8 @@ font-size:12px;
 
 </div>
 </section>
+
+<!-- KYC -->
 
 <section class="section">
 
@@ -1233,6 +1353,8 @@ font-size:12px;
 
 </div>
 </section>
+
+<!-- ACCOUNT INFORMATION -->
 
 <section class="section">
 
@@ -1270,6 +1392,8 @@ font-size:12px;
 </div>
 </section>
 
+<!-- HISTORY -->
+
 <section class="section" id="historySection">
 
 <button class="history-btn" onclick="openHistory()">
@@ -1289,6 +1413,8 @@ Official member services and account information.
 </div>
 
 </main>
+
+<!-- BOTTOM NAV -->
 
 <div class="bottom-nav">
 
@@ -1314,148 +1440,246 @@ Settings
 
 </div>
 
-<a class="support-float" href="https://t.me/LEON_DIWAPAY" target="_blank" rel="noopener" aria-label="Support">➤</a>
+<!-- SUPPORT -->
+
+<a class="support-float"
+href="https://t.me/LEON_DIWAPAY"
+target="_blank"
+rel="noopener"
+aria-label="Support">➤</a>
 
 <div class="toast" id="toast"></div>
 
 <script>
+
 let currentUser=null;
 let currentMemberId="";
 let referralCode="";
 
 const db=window.brjSupabase||window.supabaseClient;
 
+/* TOAST */
+
 function showToast(message){
+
 const toast=document.getElementById("toast");
+
 toast.textContent=message;
 toast.classList.add("show");
+
 clearTimeout(window.toastTimer);
-window.toastTimer=setTimeout(()=>toast.classList.remove("show"),2800);
+
+window.toastTimer=setTimeout(()=>{
+toast.classList.remove("show");
+},2800);
+
 }
 
+/* SIDEBAR */
+
 function toggleMenu(){
+
 document.getElementById("sidebar").classList.toggle("open");
+
 document.getElementById("sideOverlay").classList.toggle("show");
+
 }
 
 function closeSideMenu(){
+
 document.getElementById("sidebar").classList.remove("open");
+
 document.getElementById("sideOverlay").classList.remove("show");
+
 }
 
-function goProfile(){location.href="profile.html"}
-function goDeposit(){location.href="deposit.html"}
-function goWithdraw(){location.href="withdrawal.html"}
+/* NAVIGATION */
+
+function goProfile(){
+location.href="profile.html";
+}
+
+function goDeposit(){
+location.href="deposit.html";
+}
+
+function goWithdraw(){
+location.href="withdrawal.html";
+}
 
 function openHistory(){
+
 closeSideMenu();
+
 location.href="transactions.html";
+
 }
+
+/* PACKAGE SELECTION */
 
 function selectPackage(name,amount){
-location.href="deposit.html?package="+encodeURIComponent(name)+"&amount="+amount;
+
+if(!currentUser){
+
+showToast("Please login first.");
+
+return;
+
 }
 
-function setText(id,value){
-const element=document.getElementById(id);
-if(element)element.textContent=value;
+const params=new URLSearchParams();
+
+params.set("package",name);
+params.set("amount",amount);
+
+location.href="deposit.html?"+params.toString();
+
 }
+
+/* TEXT HELPER */
+
+function setText(id,value){
+
+const element=document.getElementById(id);
+
+if(element){
+
+element.textContent=value;
+
+}
+
+}
+
+/* REFERRAL */
 
 async function loadReferralLink(){
 
 const input=document.getElementById("referralLink");
+
 input.value="Loading invitation...";
 
 if(!db||!currentUser){
+
 input.value="Referral unavailable";
+
 return;
+
 }
 
 try{
 
 const {data:profile,error}=await db
+
 .from("profiles")
+
 .select("referral_code")
+
 .eq("id",currentUser.id)
+
 .maybeSingle();
 
 if(error)throw error;
 
 if(!profile||!profile.referral_code){
+
 referralCode="";
+
 input.value="Referral code not available";
-console.error("Referral code missing in profiles table.");
+
+console.error("Referral code missing.");
+
 return;
+
 }
 
 referralCode=String(profile.referral_code).trim().toUpperCase();
 
 if(!referralCode){
+
 input.value="Referral code not available";
+
 return;
+
 }
 
 const link="https://brjx-empire.is-a-dev.site/?ref="+encodeURIComponent(referralCode);
 
 input.value=link;
 
-console.log("BRJ Referral Code:",referralCode);
-
 }catch(error){
 
 console.error("Referral loading error:",error);
 
 referralCode="";
+
 input.value="Unable to load referral";
 
 }
 
 }
 
+/* COPY REFERRAL */
+
 async function copyReferral(){
 
 if(!referralCode){
+
 showToast("Referral code not available.");
+
 return;
+
 }
 
 const input=document.getElementById("referralLink");
 
 if(!input.value.startsWith("https://brjx-empire.is-a-dev.site/")){
+
 showToast("Referral link is not ready.");
+
 return;
+
 }
 
 try{
 
 await navigator.clipboard.writeText(input.value);
+
 showToast("Referral link copied successfully!");
 
 }catch(error){
 
 input.focus();
+
 input.select();
 
 const copied=document.execCommand("copy");
 
-showToast(copied?"Referral link copied!":"Please copy the referral link manually.");
+showToast(copied?"Referral link copied!":"Please copy manually.");
 
 }
 
 }
+
+/* SHARE REFERRAL */
 
 async function shareReferral(){
 
 if(!referralCode){
+
 showToast("Referral code not available.");
+
 return;
+
 }
 
 const link=document.getElementById("referralLink").value;
 
 if(!link.startsWith("https://brjx-empire.is-a-dev.site/")){
+
 showToast("Referral link is not ready.");
+
 return;
+
 }
 
 if(navigator.share){
@@ -1463,15 +1687,21 @@ if(navigator.share){
 try{
 
 await navigator.share({
+
 title:"BRJ EMPIRE",
+
 text:"Join BRJ EMPIRE using my invitation link.",
+
 url:link
+
 });
 
 }catch(error){
 
 if(error.name!=="AbortError"){
+
 showToast("Unable to share invitation.");
+
 }
 
 }
@@ -1484,29 +1714,40 @@ await copyReferral();
 
 }
 
+/* LOGOUT */
+
 async function logout(){
 
 if(!db){
+
 location.href="index.html";
+
 return;
+
 }
 
 const {error}=await db.auth.signOut();
 
 if(error){
+
 showToast("Logout failed: "+error.message);
+
 return;
+
 }
 
 location.replace("index.html");
 
 }
 
+/* DASHBOARD LOAD */
+
 async function loadDashboard(){
 
 if(!db){
 
 showToast("Supabase connection unavailable.");
+
 setText("walletMessage","Database connection unavailable.");
 
 document.getElementById("referralLink").value="Database connection unavailable";
@@ -1522,33 +1763,53 @@ const {data,error}=await db.auth.getSession();
 if(error)throw error;
 
 if(!data.session){
+
 location.replace("index.html");
+
 return;
+
 }
 
 currentUser=data.session.user;
 
 const user=currentUser;
+
 const meta=user.user_metadata||{};
 
 const name=meta.full_name||meta.name||"Member";
+
 const mobile=meta.mobile||meta.phone||"Not provided";
 
 setText("memberName",name);
+
 setText("profileName",name);
+
 setText("profileEmail",user.email||"Not available");
+
 setText("profileMobile",mobile);
 
 if(user.created_at){
-setText("memberSince",new Date(user.created_at).toLocaleDateString("en-IN"));
+
+setText(
+
+"memberSince",
+
+new Date(user.created_at).toLocaleDateString("en-IN")
+
+);
+
 }
 
 /* OFFICIAL MEMBER ID */
 
 const {data:memberData,error:memberError}=await db
+
 .from("brj_member_ids")
+
 .select("member_id")
+
 .eq("user_id",user.id)
+
 .maybeSingle();
 
 if(memberError){
@@ -1556,7 +1817,9 @@ if(memberError){
 console.error("Member ID error:",memberError);
 
 setText("memberId","Unavailable");
+
 setText("memberIdRow","Unavailable");
+
 setText("sideMemberId","Unavailable");
 
 }else if(memberData&&memberData.member_id!==null){
@@ -1564,13 +1827,17 @@ setText("sideMemberId","Unavailable");
 currentMemberId=String(memberData.member_id);
 
 setText("memberId",currentMemberId);
+
 setText("memberIdRow",currentMemberId);
+
 setText("sideMemberId",currentMemberId);
 
 }else{
 
 setText("memberId","ID Pending");
+
 setText("memberIdRow","ID Pending");
+
 setText("sideMemberId","ID Pending");
 
 }
@@ -1584,9 +1851,13 @@ await loadReferralLink();
 /* WALLET */
 
 const {data:walletData,error:walletError}=await db
+
 .from("wallets")
+
 .select("available_balance")
+
 .eq("user_id",user.id)
+
 .maybeSingle();
 
 if(walletError){
@@ -1600,11 +1871,17 @@ setText("walletMessage","Unable to load wallet balance.");
 const balance=Number(walletData.available_balance||0);
 
 setText(
+
 "walletBalance",
+
 balance.toLocaleString("en-IN",{
+
 minimumFractionDigits:2,
+
 maximumFractionDigits:2
+
 })
+
 );
 
 setText("walletMessage","Verified wallet balance.");
@@ -1612,16 +1889,19 @@ setText("walletMessage","Verified wallet balance.");
 }else{
 
 setText("walletBalance","0.00");
+
 setText("walletMessage","Wallet record not found. Contact support.");
 
 }
 
 console.log("BRJ Member ID:",currentMemberId);
+
 console.log("BRJ Referral Code:",referralCode);
 
 }catch(error){
 
 console.error("Dashboard error:",error);
+
 showToast("Dashboard loading failed.");
 
 }
@@ -1635,7 +1915,9 @@ if(db){
 db.auth.onAuthStateChange((event,session)=>{
 
 if(event==="SIGNED_OUT"){
+
 location.replace("index.html");
+
 }
 
 });
@@ -1647,7 +1929,9 @@ location.replace("index.html");
 document.addEventListener("keydown",event=>{
 
 if(event.key==="Escape"){
+
 closeSideMenu();
+
 }
 
 });
