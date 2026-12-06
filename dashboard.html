@@ -1,125 +1,894 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080a10">
 <title>BRJ EMPIRE | Premium Member Portal</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script src="supabase.js"></script>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-:root{--bg:#080a10;--card:#111722;--gold:#e6bb58;--gold2:#ffe29a;--text:#f4f5f7;--muted:#8792a4;--border:#242e3c;--green:#56d59b}
-body{background:radial-gradient(ellipse at 50% -20%,#252014 0%,transparent 45%),var(--bg);color:var(--text);min-height:100vh}
+:root{
+--bg:#080a10;
+--bg2:#0d121b;
+--card:#111925;
+--card2:#151e2b;
+--gold:#e6bb58;
+--gold2:#ffe29a;
+--gold3:#bd8d32;
+--text:#f5f6fa;
+--muted:#8995a8;
+--border:#283447;
+--green:#52dda1;
+--red:#ff8994;
+--blue:#5cbcff;
+--purple:#bd9aff;
+--shadow:0 18px 50px rgba(0,0,0,.28);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+background:
+radial-gradient(ellipse at 50% -15%,rgba(190,143,53,.16),transparent 38%),
+radial-gradient(ellipse at 100% 50%,rgba(35,66,100,.12),transparent 38%),
+var(--bg);
+color:var(--text);
+min-height:100vh;
+padding-bottom:95px;
+}
+
 button,a{-webkit-tap-highlight-color:transparent}
 button{cursor:pointer}
-header{position:sticky;top:0;z-index:50;background:rgba(8,10,16,.96);backdrop-filter:blur(18px);border-bottom:1px solid #242b37}
-.header-inner{max-width:1100px;height:68px;margin:auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-size:19px;font-weight:900;letter-spacing:2px}
+a{text-decoration:none;color:inherit}
+
+header{
+position:sticky;
+top:0;
+z-index:100;
+background:rgba(8,10,16,.91);
+backdrop-filter:blur(22px);
+-webkit-backdrop-filter:blur(22px);
+border-bottom:1px solid rgba(230,187,88,.16);
+}
+
+.header-inner{
+max-width:1150px;
+height:70px;
+margin:auto;
+padding:0 17px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:13px;
+}
+
+.icon-btn{
+width:42px;
+height:42px;
+border:1px solid var(--border);
+background:linear-gradient(145deg,#182131,#101722);
+color:white;
+border-radius:14px;
+font-size:19px;
+}
+
+.menu-toggle{
+color:var(--gold);
+border-color:#5a492b;
+}
+
+.brand{
+font-size:19px;
+font-weight:950;
+letter-spacing:2px;
+white-space:nowrap;
+}
+
 .brand span,.sidebar-brand span{color:var(--gold)}
-.header-actions{display:flex;gap:9px}
-.icon-btn{width:41px;height:41px;border:1px solid #303746;background:#151b26;color:#fff;border-radius:13px;font-size:18px}
-.menu-toggle{color:var(--gold);border-color:#5a492b}
-.wrapper{max-width:1100px;margin:auto;padding:20px 15px 120px}
-.hero{position:relative;overflow:hidden;border:1px solid #68542f;border-radius:24px;padding:27px 22px;background:radial-gradient(circle at 100% 0%,rgba(230,187,88,.22),transparent 42%),linear-gradient(135deg,#292317,#141a25 55%,#101620);box-shadow:0 15px 45px #0005}
-.hero-label{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px}
-.hero h1{font-size:27px;margin-top:15px;overflow-wrap:anywhere}
-.hero p{color:#a4afbf;font-size:12px;margin-top:9px}
-.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
-.member-status{padding:9px 12px;border-radius:30px;background:#15291f;color:#67dca2;border:1px solid #28513c;font-size:10px}
-.member-id{font-size:11px;color:#a4afbf}
+
+.header-actions{
+display:flex;
+gap:8px;
+}
+
+.wrapper{
+max-width:1150px;
+margin:auto;
+padding:20px 15px 120px;
+}
+
+/* HERO */
+
+.hero{
+position:relative;
+overflow:hidden;
+border:1px solid rgba(230,187,88,.38);
+border-radius:25px;
+padding:27px 22px;
+background:
+radial-gradient(circle at 100% 0%,rgba(255,220,135,.19),transparent 40%),
+radial-gradient(circle at 0% 100%,rgba(91,76,43,.15),transparent 42%),
+linear-gradient(135deg,#272216,#151c28 55%,#101620);
+box-shadow:var(--shadow);
+}
+
+.hero:after{
+content:"";
+position:absolute;
+width:180px;
+height:180px;
+right:-75px;
+bottom:-105px;
+border:1px solid rgba(230,187,88,.18);
+border-radius:50%;
+box-shadow:0 0 0 20px rgba(230,187,88,.025),0 0 0 40px rgba(230,187,88,.02);
+pointer-events:none;
+}
+
+.hero-label{
+color:var(--gold);
+font-size:10px;
+font-weight:900;
+letter-spacing:2.5px;
+}
+
+.hero h1{
+font-size:27px;
+line-height:1.25;
+margin-top:16px;
+overflow-wrap:anywhere;
+}
+
+.hero h1 span{color:var(--gold2)}
+
+.hero p{
+color:#a8b2c0;
+font-size:12px;
+margin-top:9px;
+line-height:1.7;
+}
+
+.hero-bottom{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin-top:23px;
+flex-wrap:wrap;
+}
+
+.member-status{
+padding:9px 12px;
+border-radius:30px;
+background:#15291f;
+color:#70e5ad;
+border:1px solid #28513c;
+font-size:10px;
+font-weight:800;
+letter-spacing:.5px;
+}
+
+.member-id{
+font-size:11px;
+color:#b2bdcc;
+}
+
+/* SECTION */
+
 .section{margin-top:27px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.section-head h2{font-size:17px}
-.section-head span{font-size:10px;color:var(--muted);letter-spacing:1px}
-.wallet{border:1px solid #68542f;border-radius:21px;padding:23px;background:radial-gradient(circle at 100% 0%,rgba(230,187,88,.16),transparent 45%),linear-gradient(135deg,#292317,#171d27);box-shadow:0 12px 35px #0004}
-.wallet-top{display:flex;justify-content:space-between;align-items:center}
-.wallet-top small{color:#b4b2a7;font-size:12px}
-.wallet-icon{width:41px;height:41px;display:grid;place-items:center;border-radius:13px;background:#302819;font-size:20px}
-.balance{font-size:34px;font-weight:850;color:var(--gold2);margin-top:18px;overflow-wrap:anywhere}
-.balance-note{color:#8994a6;font-size:11px;margin-top:8px}
-.wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:21px}
-.btn-gold,.btn-dark{border-radius:12px;padding:14px 10px;font-size:12px;font-weight:800}
-.btn-gold{background:linear-gradient(135deg,#f0cc70,#d5a541);color:#17140d;border:none}
-.btn-dark{background:#151c27;border:1px solid #354052;color:#f0f2f5}
-.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.quick{border:1px solid var(--border);border-radius:16px;background:linear-gradient(145deg,#151c28,#10151e);text-decoration:none;color:white;padding:17px 5px;text-align:center;transition:.2s}
-.quick:active{transform:scale(.97)}
-.quick-icon{font-size:22px;margin-bottom:9px}
-.quick span{font-size:10px;color:#b7c0ce}
-.account{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:5px 17px}
-.row{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #232c39;font-size:12px}
+
+.section-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin-bottom:14px;
+}
+
+.section-head h2{
+font-size:17px;
+font-weight:850;
+}
+
+.section-head span{
+font-size:9px;
+color:var(--muted);
+letter-spacing:1.2px;
+font-weight:800;
+}
+
+/* WALLET */
+
+.wallet{
+position:relative;
+overflow:hidden;
+border:1px solid rgba(230,187,88,.48);
+border-radius:23px;
+padding:23px;
+background:
+radial-gradient(circle at 100% 0%,rgba(230,187,88,.2),transparent 43%),
+linear-gradient(135deg,#2b2417,#191f2b 70%);
+box-shadow:var(--shadow);
+}
+
+.wallet:after{
+content:"";
+position:absolute;
+width:140px;
+height:140px;
+right:-65px;
+bottom:-90px;
+border:1px solid rgba(255,226,154,.2);
+border-radius:50%;
+box-shadow:0 0 0 18px rgba(255,226,154,.025);
+}
+
+.wallet-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.wallet-top small{
+color:#c4bdab;
+font-size:12px;
+font-weight:700;
+}
+
+.wallet-icon{
+width:43px;
+height:43px;
+display:grid;
+place-items:center;
+border-radius:14px;
+background:#342b1c;
+border:1px solid #65512e;
+font-size:21px;
+}
+
+.balance{
+font-size:36px;
+font-weight:950;
+color:var(--gold2);
+margin-top:17px;
+letter-spacing:-1px;
+overflow-wrap:anywhere;
+}
+
+.balance-note{
+color:#a0aabb;
+font-size:11px;
+margin-top:8px;
+}
+
+.wallet-actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:11px;
+margin-top:22px;
+}
+
+.btn-gold,.btn-dark{
+border-radius:13px;
+padding:14px 10px;
+font-size:12px;
+font-weight:900;
+transition:.2s;
+}
+
+.btn-gold{
+background:linear-gradient(135deg,#f5d681,#d5a541);
+color:#17140d;
+border:1px solid #f5d681;
+box-shadow:0 5px 15px rgba(213,165,65,.12);
+}
+
+.btn-dark{
+background:#151d29;
+border:1px solid #39485e;
+color:#f0f2f5;
+}
+
+.btn-gold:active,.btn-dark:active{transform:scale(.97)}
+
+/* QUICK SERVICES */
+
+.quick-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+}
+
+.quick{
+border:1px solid var(--border);
+border-radius:17px;
+background:linear-gradient(145deg,#182231,#101620);
+color:white;
+padding:17px 4px;
+text-align:center;
+transition:.2s;
+}
+
+.quick:active{transform:scale(.96)}
+
+.quick-icon{
+font-size:22px;
+margin-bottom:9px;
+}
+
+.quick span{
+font-size:10px;
+color:#c0c9d6;
+font-weight:650;
+}
+
+/* ACCOUNT */
+
+.account{
+background:linear-gradient(145deg,#141d2a,#101620);
+border:1px solid var(--border);
+border-radius:18px;
+padding:5px 17px;
+box-shadow:0 8px 25px #0002;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+padding:15px 0;
+border-bottom:1px solid #263143;
+font-size:12px;
+}
+
 .row:last-child{border-bottom:none}
 .row span:first-child{color:var(--muted)}
-.row span:last-child{text-align:right;overflow-wrap:anywhere}
-.packages{display:grid;grid-template-columns:1fr;gap:13px}
-.package{position:relative;overflow:hidden;border:1px solid #293445;background:linear-gradient(145deg,#151c28,#10151e);border-radius:18px;padding:20px}
-.package.pro{border-color:#78602f;background:linear-gradient(145deg,#252116,#141a24)}
-.package.vip{border-color:#8060b9;background:linear-gradient(145deg,#241d35,#10131e)}
-.package-tag{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:800}
-.package h3{font-size:15px;margin-top:11px}
-.price{color:var(--gold2);font-size:29px;font-weight:900;margin-top:12px}
-.package p{color:#929daf;font-size:11px;line-height:1.7;margin-top:10px}
-.package button{width:100%;margin-top:16px;padding:13px;border-radius:11px;background:#211d16;border:1px solid #5a492b;color:var(--gold);font-size:12px;font-weight:800}
-.package.vip button{background:#34264b;border-color:#8060b9;color:#dfc8ff}
-.referral{border:1px solid #55482e;border-radius:19px;background:radial-gradient(circle at 100% 0%,rgba(230,187,88,.12),transparent 50%),linear-gradient(135deg,#172331,#111722);padding:21px;box-shadow:0 10px 30px #0003}
+.row span:last-child{
+text-align:right;
+overflow-wrap:anywhere;
+}
+
+/* PACKAGES */
+
+.packages{
+display:grid;
+grid-template-columns:1fr;
+gap:14px;
+}
+
+.package{
+position:relative;
+overflow:hidden;
+border:1px solid #344154;
+background:linear-gradient(145deg,#182231,#101620);
+border-radius:20px;
+padding:20px;
+box-shadow:0 9px 25px #0002;
+transition:transform .2s,border-color .2s;
+}
+
+.package:active{transform:scale(.985)}
+
+.package:before{
+content:"";
+position:absolute;
+width:130px;
+height:130px;
+right:-75px;
+top:-75px;
+border-radius:50%;
+background:rgba(230,187,88,.07);
+pointer-events:none;
+}
+
+.package.pro{
+border-color:#8b713e;
+background:linear-gradient(145deg,#282317,#151c27);
+}
+
+.package.vip{
+border-color:#8060b9;
+background:linear-gradient(145deg,#261f38,#111621);
+}
+
+.package.premium{
+border-color:#b18a45;
+background:linear-gradient(145deg,#302517,#171c27);
+box-shadow:0 10px 30px rgba(177,138,69,.09);
+}
+
+.package.elite{
+border-color:#b18b48;
+background:
+radial-gradient(circle at 100% 0%,rgba(255,226,154,.17),transparent 42%),
+linear-gradient(145deg,#352817,#171b26);
+box-shadow:0 12px 35px rgba(230,187,88,.12);
+}
+
+.package-tag{
+display:inline-flex;
+align-items:center;
+gap:6px;
+color:var(--gold);
+font-size:10px;
+letter-spacing:2px;
+font-weight:950;
+}
+
+.package h3{
+font-size:17px;
+margin-top:12px;
+font-weight:850;
+}
+
+.price{
+color:var(--gold2);
+font-size:31px;
+font-weight:950;
+margin-top:12px;
+letter-spacing:-.7px;
+}
+
+.package-description{
+color:#9da9b9;
+font-size:11px;
+line-height:1.7;
+margin-top:8px;
+}
+
+.package-details{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;
+margin-top:16px;
+}
+
+.package-detail{
+padding:11px;
+border:1px solid rgba(255,255,255,.07);
+border-radius:12px;
+background:rgba(0,0,0,.16);
+}
+
+.package-detail small{
+display:block;
+color:#8995a8;
+font-size:9px;
+letter-spacing:.6px;
+}
+
+.package-detail strong{
+display:block;
+color:#f2f4f7;
+font-size:13px;
+margin-top:5px;
+}
+
+.package-detail strong.gold{color:var(--gold2)}
+
+.package button{
+width:100%;
+margin-top:17px;
+padding:14px;
+border-radius:12px;
+background:linear-gradient(135deg,#f0cc70,#d5a541);
+border:1px solid #f0cc70;
+color:#17140d;
+font-size:11px;
+font-weight:950;
+letter-spacing:.7px;
+}
+
+.package.vip button{
+background:linear-gradient(135deg,#c6a3ff,#8760c3);
+border-color:#a17bd8;
+color:#170f23;
+}
+
+.package.elite button{
+background:linear-gradient(135deg,#ffe29a,#d3a342);
+box-shadow:0 5px 18px rgba(230,187,88,.13);
+}
+
+.package-badge{
+position:absolute;
+top:17px;
+right:16px;
+padding:6px 9px;
+border-radius:20px;
+background:rgba(230,187,88,.13);
+border:1px solid rgba(230,187,88,.3);
+color:var(--gold2);
+font-size:8px;
+font-weight:900;
+letter-spacing:.6px;
+}
+
+/* REFERRAL */
+
+.referral{
+border:1px solid #65522f;
+border-radius:20px;
+background:
+radial-gradient(circle at 100% 0%,rgba(230,187,88,.14),transparent 48%),
+linear-gradient(135deg,#192434,#111722);
+padding:21px;
+box-shadow:var(--shadow);
+}
+
 .referral h3{font-size:16px}
-.referral p{color:#a0aaba;font-size:11px;line-height:1.7;margin-top:8px}
-.referral-input{display:flex;gap:8px;margin-top:16px}
-.referral-input input{width:100%;min-width:0;padding:13px;background:#090d14;border:1px solid #303d50;border-radius:10px;color:var(--gold);font-size:11px;outline:none}
-.referral-input button{padding:0 16px;background:linear-gradient(135deg,#f0cc70,#d5a541);border:none;border-radius:10px;font-weight:900;font-size:11px;color:#17140d}
-.share-btn{width:100%;padding:14px;margin-top:11px;border:1px solid #28513c;border-radius:11px;background:#14251e;color:#69dba2;font-weight:800;font-size:12px}
-.kyc-card{display:flex;align-items:center;gap:12px;padding:17px;background:var(--card);border:1px solid var(--border);border-radius:17px}
-.kyc-icon{width:45px;height:45px;display:grid;place-items:center;background:#22202a;border-radius:13px;font-size:21px}
+
+.referral p{
+color:#a0aaba;
+font-size:11px;
+line-height:1.7;
+margin-top:8px;
+}
+
+.referral-input{
+display:flex;
+gap:8px;
+margin-top:16px;
+}
+
+.referral-input input{
+width:100%;
+min-width:0;
+padding:13px;
+background:#090d14;
+border:1px solid #39475b;
+border-radius:11px;
+color:var(--gold);
+font-size:11px;
+outline:none;
+}
+
+.referral-input button{
+padding:0 16px;
+background:linear-gradient(135deg,#f0cc70,#d5a541);
+border:none;
+border-radius:11px;
+font-weight:950;
+font-size:11px;
+color:#17140d;
+}
+
+.share-btn{
+width:100%;
+padding:14px;
+margin-top:11px;
+border:1px solid #28513c;
+border-radius:12px;
+background:#14251e;
+color:#69dba2;
+font-weight:900;
+font-size:12px;
+}
+
+/* KYC */
+
+.kyc-card{
+display:flex;
+align-items:center;
+gap:12px;
+padding:17px;
+background:linear-gradient(145deg,#151e2b,#101620);
+border:1px solid var(--border);
+border-radius:18px;
+}
+
+.kyc-icon{
+width:45px;
+height:45px;
+display:grid;
+place-items:center;
+background:#252332;
+border:1px solid #39374d;
+border-radius:14px;
+font-size:21px;
+}
+
 .kyc-info{flex:1;min-width:0}
 .kyc-info h3{font-size:13px}
-.kyc-info p{color:var(--muted);font-size:10px;margin-top:5px}
-.kyc-status{font-size:10px;padding:7px 9px;border-radius:30px;background:#2a2317;color:var(--gold);border:1px solid #574629}
-.history-btn{width:100%;display:flex;justify-content:space-between;padding:17px;border-radius:15px;border:1px solid #2c3747;background:var(--card);color:white;font-size:13px}
-.history-btn span:last-child{color:var(--gold)}
-.logout{width:100%;margin-top:22px;padding:14px;border-radius:12px;background:#24171e;border:1px solid #4b2e37;color:#efa1a8;font-weight:900}
-.notice{text-align:center;color:#697587;font-size:10px;line-height:1.8;margin-top:18px}
-.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;justify-content:space-around;background:rgba(12,17,26,.97);backdrop-filter:blur(18px);border-top:1px solid #26303d;padding:10px 3px calc(10px + env(safe-area-inset-bottom))}
-.bottom-nav a{flex:1;text-decoration:none;color:#7e899c;text-align:center;font-size:10px}
-.bottom-nav a.active{color:var(--gold)}
-.nav-icon{font-size:19px;margin-bottom:4px}
-.support-float{position:fixed;right:16px;bottom:90px;z-index:120;width:53px;height:53px;border-radius:50%;display:grid;place-items:center;background:#229ed9;color:white;text-decoration:none;font-size:24px;box-shadow:0 6px 22px #0007}
-.toast{position:fixed;left:50%;bottom:155px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;z-index:500;background:#202b3a;border:1px solid #39495f;padding:13px 17px;border-radius:12px;color:white;font-size:12px;text-align:center;width:max-content;max-width:90%}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.side-overlay{position:fixed;inset:0;background:#000a;z-index:400;display:none}
-.side-overlay.show{display:block}
-.sidebar{position:fixed;top:0;left:0;height:100dvh;width:285px;max-width:85%;background:#0d121b;border-right:1px solid #5a492b;z-index:401;transform:translateX(-100%);transition:.28s;overflow-y:auto;padding:20px 15px calc(30px + env(safe-area-inset-bottom))}
-.sidebar.open{transform:translateX(0)}
-.sidebar-head{display:flex;justify-content:space-between;align-items:center;padding:10px 5px 22px;border-bottom:1px solid var(--border)}
-.sidebar-brand{font-size:19px;font-weight:900;letter-spacing:1.5px}
-.sidebar-close{width:36px;height:36px;background:#171f2c;color:white;border:1px solid #303b4c;border-radius:10px;font-size:20px}
-.sidebar-user{padding:17px 12px;margin:15px 0;background:linear-gradient(135deg,#252116,#151c27);border:1px solid #5a492b;border-radius:15px}
-.sidebar-user strong{display:block;font-size:14px;overflow-wrap:anywhere}
-.sidebar-user small{display:block;margin-top:6px;color:var(--gold);font-size:10px}
-.sidebar-menu{display:grid;gap:5px}
-.sidebar-link{display:flex;align-items:center;gap:12px;padding:13px 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:#b7c0ce;text-decoration:none;font-size:12px;text-align:left}
-.sidebar-link:active,.sidebar-link:hover{background:#171f2b;border-color:#303b4c;color:var(--gold)}
-.side-icon{width:24px;text-align:center;font-size:17px}
-.sidebar-divider{height:1px;background:#252e3b;margin:10px 4px}
-#message{text-align:center;padding:10px;color:var(--gold);font-size:12px}
-@media(min-width:700px){.packages{grid-template-columns:repeat(3,1fr)}.wrapper{padding-top:30px}.hero h1{font-size:34px}}
-@media(max-width:360px){.hero h1{font-size:22px}.balance{font-size:28px}.quick-grid{gap:5px}.quick{padding:13px 2px}}
-</style>
+.kyc-info p{
+color:var(--muted);
+font-size:10px;
+margin-top:5px;
+}
 
+.kyc-status{
+font-size:9px;
+padding:8px 10px;
+border-radius:30px;
+background:#2a2317;
+color:var(--gold);
+border:1px solid #574629;
+white-space:nowrap;
+}
+
+/* HISTORY */
+
+.history-btn{
+width:100%;
+display:flex;
+justify-content:space-between;
+padding:18px;
+border-radius:16px;
+border:1px solid #354155;
+background:linear-gradient(145deg,#151e2b,#101620);
+color:white;
+font-size:13px;
+font-weight:750;
+}
+
+.history-btn span:last-child{color:var(--gold)}
+
+/* LOGOUT */
+
+.logout{
+width:100%;
+margin-top:23px;
+padding:15px;
+border-radius:13px;
+background:#25171e;
+border:1px solid #57343e;
+color:#efa1a8;
+font-weight:950;
+font-size:12px;
+}
+
+/* NOTICE */
+
+.notice{
+text-align:center;
+color:#758195;
+font-size:10px;
+line-height:1.9;
+margin-top:20px;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav{
+position:fixed;
+left:0;
+right:0;
+bottom:0;
+z-index:100;
+display:flex;
+justify-content:space-around;
+background:rgba(12,17,26,.96);
+backdrop-filter:blur(22px);
+-webkit-backdrop-filter:blur(22px);
+border-top:1px solid #303b4b;
+padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav a{
+flex:1;
+text-decoration:none;
+color:#8490a3;
+text-align:center;
+font-size:10px;
+font-weight:650;
+}
+
+.bottom-nav a.active{color:var(--gold)}
+
+.nav-icon{
+font-size:19px;
+margin-bottom:4px;
+}
+
+/* SUPPORT */
+
+.support-float{
+position:fixed;
+right:16px;
+bottom:91px;
+z-index:120;
+width:52px;
+height:52px;
+border-radius:50%;
+display:grid;
+place-items:center;
+background:linear-gradient(145deg,#2aafe8,#087db9);
+color:white;
+font-size:23px;
+box-shadow:0 7px 24px #0008;
+border:1px solid rgba(255,255,255,.2);
+}
+
+/* TOAST */
+
+.toast{
+position:fixed;
+left:50%;
+bottom:155px;
+transform:translate(-50%,20px);
+opacity:0;
+pointer-events:none;
+transition:.25s;
+z-index:500;
+background:#202b3a;
+border:1px solid #46566c;
+padding:13px 17px;
+border-radius:13px;
+color:white;
+font-size:12px;
+text-align:center;
+width:max-content;
+max-width:90%;
+box-shadow:var(--shadow);
+}
+
+.toast.show{
+opacity:1;
+transform:translate(-50%,0);
+}
+
+/* SIDEBAR */
+
+.side-overlay{
+position:fixed;
+inset:0;
+background:#000b;
+z-index:400;
+display:none;
+backdrop-filter:blur(3px);
+}
+
+.side-overlay.show{display:block}
+
+.sidebar{
+position:fixed;
+top:0;
+left:0;
+height:100dvh;
+width:290px;
+max-width:85%;
+background:#0d121b;
+border-right:1px solid #65522f;
+z-index:401;
+transform:translateX(-105%);
+transition:.28s;
+overflow-y:auto;
+padding:20px 15px calc(30px + env(safe-area-inset-bottom));
+}
+
+.sidebar.open{transform:translateX(0)}
+
+.sidebar-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px 5px 22px;
+border-bottom:1px solid var(--border);
+}
+
+.sidebar-brand{
+font-size:19px;
+font-weight:950;
+letter-spacing:1.5px;
+}
+
+.sidebar-close{
+width:36px;
+height:36px;
+background:#171f2c;
+color:white;
+border:1px solid #303b4c;
+border-radius:10px;
+font-size:20px;
+}
+
+.sidebar-user{
+padding:17px 12px;
+margin:15px 0;
+background:linear-gradient(135deg,#252116,#151c27);
+border:1px solid #5a492b;
+border-radius:15px;
+}
+
+.sidebar-user strong{
+display:block;
+font-size:14px;
+overflow-wrap:anywhere;
+}
+
+.sidebar-user small{
+display:block;
+margin-top:6px;
+color:var(--gold);
+font-size:10px;
+}
+
+.sidebar-menu{display:grid;gap:5px}
+
+.sidebar-link{
+display:flex;
+align-items:center;
+gap:12px;
+padding:13px 12px;
+border:1px solid transparent;
+border-radius:11px;
+background:transparent;
+color:#b7c0ce;
+text-decoration:none;
+font-size:12px;
+text-align:left;
+width:100%;
+}
+
+.sidebar-link:active,.sidebar-link:hover{
+background:#171f2b;
+border-color:#303b4c;
+color:var(--gold);
+}
+
+.side-icon{
+width:24px;
+text-align:center;
+font-size:17px;
+}
+
+.sidebar-divider{
+height:1px;
+background:#252e3b;
+margin:10px 4px;
+}
+
+#message{
+text-align:center;
+padding:10px;
+color:var(--gold);
+font-size:12px;
+}
+
+@media(min-width:650px){
+.packages{grid-template-columns:repeat(2,1fr)}
+.wrapper{padding-top:30px}
+.hero h1{font-size:35px}
+}
+
+@media(min-width:950px){
+.packages{grid-template-columns:repeat(3,1fr)}
+.quick-grid{grid-template-columns:repeat(4,1fr)}
+}
+
+@media(max-width:380px){
+.hero h1{font-size:23px}
+.balance{font-size:29px}
+.quick-grid{gap:6px}
+.quick{padding:13px 2px}
+.quick span{font-size:9px}
+.package{padding:17px}
+}
+</style>
 </head>
 
 <body>
+
 <header>
 <div class="header-inner">
-<button class="icon-btn menu-toggle" onclick="toggleMenu()">☰</button>
+<button class="icon-btn menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+
 <div class="brand">BRJ <span>EMPIRE</span></div>
+
 <div class="header-actions">
-<button class="icon-btn" onclick="location.href='notifications.html'">♧</button>
-<button class="icon-btn" onclick="goProfile()">👤</button>
+<button class="icon-btn" onclick="location.href='notifications.html'" aria-label="Notifications">♧</button>
+<button class="icon-btn" onclick="goProfile()" aria-label="Profile">👤</button>
 </div>
 </div>
 </header>
@@ -127,6 +896,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(8,10,16,.96);backdrop-fi
 <div class="side-overlay" id="sideOverlay" onclick="closeSideMenu()"></div>
 
 <aside class="sidebar" id="sidebar">
+
 <div class="sidebar-head">
 <div class="sidebar-brand">BRJ <span>EMPIRE</span></div>
 <button class="sidebar-close" onclick="closeSideMenu()">×</button>
@@ -138,6 +908,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(8,10,16,.96);backdrop-fi
 </div>
 
 <div class="sidebar-menu">
+
 <a class="sidebar-link" href="dashboard.html"><span class="side-icon">🏠</span>Dashboard</a>
 <a class="sidebar-link" href="#walletSection" onclick="closeSideMenu()"><span class="side-icon">💰</span>My Wallet</a>
 <a class="sidebar-link" href="roi.html"><span class="side-icon">📈</span>ROI Overview</a>
@@ -145,11 +916,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(8,10,16,.96);backdrop-fi
 <a class="sidebar-link" href="reinvest.html"><span class="side-icon">🔁</span>Reinvest</a>
 <a class="sidebar-link" href="p2p.html"><span class="side-icon">🔄</span>P2P Transfer</a>
 <a class="sidebar-link" href="deposit.html"><span class="side-icon">📥</span>Deposit</a>
-
-<!-- SEPARATE USDT WALLET DEPOSIT -->
-
 <a class="sidebar-link" href="usdt-deposit.html"><span class="side-icon">₮</span>USDT Deposit (TRC20)</a>
-
 <a class="sidebar-link" href="withdrawal.html"><span class="side-icon">📤</span>Withdraw</a>
 <a class="sidebar-link" href="team.html"><span class="side-icon">👥</span>My Team</a>
 <a class="sidebar-link" href="referral.html"><span class="side-icon">💰</span>Income & Salary</a>
@@ -162,139 +929,392 @@ header{position:sticky;top:0;z-index:50;background:rgba(8,10,16,.96);backdrop-fi
 <a class="sidebar-link" href="settings.html"><span class="side-icon">⚙️</span>Settings</a>
 <a class="sidebar-link" href="settings.html"><span class="side-icon">🔐</span>Security</a>
 <a class="sidebar-link" href="https://t.me/LEON_DIWAPAY" target="_blank" rel="noopener"><span class="side-icon">🎧</span>Support Center</a>
+
 <button class="sidebar-link" onclick="logout()"><span class="side-icon">🚪</span>Logout</button>
 
 </div>
 </aside>
 
 <main class="wrapper">
+
 <section class="hero">
-<div class="hero-label">BRJ EMPIRE · MEMBER PORTAL</div>
+
+<div class="hero-label">✦ BRJ EMPIRE · MEMBER PORTAL</div>
+
 <h1>Welcome, <span id="memberName">Member</span> 👋</h1>
-<p>Your personal account overview.</p>
+
+<p>Your personal account overview and member services.</p>
+
 <div class="hero-bottom">
 <div class="member-status">● ACCOUNT CONNECTED</div>
-<div class="member-id">ID: <span id="memberId">Loading...</span></div>
+<div class="member-id">MEMBER ID: <span id="memberId">Loading...</span></div>
 </div>
+
 </section>
 
 <section class="section" id="walletSection">
+
 <div class="wallet">
+
 <div class="wallet-top">
-<small>Wallet Overview</small>
+<small>MY WALLET BALANCE</small>
 <div class="wallet-icon">💰</div>
 </div>
+
 <div class="balance">₹ <span id="walletBalance">0.00</span></div>
+
 <div class="balance-note" id="walletMessage">Loading verified wallet balance...</div>
+
 <div class="wallet-actions">
 <button class="btn-gold" onclick="goDeposit()">＋ DEPOSIT</button>
 <button class="btn-dark" onclick="goWithdraw()">↗ WITHDRAW</button>
 </div>
+
 </div>
 </section>
 
 <section class="section">
-<div class="section-head"><h2>Quick Services</h2><span>SHORTCUTS</span></div>
+
+<div class="section-head">
+<h2>Quick Services</h2>
+<span>SHORTCUTS</span>
+</div>
+
 <div class="quick-grid">
-<a class="quick" href="team.html"><div class="quick-icon">👥</div><span>My Team</span></a>
-<a class="quick" href="profile.html"><div class="quick-icon">👤</div><span>Profile</span></a>
-<a class="quick" href="settings.html"><div class="quick-icon">⚙️</div><span>Settings</span></a>
-<a class="quick" href="#historySection" onclick="openHistory()"><div class="quick-icon">📜</div><span>History</span></a>
+
+<a class="quick" href="team.html">
+<div class="quick-icon">👥</div>
+<span>My Team</span>
+</a>
+
+<a class="quick" href="profile.html">
+<div class="quick-icon">👤</div>
+<span>Profile</span>
+</a>
+
+<a class="quick" href="p2p.html">
+<div class="quick-icon">🔄</div>
+<span>P2P</span>
+</a>
+
+<a class="quick" href="transactions.html">
+<div class="quick-icon">📜</div>
+<span>History</span>
+</a>
+
 </div>
 </section>
 
 <section class="section" id="roiSection">
-<div class="section-head"><h2>ROI Overview</h2><span>ACCOUNT SUMMARY</span></div>
+
+<div class="section-head">
+<h2>ROI Overview</h2>
+<span>ACCOUNT SUMMARY</span>
+</div>
+
 <div class="account">
-<div class="row"><span>Total Investment</span><span>View ROI → <a href="roi.html" style="color:#e6bb58">Open</a></span></div>
-<div class="row"><span>Total Earnings</span><span>View ROI → <a href="roi.html" style="color:#e6bb58">Open</a></span></div>
-<div class="row"><span>Pending Earnings</span><span>View ROI → <a href="roi.html" style="color:#e6bb58">Open</a></span></div>
-<div class="row"><span>Active Investments</span><span>View ROI → <a href="roi.html" style="color:#e6bb58">Open</a></span></div>
+
+<div class="row">
+<span>Total Investment</span>
+<span><a href="roi.html" style="color:#e6bb58">View ROI →</a></span>
+</div>
+
+<div class="row">
+<span>Total Earnings</span>
+<span><a href="roi.html" style="color:#e6bb58">View ROI →</a></span>
+</div>
+
+<div class="row">
+<span>Pending Earnings</span>
+<span><a href="roi.html" style="color:#e6bb58">View ROI →</a></span>
+</div>
+
+<div class="row">
+<span>Active Investments</span>
+<span><a href="roi.html" style="color:#e6bb58">View ROI →</a></span>
+</div>
+
 </div>
 </section>
 
 <section class="section" id="packagesSection">
-<div class="section-head"><h2>Choose Your Package</h2><span>MEMBERSHIP</span></div>
+
+<div class="section-head">
+<h2>Membership Packages</h2>
+<span>5 PACKAGES</span>
+</div>
+
 <div class="packages">
+
 <div class="package">
+
 <div class="package-tag">BRJ STARTER</div>
 <h3>Starter Package</h3>
 <div class="price">₹200</div>
-<p>BRJ EMPIRE Starter membership.</p>
+<p class="package-description">Starter membership package.</p>
+
+<div class="package-details">
+<div class="package-detail">
+<small>DAILY ROI</small>
+<strong class="gold">₹5</strong>
+</div>
+<div class="package-detail">
+<small>DURATION</small>
+<strong>25 Days</strong>
+</div>
+<div class="package-detail">
+<small>25-DAY ROI</small>
+<strong>₹125</strong>
+</div>
+<div class="package-detail">
+<small>PACKAGE TOTAL</small>
+<strong class="gold">₹325</strong>
+</div>
+</div>
+
 <button onclick="selectPackage('Starter',200)">SELECT PACKAGE →</button>
 </div>
+
 <div class="package pro">
+
 <div class="package-tag">★ BRJ PRO</div>
 <h3>Pro Package</h3>
 <div class="price">₹500</div>
-<p>BRJ EMPIRE Pro membership.</p>
+<p class="package-description">Pro membership package.</p>
+
+<div class="package-details">
+<div class="package-detail">
+<small>DAILY ROI</small>
+<strong class="gold">₹12</strong>
+</div>
+<div class="package-detail">
+<small>DURATION</small>
+<strong>25 Days</strong>
+</div>
+<div class="package-detail">
+<small>25-DAY ROI</small>
+<strong>₹300</strong>
+</div>
+<div class="package-detail">
+<small>PACKAGE TOTAL</small>
+<strong class="gold">₹800</strong>
+</div>
+</div>
+
 <button onclick="selectPackage('Pro',500)">SELECT PACKAGE →</button>
 </div>
+
 <div class="package vip">
-<div class="package-tag">BRJ VIP</div>
+
+<div class="package-tag">✦ BRJ VIP</div>
 <h3>VIP Package</h3>
 <div class="price">₹1,000</div>
-<p>BRJ EMPIRE VIP membership.</p>
+<p class="package-description">VIP membership package.</p>
+
+<div class="package-details">
+<div class="package-detail">
+<small>DAILY ROI</small>
+<strong class="gold">₹25</strong>
+</div>
+<div class="package-detail">
+<small>DURATION</small>
+<strong>25 Days</strong>
+</div>
+<div class="package-detail">
+<small>25-DAY ROI</small>
+<strong>₹625</strong>
+</div>
+<div class="package-detail">
+<small>PACKAGE TOTAL</small>
+<strong class="gold">₹1,625</strong>
+</div>
+</div>
+
 <button onclick="selectPackage('VIP',1000)">SELECT PACKAGE →</button>
 </div>
+
+<div class="package premium">
+
+<div class="package-badge">PREMIUM</div>
+<div class="package-tag">✦ BRJ PREMIUM</div>
+<h3>Premium Package</h3>
+<div class="price">₹5,000</div>
+<p class="package-description">Premium membership package.</p>
+
+<div class="package-details">
+<div class="package-detail">
+<small>DAILY ROI</small>
+<strong class="gold">₹250</strong>
+</div>
+<div class="package-detail">
+<small>DURATION</small>
+<strong>25 Days</strong>
+</div>
+<div class="package-detail">
+<small>25-DAY ROI</small>
+<strong>₹6,250</strong>
+</div>
+<div class="package-detail">
+<small>PACKAGE TOTAL</small>
+<strong class="gold">₹11,250</strong>
+</div>
+</div>
+
+<button onclick="selectPackage('Premium',5000)">SELECT PACKAGE →</button>
+</div>
+
+<div class="package elite">
+
+<div class="package-badge">ELITE</div>
+<div class="package-tag">✦ BRJ ELITE</div>
+<h3>Elite Package</h3>
+<div class="price">₹10,000</div>
+<p class="package-description">Elite membership package.</p>
+
+<div class="package-details">
+<div class="package-detail">
+<small>DAILY ROI</small>
+<strong class="gold">₹500</strong>
+</div>
+<div class="package-detail">
+<small>DURATION</small>
+<strong>25 Days</strong>
+</div>
+<div class="package-detail">
+<small>25-DAY ROI</small>
+<strong>₹12,500</strong>
+</div>
+<div class="package-detail">
+<small>PACKAGE TOTAL</small>
+<strong class="gold">₹22,500</strong>
+</div>
+</div>
+
+<button onclick="selectPackage('Elite',10000)">SELECT PACKAGE →</button>
+</div>
+
 </div>
 </section>
 
 <section class="section">
+
 <div class="referral">
+
 <h3>🔗 Invitation Center</h3>
+
 <p>Share your personal referral link with friends.</p>
+
 <div class="referral-input">
 <input id="referralLink" readonly value="Loading invitation...">
 <button onclick="copyReferral()">COPY</button>
 </div>
+
 <button class="share-btn" onclick="shareReferral()">↗ SHARE INVITATION</button>
+
 </div>
 </section>
 
 <section class="section">
-<div class="section-head"><h2>Identity Verification</h2></div>
+
+<div class="section-head">
+<h2>Identity Verification</h2>
+</div>
+
 <div class="kyc-card">
+
 <div class="kyc-icon">🪪</div>
+
 <div class="kyc-info">
 <h3>KYC Verification</h3>
 <p>Review your verification status.</p>
 </div>
+
 <div class="kyc-status" id="kycStatus">Not Submitted</div>
+
 </div>
 </section>
 
 <section class="section">
-<div class="section-head"><h2>Account Information</h2></div>
+
+<div class="section-head">
+<h2>Account Information</h2>
+</div>
+
 <div class="account">
-<div class="row"><span>Member ID</span><span id="memberIdRow">---</span></div>
-<div class="row"><span>Full Name</span><span id="profileName">Loading...</span></div>
-<div class="row"><span>Email</span><span id="profileEmail">Loading...</span></div>
-<div class="row"><span>Mobile</span><span id="profileMobile">Loading...</span></div>
-<div class="row"><span>Member Since</span><span id="memberSince">Loading...</span></div>
+
+<div class="row">
+<span>Member ID</span>
+<span id="memberIdRow">---</span>
+</div>
+
+<div class="row">
+<span>Full Name</span>
+<span id="profileName">Loading...</span>
+</div>
+
+<div class="row">
+<span>Email</span>
+<span id="profileEmail">Loading...</span>
+</div>
+
+<div class="row">
+<span>Mobile</span>
+<span id="profileMobile">Loading...</span>
+</div>
+
+<div class="row">
+<span>Member Since</span>
+<span id="memberSince">Loading...</span>
+</div>
+
 </div>
 </section>
 
 <section class="section" id="historySection">
+
 <button class="history-btn" onclick="openHistory()">
-<span>📜 Transaction History</span><span>VIEW →</span>
+<span>📜 Transaction History</span>
+<span>VIEW →</span>
 </button>
+
 </section>
 
-<button class="logout" onclick="logout()">LOG OUT</button>
+<button class="logout" onclick="logout()">LOG OUT OF ACCOUNT</button>
 
 <div id="message"></div>
-<div class="notice">BRJ EMPIRE · MEMBER PORTAL<br>Official member services and account information.</div>
+
+<div class="notice">
+BRJ EMPIRE · MEMBER PORTAL<br>
+Official member services and account information.
+</div>
+
 </main>
 
 <div class="bottom-nav">
-<a href="dashboard.html" class="active"><div class="nav-icon">⌂</div>Home</a>
-<a href="team.html"><div class="nav-icon">♧</div>Team</a>
-<a href="profile.html"><div class="nav-icon">◉</div>Profile</a>
-<a href="settings.html"><div class="nav-icon">⚙</div>Settings</a>
+
+<a href="dashboard.html" class="active">
+<div class="nav-icon">⌂</div>
+Home
+</a>
+
+<a href="team.html">
+<div class="nav-icon">♧</div>
+Team
+</a>
+
+<a href="profile.html">
+<div class="nav-icon">◉</div>
+Profile
+</a>
+
+<a href="settings.html">
+<div class="nav-icon">⚙</div>
+Settings
+</a>
+
 </div>
 
-<a class="support-float" href="https://t.me/LEON_DIWAPAY" target="_blank" rel="noopener">➤</a>
+<a class="support-float" href="https://t.me/LEON_DIWAPAY" target="_blank" rel="noopener" aria-label="Support">➤</a>
 
 <div class="toast" id="toast"></div>
 
@@ -342,6 +1362,7 @@ if(element)element.textContent=value;
 }
 
 async function loadReferralLink(){
+
 const input=document.getElementById("referralLink");
 input.value="Loading invitation...";
 
@@ -351,7 +1372,13 @@ return;
 }
 
 try{
-const {data:profile,error}=await db.from("profiles").select("referral_code").eq("id",currentUser.id).maybeSingle();
+
+const {data:profile,error}=await db
+.from("profiles")
+.select("referral_code")
+.eq("id",currentUser.id)
+.maybeSingle();
+
 if(error)throw error;
 
 if(!profile||!profile.referral_code){
@@ -369,90 +1396,129 @@ return;
 }
 
 const link="https://brjx-empire.is-a-dev.site/?ref="+encodeURIComponent(referralCode);
+
 input.value=link;
+
 console.log("BRJ Referral Code:",referralCode);
 
 }catch(error){
+
 console.error("Referral loading error:",error);
+
 referralCode="";
 input.value="Unable to load referral";
+
 }
+
 }
 
 async function copyReferral(){
+
 if(!referralCode){
 showToast("Referral code not available.");
 return;
 }
 
 const input=document.getElementById("referralLink");
+
 if(!input.value.startsWith("https://brjx-empire.is-a-dev.site/")){
 showToast("Referral link is not ready.");
 return;
 }
 
 try{
+
 await navigator.clipboard.writeText(input.value);
 showToast("Referral link copied successfully!");
+
 }catch(error){
+
 input.focus();
 input.select();
+
 const copied=document.execCommand("copy");
+
 showToast(copied?"Referral link copied!":"Please copy the referral link manually.");
+
 }
+
 }
 
 async function shareReferral(){
+
 if(!referralCode){
 showToast("Referral code not available.");
 return;
 }
 
 const link=document.getElementById("referralLink").value;
+
 if(!link.startsWith("https://brjx-empire.is-a-dev.site/")){
 showToast("Referral link is not ready.");
 return;
 }
 
 if(navigator.share){
+
 try{
+
 await navigator.share({
 title:"BRJ EMPIRE",
 text:"Join BRJ EMPIRE using my invitation link.",
 url:link
 });
+
 }catch(error){
-if(error.name!=="AbortError")showToast("Unable to share invitation.");
+
+if(error.name!=="AbortError"){
+showToast("Unable to share invitation.");
 }
+
+}
+
 }else{
+
 await copyReferral();
+
 }
+
 }
 
 async function logout(){
+
 if(!db){
 location.href="index.html";
 return;
 }
 
 const {error}=await db.auth.signOut();
+
 if(error){
 showToast("Logout failed: "+error.message);
 return;
 }
+
 location.replace("index.html");
+
 }
 
 async function loadDashboard(){
+
 if(!db){
+
 showToast("Supabase connection unavailable.");
 setText("walletMessage","Database connection unavailable.");
+
 document.getElementById("referralLink").value="Database connection unavailable";
+
 return;
+
 }
 
 try{
+
 const {data,error}=await db.auth.getSession();
+
 if(error)throw error;
 
 if(!data.session){
@@ -461,8 +1527,10 @@ return;
 }
 
 currentUser=data.session.user;
+
 const user=currentUser;
 const meta=user.user_metadata||{};
+
 const name=meta.full_name||meta.name||"Member";
 const mobile=meta.mobile||meta.phone||"Not provided";
 
@@ -475,57 +1543,119 @@ if(user.created_at){
 setText("memberSince",new Date(user.created_at).toLocaleDateString("en-IN"));
 }
 
-const {data:memberData,error:memberError}=await db.from("brj_member_ids").select("member_id").eq("user_id",user.id).maybeSingle();
+/* OFFICIAL MEMBER ID */
+
+const {data:memberData,error:memberError}=await db
+.from("brj_member_ids")
+.select("member_id")
+.eq("user_id",user.id)
+.maybeSingle();
 
 if(memberError){
+
 console.error("Member ID error:",memberError);
+
 setText("memberId","Unavailable");
 setText("memberIdRow","Unavailable");
 setText("sideMemberId","Unavailable");
+
 }else if(memberData&&memberData.member_id!==null){
+
 currentMemberId=String(memberData.member_id);
+
 setText("memberId",currentMemberId);
 setText("memberIdRow",currentMemberId);
 setText("sideMemberId",currentMemberId);
+
 }else{
+
 setText("memberId","ID Pending");
 setText("memberIdRow","ID Pending");
 setText("sideMemberId","ID Pending");
+
 }
 
 setText("sideMemberName",name);
+
+/* REFERRAL */
+
 await loadReferralLink();
 
-const {data:walletData,error:walletError}=await db.from("wallets").select("available_balance").eq("user_id",user.id).maybeSingle();
+/* WALLET */
+
+const {data:walletData,error:walletError}=await db
+.from("wallets")
+.select("available_balance")
+.eq("user_id",user.id)
+.maybeSingle();
 
 if(walletError){
+
 console.error("Wallet error:",walletError);
+
 setText("walletMessage","Unable to load wallet balance.");
+
 }else if(walletData){
+
 const balance=Number(walletData.available_balance||0);
-setText("walletBalance",balance.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}));
+
+setText(
+"walletBalance",
+balance.toLocaleString("en-IN",{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+})
+);
+
 setText("walletMessage","Verified wallet balance.");
+
 }else{
+
 setText("walletBalance","0.00");
 setText("walletMessage","Wallet record not found. Contact support.");
+
 }
 
 console.log("BRJ Member ID:",currentMemberId);
 console.log("BRJ Referral Code:",referralCode);
 
 }catch(error){
+
 console.error("Dashboard error:",error);
 showToast("Dashboard loading failed.");
+
 }
+
 }
+
+/* AUTH STATE */
 
 if(db){
+
 db.auth.onAuthStateChange((event,session)=>{
-if(event==="SIGNED_OUT")location.replace("index.html");
-});
+
+if(event==="SIGNED_OUT"){
+location.replace("index.html");
 }
 
+});
+
+}
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown",event=>{
+
+if(event.key==="Escape"){
+closeSideMenu();
+}
+
+});
+
+/* INITIAL LOAD */
+
 loadDashboard();
+
 </script>
 
 </body>
