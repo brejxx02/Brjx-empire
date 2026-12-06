@@ -2,39 +2,63 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#080a10">
-
-<title>BRJ EMPIRE | Premium Checkout</title>
+<meta name="description" content="BRJ EMPIRE Premium Membership Payment">
+<title>BRJ EMPIRE | Elite Payment Gateway</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
+:root{
+    --bg:#07090e;
+    --bg2:#0b1018;
+    --card:#111722;
+    --card2:#151e2b;
+    --gold:#f1cc7b;
+    --gold2:#c18c3e;
+    --gold3:#ffe8ad;
+    --white:#ffffff;
+    --muted:#8e9aab;
+    --green:#5ce0a0;
+    --red:#ff7777;
+    --border:rgba(241,204,123,.17);
+    --shadow:0 20px 60px rgba(0,0,0,.35);
+}
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
 }
 
-:root{
-    --gold:#f1cc7b;
-    --gold2:#c18c3e;
-    --bg:#07090e;
-    --card:#111722;
-    --muted:#8e9aab;
-    --border:rgba(241,204,123,.17);
+html{
+    scroll-behavior:smooth;
 }
 
 body{
-    background:
-    radial-gradient(ellipse at 50% -10%,rgba(207,158,69,.18),transparent 45%),
-    radial-gradient(ellipse at 100% 45%,rgba(184,134,54,.055),transparent 40%),
-    #07090e;
-    color:#fff;
     min-height:100vh;
-    padding:18px 15px 45px;
+    color:#fff;
+    overflow-x:hidden;
+    background:
+        radial-gradient(ellipse at 50% -15%,rgba(218,168,76,.18),transparent 48%),
+        radial-gradient(ellipse at 100% 45%,rgba(184,134,54,.07),transparent 40%),
+        radial-gradient(ellipse at 0% 80%,rgba(80,100,140,.06),transparent 40%),
+        var(--bg);
+    padding:
+        max(15px,env(safe-area-inset-top))
+        15px
+        max(35px,env(safe-area-inset-bottom));
+}
+
+button,input{
+    font:inherit;
 }
 
 button{
@@ -42,19 +66,49 @@ button{
     -webkit-tap-highlight-color:transparent;
 }
 
+button:focus-visible,
+input:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+}
+
+.ambient{
+    position:fixed;
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.12;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.ambient.one{
+    top:15%;
+    left:-160px;
+    background:#d9a94f;
+}
+
+.ambient.two{
+    right:-170px;
+    bottom:10%;
+    background:#9d7034;
+}
+
 .container{
-    max-width:490px;
+    width:100%;
+    max-width:510px;
     margin:auto;
 }
 
 /* HEADER */
 
 .header{
-    height:65px;
+    height:68px;
     display:flex;
-    align-items:center;
     justify-content:space-between;
-    margin-bottom:30px;
+    align-items:center;
+    margin-bottom:26px;
 }
 
 .brand{
@@ -64,23 +118,25 @@ button{
 }
 
 .logo{
-    width:46px;
-    height:46px;
+    width:48px;
+    height:48px;
     display:flex;
     align-items:center;
     justify-content:center;
-    border-radius:15px;
-    background:linear-gradient(145deg,#ffe5a5,#c18a39);
-    color:#171109;
-    font-size:23px;
+    border-radius:16px;
+    color:#211707;
+    font-size:25px;
     font-weight:1000;
-    box-shadow:0 5px 25px rgba(222,174,88,.25);
+    background:linear-gradient(145deg,#fff0bd,#e4b85e 55%,#a9712c);
+    box-shadow:
+        0 7px 25px rgba(222,174,88,.22),
+        inset 0 1px 2px rgba(255,255,255,.7);
 }
 
 .brand-name{
     font-size:17px;
     font-weight:950;
-    letter-spacing:1.5px;
+    letter-spacing:1.7px;
 }
 
 .brand-name span{
@@ -88,175 +144,307 @@ button{
 }
 
 .brand-sub{
-    font-size:9px;
     color:#b18c4c;
+    font-size:9px;
     letter-spacing:2.5px;
-    margin-top:4px;
+    font-weight:800;
+    margin-top:5px;
 }
 
 .back{
-    width:43px;
-    height:43px;
-    border-radius:14px;
-    border:1px solid #303846;
-    background:#151c27;
-    color:white;
+    width:44px;
+    height:44px;
+    border-radius:15px;
+    border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.045);
+    color:#fff;
     font-size:25px;
+    transition:.25s;
+}
+
+.back:active{
+    transform:scale(.92);
+    background:rgba(241,204,123,.12);
 }
 
 /* HERO */
 
 .hero{
     text-align:center;
-    margin:10px 0 26px;
+    padding:15px 5px 25px;
 }
 
 .hero-tag{
     display:inline-flex;
     align-items:center;
-    gap:7px;
-    padding:8px 15px;
-    border-radius:30px;
-    border:1px solid rgba(241,204,123,.25);
-    background:rgba(241,204,123,.07);
+    gap:8px;
+    padding:9px 16px;
+    border-radius:40px;
     color:var(--gold);
+    background:rgba(241,204,123,.07);
+    border:1px solid rgba(241,204,123,.25);
     font-size:9px;
     font-weight:900;
     letter-spacing:2px;
+    box-shadow:0 0 25px rgba(241,204,123,.05);
+}
+
+.hero-tag .spark{
+    animation:sparkle 2s infinite;
+}
+
+@keyframes sparkle{
+    0%,100%{opacity:.5;transform:scale(.9)}
+    50%{opacity:1;transform:scale(1.15)}
 }
 
 .hero h1{
-    font-size:29px;
+    font-size:clamp(27px,7vw,35px);
+    line-height:1.2;
+    letter-spacing:-1.5px;
     font-weight:950;
-    letter-spacing:-1px;
-    margin-top:17px;
+    margin-top:20px;
 }
 
 .hero h1 span{
     color:var(--gold);
+    text-shadow:0 0 25px rgba(241,204,123,.15);
 }
 
 .hero p{
-    font-size:12px;
+    max-width:360px;
+    margin:12px auto 0;
     color:var(--muted);
-    line-height:1.8;
-    margin-top:10px;
+    font-size:12px;
+    line-height:1.9;
 }
 
 /* STATUS */
 
 .status{
     display:none;
-    padding:15px;
-    border-radius:13px;
+    padding:15px 16px;
+    border-radius:15px;
     margin-bottom:18px;
-    font-size:13px;
-    line-height:1.7;
+    font-size:12px;
+    line-height:1.8;
+    animation:fadeUp .3s ease;
 }
 
 .status.success{
     display:block;
-    background:#103b2a;
-    border:1px solid #287c50;
-    color:#9af0bd;
+    background:rgba(16,59,42,.75);
+    border:1px solid rgba(92,224,160,.35);
+    color:#a2f2c2;
 }
 
 .status.error{
     display:block;
-    background:#401b20;
-    border:1px solid #81343c;
-    color:#ffb3b3;
+    background:rgba(64,27,32,.75);
+    border:1px solid rgba(255,119,119,.35);
+    color:#ffb5b5;
 }
 
-/* PACKAGE CARD */
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+/* PREMIUM PACKAGE */
 
 .package-card{
     position:relative;
     overflow:hidden;
-    padding:24px;
-    border-radius:23px;
+    padding:23px;
+    border-radius:25px;
     border:1px solid rgba(241,204,123,.34);
     background:
-    radial-gradient(circle at 100% 0,rgba(241,204,123,.18),transparent 48%),
-    linear-gradient(140deg,#242016,#121923 75%);
-    box-shadow:0 12px 40px rgba(0,0,0,.25);
-    margin-bottom:22px;
+        radial-gradient(circle at 100% 0,rgba(241,204,123,.17),transparent 45%),
+        linear-gradient(145deg,#242016,#151b25 65%,#101620);
+    box-shadow:
+        0 18px 50px rgba(0,0,0,.35),
+        inset 0 1px rgba(255,255,255,.05);
+    margin-bottom:20px;
 }
 
-.package-card:after{
-    content:"BRJ";
+.package-card:before{
+    content:"";
+    position:absolute;
+    top:-100px;
+    right:-80px;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    border:1px solid rgba(241,204,123,.08);
+    box-shadow:
+        0 0 0 25px rgba(241,204,123,.018),
+        0 0 0 50px rgba(241,204,123,.012);
+}
+
+.package-watermark{
     position:absolute;
     right:-10px;
-    bottom:-35px;
+    bottom:-34px;
     font-size:105px;
     font-weight:1000;
-    color:rgba(241,204,123,.045);
+    color:rgba(241,204,123,.035);
     pointer-events:none;
 }
 
 .package-top{
+    position:relative;
+    z-index:1;
     display:flex;
     align-items:center;
     justify-content:space-between;
+    gap:10px;
 }
 
 .package-label{
-    color:#aeb8c6;
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:1.5px;
+    color:#b5bfcb;
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:1.7px;
 }
 
 .package-badge{
-    padding:7px 12px;
-    border-radius:20px;
-    background:linear-gradient(135deg,#ffe6a5,#c18b3b);
-    color:#171109;
+    padding:8px 12px;
+    border-radius:30px;
+    background:linear-gradient(135deg,#ffeab3,#c18b3b);
+    color:#201606;
     font-size:9px;
     font-weight:950;
     letter-spacing:1px;
 }
 
 .package-name{
-    font-size:23px;
-    font-weight:900;
-    margin-top:19px;
+    position:relative;
+    z-index:1;
+    font-size:25px;
+    font-weight:950;
+    margin-top:21px;
 }
 
 .package-price{
-    font-size:43px;
+    position:relative;
+    z-index:1;
+    font-size:clamp(37px,10vw,48px);
+    line-height:1.15;
     font-weight:1000;
-    letter-spacing:-1.5px;
-    color:#f6d895;
+    letter-spacing:-2px;
+    color:var(--gold3);
     margin-top:5px;
+    text-shadow:0 5px 25px rgba(241,204,123,.12);
 }
 
 .package-bottom{
+    position:relative;
+    z-index:1;
     display:flex;
     align-items:center;
     justify-content:space-between;
+    gap:10px;
     border-top:1px solid rgba(255,255,255,.1);
     margin-top:20px;
     padding-top:16px;
     color:#a9b4c2;
-    font-size:11px;
+    font-size:10px;
 }
 
 .package-bottom strong{
     color:#fff;
+    text-align:right;
+}
+
+/* PAYOUT */
+
+.payout-box{
+    position:relative;
+    z-index:1;
+    margin-top:18px;
+    padding:16px;
+    border-radius:17px;
+    background:rgba(5,9,15,.58);
+    border:1px solid rgba(241,204,123,.16);
+}
+
+.payout-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:12px;
+}
+
+.payout-heading strong{
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:1.2px;
+}
+
+.duration-pill{
+    padding:6px 9px;
+    border-radius:20px;
+    background:rgba(241,204,123,.1);
+    color:var(--gold);
+    font-size:9px;
+    font-weight:900;
+}
+
+.payout-row{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,.065);
+    color:#aeb8c7;
+    font-size:11px;
+}
+
+.payout-row strong{
+    color:#fff;
+    font-weight:800;
+    text-align:right;
+}
+
+.payout-row.total{
+    border:0;
+    padding-top:15px;
+    margin-top:2px;
+    align-items:center;
+}
+
+.payout-row.total span{
+    color:#fff;
+    font-size:12px;
+    font-weight:900;
+}
+
+.payout-row.total strong{
+    color:var(--gold);
+    font-size:19px;
+    font-weight:1000;
+}
+
+.payout-note{
+    color:#7f8c9e;
+    font-size:9px;
+    line-height:1.7;
+    margin-top:9px;
 }
 
 /* SECTION */
 
 .section{
+    position:relative;
+    overflow:hidden;
     background:
-    linear-gradient(145deg,rgba(255,255,255,.025),transparent),
-    #111722;
+        linear-gradient(145deg,rgba(255,255,255,.025),transparent),
+        #111722;
     border:1px solid rgba(255,255,255,.075);
-    border-radius:22px;
+    border-radius:23px;
     padding:21px;
     margin-bottom:18px;
-    box-shadow:0 10px 30px rgba(0,0,0,.18);
+    box-shadow:0 12px 35px rgba(0,0,0,.2);
 }
 
 .section-heading{
@@ -267,15 +455,15 @@ button{
 }
 
 .section-icon{
-    width:43px;
-    height:43px;
+    width:45px;
+    height:45px;
     display:flex;
     align-items:center;
     justify-content:center;
-    border-radius:14px;
-    background:rgba(241,204,123,.10);
-    border:1px solid rgba(241,204,123,.12);
-    font-size:19px;
+    border-radius:15px;
+    background:rgba(241,204,123,.09);
+    border:1px solid rgba(241,204,123,.15);
+    font-size:20px;
 }
 
 .section-heading h3{
@@ -289,58 +477,69 @@ button{
     margin-top:5px;
 }
 
-/* QR PAYMENT */
+/* PAYMENT STATUS */
+
+.payment-live{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    margin-bottom:17px;
+    color:#8ee2ad;
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:1.5px;
+}
+
+.live-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#5bdc91;
+    box-shadow:0 0 12px #5bdc91;
+    animation:pulse 1.6s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(91,220,145,.3)}
+    50%{box-shadow:0 0 0 6px rgba(91,220,145,0)}
+}
+
+/* QR */
 
 .qr-box{
     text-align:center;
     padding:20px 13px;
-    border-radius:19px;
-    border:1px solid rgba(241,204,123,.22);
+    border-radius:20px;
+    border:1px solid rgba(241,204,123,.2);
     background:
-    radial-gradient(circle at 50% 0,rgba(241,204,123,.10),transparent 65%),
-    #0b1018;
-}
-
-.qr-status{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    color:#8ee2ad;
-    font-size:9px;
-    font-weight:900;
-    letter-spacing:1.4px;
-    margin-bottom:17px;
-}
-
-.qr-dot{
-    width:7px;
-    height:7px;
-    background:#5bdc91;
-    border-radius:50%;
-    box-shadow:0 0 10px #5bdc91;
+        radial-gradient(circle at 50% 0,rgba(241,204,123,.1),transparent 65%),
+        #0b1018;
 }
 
 .qr-frame{
-    width:245px;
+    width:255px;
     max-width:100%;
     margin:auto;
     padding:10px;
-    border-radius:17px;
-    background:linear-gradient(145deg,#f5d997,#bd873a);
-    box-shadow:0 8px 35px rgba(0,0,0,.4);
+    border-radius:19px;
+    background:linear-gradient(145deg,#fff0b8,#c18a39);
+    box-shadow:0 10px 35px rgba(0,0,0,.45);
 }
 
 .qr-image{
-    width:100%;
     display:block;
-    border-radius:10px;
-    background:white;
-    padding:3px;
-    image-rendering:auto;
+    width:100%;
+    height:auto;
+    aspect-ratio:1/1;
+    object-fit:contain;
+    border-radius:11px;
+    background:#fff;
+    padding:4px;
 }
 
 .qr-title{
-    font-size:17px;
+    font-size:18px;
     font-weight:950;
     margin-top:20px;
 }
@@ -349,7 +548,7 @@ button{
     font-size:11px;
     color:var(--muted);
     line-height:1.8;
-    margin-top:7px;
+    margin-top:8px;
 }
 
 /* UPI */
@@ -359,7 +558,7 @@ button{
     padding:16px;
     background:#090e16;
     border:1px solid #303b4b;
-    border-radius:16px;
+    border-radius:17px;
 }
 
 .upi-label{
@@ -387,47 +586,53 @@ button{
 
 .copy-btn{
     flex-shrink:0;
-    padding:11px 13px;
+    padding:12px 14px;
     border:0;
-    border-radius:10px;
+    border-radius:11px;
     background:linear-gradient(135deg,#f4d994,#c18a3a);
     color:#171109;
-    font-size:10px;
+    font-size:9px;
     font-weight:950;
+    transition:.2s;
 }
 
-/* PAYMENT STEPS */
+.copy-btn:active{
+    transform:scale(.94);
+}
+
+/* STEPS */
 
 .steps{
     display:flex;
-    gap:10px;
-    margin-top:18px;
+    gap:9px;
+    margin-top:17px;
 }
 
 .step{
     flex:1;
-    padding:12px 7px;
-    border-radius:12px;
+    padding:13px 5px;
+    border-radius:13px;
     background:#0b111a;
     border:1px solid #263241;
     text-align:center;
 }
 
 .step-icon{
-    font-size:19px;
+    font-size:20px;
     margin-bottom:7px;
 }
 
 .step-text{
-    font-size:9px;
+    font-size:8px;
     color:#aab5c4;
-    font-weight:800;
+    font-weight:850;
+    letter-spacing:.5px;
 }
 
 /* FORM */
 
 .field{
-    margin-bottom:19px;
+    margin-bottom:20px;
 }
 
 .field label{
@@ -441,9 +646,9 @@ button{
 
 .input{
     width:100%;
-    height:53px;
+    height:54px;
     padding:0 15px;
-    border-radius:13px;
+    border-radius:14px;
     outline:none;
     background:#090e16;
     border:1px solid #303b4b;
@@ -466,13 +671,18 @@ button{
 .upload-box{
     padding:22px 14px;
     border:1px dashed rgba(241,204,123,.38);
-    border-radius:16px;
+    border-radius:17px;
     background:rgba(241,204,123,.035);
     text-align:center;
+    transition:.25s;
+}
+
+.upload-box:active{
+    background:rgba(241,204,123,.08);
 }
 
 .upload-icon{
-    font-size:33px;
+    font-size:34px;
     margin-bottom:10px;
 }
 
@@ -501,11 +711,25 @@ button{
     word-break:break-all;
 }
 
+.preview-wrap{
+    display:none;
+    margin-top:15px;
+}
+
+.preview-wrap img{
+    width:100%;
+    max-height:230px;
+    object-fit:contain;
+    border-radius:12px;
+    border:1px solid rgba(241,204,123,.25);
+    background:#080b10;
+}
+
 /* INSTRUCTIONS */
 
 .instructions{
     padding:16px;
-    border-radius:15px;
+    border-radius:16px;
     background:rgba(241,204,123,.055);
     border:1px solid rgba(241,204,123,.14);
     margin-bottom:20px;
@@ -528,17 +752,36 @@ button{
 /* SUBMIT */
 
 .submit-btn{
+    position:relative;
+    overflow:hidden;
     width:100%;
-    height:57px;
+    min-height:59px;
     border:0;
-    border-radius:15px;
+    border-radius:16px;
     background:linear-gradient(115deg,#ffe6a5,#d4a34f,#b77d30);
     color:#171109;
     font-size:12px;
     font-weight:1000;
     letter-spacing:1px;
-    box-shadow:0 8px 25px rgba(205,153,66,.19);
+    box-shadow:0 9px 28px rgba(205,153,66,.2);
     transition:.2s;
+}
+
+.submit-btn:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:60%;
+    height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+    transform:skewX(-20deg);
+    animation:shine 4s infinite;
+}
+
+@keyframes shine{
+    0%,65%{left:-100%}
+    100%{left:150%}
 }
 
 .submit-btn:active{
@@ -555,74 +798,124 @@ button{
     color:#8592a3;
     font-size:10px;
     margin-top:17px;
+    line-height:1.8;
 }
+
+/* FOOTER */
 
 .footer{
     text-align:center;
     color:#687487;
     font-size:9px;
     letter-spacing:1.5px;
-    margin-top:29px;
-    line-height:2;
+    margin-top:30px;
+    line-height:2.1;
 }
 
-@media(max-width:360px){
-    .hero h1{font-size:25px}
-    .package-price{font-size:36px}
+.footer strong{
+    color:#b18c4c;
+}
+
+/* DISCLAIMER */
+
+.disclaimer{
+    margin-top:13px;
+    padding:12px;
+    border-radius:12px;
+    background:rgba(255,255,255,.025);
+    border:1px solid rgba(255,255,255,.05);
+    color:#788496;
+    font-size:9px;
+    line-height:1.8;
+    text-align:center;
+}
+
+/* RESPONSIVE */
+
+@media(min-width:600px){
+    body{padding-top:28px}
+    .container{max-width:510px}
+}
+
+@media(max-width:380px){
+    .hero h1{font-size:27px}
+    .package-card{padding:19px}
     .section{padding:16px}
-    .qr-frame{width:220px}
+    .qr-frame{width:225px}
+    .payout-box{padding:13px}
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        scroll-behavior:auto!important;
+        transition:none!important;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+
+<main class="container">
 
 <!-- HEADER -->
 
 <header class="header">
 
     <div class="brand">
-
         <div class="logo">B</div>
 
         <div>
             <div class="brand-name">BRJ <span>EMPIRE</span></div>
             <div class="brand-sub">PREMIUM MEMBERSHIP</div>
         </div>
-
     </div>
 
-    <button class="back" onclick="history.back()">‹</button>
+    <button class="back" onclick="history.back()" aria-label="Go back">
+        ‹
+    </button>
 
 </header>
 
 
 <!-- HERO -->
 
-<div class="hero">
+<section class="hero">
 
     <div class="hero-tag">
-        ✦ SECURE PAYMENT GATEWAY ✦
+        <span class="spark">✦</span>
+        SECURE PAYMENT GATEWAY
+        <span class="spark">✦</span>
     </div>
 
-    <h1>Complete Your <span>Payment</span></h1>
+    <h1>
+        Complete Your<br>
+        <span>Premium Payment</span>
+    </h1>
 
     <p>
-        Complete your package payment and submit
-        your transaction details for verification.
+        Complete your selected membership payment
+        and submit your transaction details for verification.
     </p>
 
-</div>
+</section>
 
 
-<div id="statusMessage" class="status"></div>
+<!-- STATUS -->
+
+<div id="statusMessage" class="status" role="alert"></div>
 
 
 <!-- PACKAGE SUMMARY -->
 
-<div class="package-card">
+<section class="package-card">
+
+    <div class="package-watermark">BRJ</div>
 
     <div class="package-top">
 
@@ -631,7 +924,7 @@ button{
         </div>
 
         <div class="package-badge">
-            BRJ EMPIRE
+            ✦ PREMIUM PLAN
         </div>
 
     </div>
@@ -645,19 +938,52 @@ button{
     </div>
 
     <div class="package-bottom">
-
         <span>Payment Type</span>
-
         <strong>Membership Package</strong>
+    </div>
+
+    <!-- PAYOUT DETAILS -->
+
+    <div class="payout-box">
+
+        <div class="payout-heading">
+            <strong>✦ PACKAGE PAYOUT DETAILS</strong>
+            <span class="duration-pill">25 DAYS</span>
+        </div>
+
+        <div class="payout-row">
+            <span>Daily Profit</span>
+            <strong id="dailyProfit">₹0</strong>
+        </div>
+
+        <div class="payout-row">
+            <span>25-Day Total Profit</span>
+            <strong id="totalProfit">₹0</strong>
+        </div>
+
+        <div class="payout-row">
+            <span>Fund Recovery</span>
+            <strong id="fundRecovery">₹0</strong>
+        </div>
+
+        <div class="payout-row total">
+            <span>Total Planned Payout</span>
+            <strong id="totalPayout">₹0</strong>
+        </div>
+
+        <div class="payout-note">
+            Total shown = Fund Recovery + 25-Day Profit.
+            The original package amount is not added twice.
+        </div>
 
     </div>
 
-</div>
+</section>
 
 
-<!-- PAYMENT SECTION -->
+<!-- OFFICIAL PAYMENT -->
 
-<div class="section">
+<section class="section">
 
     <div class="section-heading">
 
@@ -673,20 +999,24 @@ button{
 
     <div class="qr-box">
 
-        <div class="qr-status">
-            <span class="qr-dot"></span>
+        <div class="payment-live">
+            <span class="live-dot"></span>
             PAYMENT QR
         </div>
 
         <div class="qr-frame">
 
             <img
-    src="payment-qr.jpeg"
-    alt="BRJ EMPIRE Official Payment QR"
-    class="qr-image"
-    style="width:220px;height:220px;object-fit:contain;border-radius:12px;"
->
-            
+                src="payment-qr.jpeg"
+                alt="BRJ EMPIRE Official Payment QR"
+                class="qr-image"
+                onerror="this.alt='Payment QR image unavailable';this.style.display='none';document.getElementById('qrError').style.display='block';"
+            >
+
+            <div id="qrError" style="display:none;color:#222;font-size:12px;padding:30px 5px;">
+                Payment QR image not found.<br>
+                Please contact support.
+            </div>
 
         </div>
 
@@ -695,14 +1025,15 @@ button{
         </div>
 
         <div class="qr-sub">
-            Open your UPI application and scan
-            the QR code to complete payment.
+            Open your UPI application and scan the QR code.
             <br>
             Enter the exact package amount shown above.
         </div>
 
     </div>
 
+
+    <!-- UPI -->
 
     <div class="upi-details">
 
@@ -725,6 +1056,8 @@ button{
     </div>
 
 
+    <!-- STEPS -->
+
     <div class="steps">
 
         <div class="step">
@@ -744,12 +1077,12 @@ button{
 
     </div>
 
-</div>
+</section>
 
 
-<!-- CONFIRMATION FORM -->
+<!-- PAYMENT FORM -->
 
-<div class="section">
+<section class="section">
 
     <div class="section-heading">
 
@@ -763,9 +1096,13 @@ button{
     </div>
 
 
+    <!-- UTR -->
+
     <div class="field">
 
-        <label>UTR / TRANSACTION REFERENCE NUMBER</label>
+        <label for="utrNumber">
+            UTR / TRANSACTION REFERENCE NUMBER
+        </label>
 
         <input
             class="input"
@@ -774,14 +1111,19 @@ button{
             placeholder="Enter your UTR number"
             maxlength="30"
             autocomplete="off"
+            autocapitalize="characters"
         >
 
     </div>
 
 
+    <!-- SCREENSHOT -->
+
     <div class="field">
 
-        <label>PAYMENT SCREENSHOT</label>
+        <label for="paymentScreenshot">
+            PAYMENT SCREENSHOT
+        </label>
 
         <div class="upload-box">
 
@@ -802,10 +1144,16 @@ button{
                 No file selected
             </div>
 
+            <div class="preview-wrap" id="previewWrap">
+                <img id="imagePreview" alt="Payment screenshot preview">
+            </div>
+
         </div>
 
     </div>
 
+
+    <!-- INSTRUCTIONS -->
 
     <div class="instructions">
 
@@ -822,6 +1170,8 @@ button{
     </div>
 
 
+    <!-- SUBMIT -->
+
     <button
         class="submit-btn"
         id="submitBtn"
@@ -831,56 +1181,142 @@ button{
     </button>
 
     <div class="security">
-        🔒 SECURE SUBMISSION THROUGH SUPABASE
+        🔒 PAYMENT REQUEST SUBMISSION
+        <br>
+        Your payment request will be reviewed by the admin.
     </div>
 
-</div>
+</section>
 
 
-<div class="footer">
-    BRJ EMPIRE · PREMIUM MEMBER SERVICES
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <strong>BRJ EMPIRE</strong>
+    <br>
+    PREMIUM MEMBER SERVICES
     <br>
     © ALL RIGHTS RESERVED
-</div>
 
-</div>
+    <div class="disclaimer">
+        Package payout figures are displayed according to the
+        configured package plan. Actual processing is subject to
+        approved program terms, verification and applicable laws.
+    </div>
+
+</footer>
+
+</main>
 
 
 <script>
 
-// ===================================
-// SUPABASE CONNECTION
-// ===================================
+/* =====================================
+   SUPABASE CONNECTION
+===================================== */
 
-const db = window.brjSupabase || window.supabaseClient;
+const db =
+    window.brjSupabase ||
+    window.supabaseClient;
 
 
-// ===================================
-// PACKAGE DETAILS
-// ===================================
+/* =====================================
+   PACKAGE CONFIGURATION
+===================================== */
 
 const params = new URLSearchParams(location.search);
 
 const amount = Number(params.get("amount"));
+
 const packageName = params.get("package");
 
+
+/*
+   Correct package calculations:
+
+   Starter: ₹200 + ₹50 = ₹250
+   Pro: ₹500 + ₹125 = ₹625
+   VIP: ₹1000 + ₹250 = ₹1250
+   Premium: ₹5000 + ₹1250 = ₹6250
+   Elite: ₹10000 + ₹2500 = ₹12500
+
+   Total payout = Principal + Profit.
+*/
+
 const packages = {
-    Starter:200,
-    Pro:500,
-    VIP:1000
+
+    Starter:{
+        amount:200,
+        daily:2,
+        profit:50,
+        total:250
+    },
+
+    Pro:{
+        amount:500,
+        daily:5,
+        profit:125,
+        total:625
+    },
+
+    VIP:{
+        amount:1000,
+        daily:10,
+        profit:250,
+        total:1250
+    },
+
+    Premium:{
+        amount:5000,
+        daily:50,
+        profit:1250,
+        total:6250
+    },
+
+    Elite:{
+        amount:10000,
+        daily:100,
+        profit:2500,
+        total:12500
+    }
+
 };
 
-const statusBox = document.getElementById("statusMessage");
-const submitBtn = document.getElementById("submitBtn");
+
+const statusBox =
+    document.getElementById("statusMessage");
+
+const submitBtn =
+    document.getElementById("submitBtn");
+
+let selectedFile = null;
+
+let previewURL = null;
+
+let requestSubmitted = false;
 
 
-// ===================================
-// PACKAGE VALIDATION
-// ===================================
+/* =====================================
+   MONEY FORMAT
+===================================== */
+
+function money(value){
+
+    return "₹" + Number(value).toLocaleString("en-IN");
+
+}
+
+
+/* =====================================
+   PACKAGE VALIDATION
+===================================== */
 
 function validatePackage(){
 
-    if(!packageName || !packages[packageName]){
+    const selected = packages[packageName];
+
+    if(!selected){
 
         showMessage(
             "Invalid package. Please select a package again.",
@@ -890,9 +1326,11 @@ function validatePackage(){
         submitBtn.disabled = true;
 
         return false;
+
     }
 
-    if(amount !== packages[packageName]){
+
+    if(amount !== selected.amount){
 
         showMessage(
             "Package amount mismatch. Please select again.",
@@ -902,22 +1340,42 @@ function validatePackage(){
         submitBtn.disabled = true;
 
         return false;
+
     }
+
 
     document.getElementById("packageName").textContent =
         packageName;
 
+
     document.getElementById("packageAmount").textContent =
-        "₹" + amount.toLocaleString("en-IN");
+        money(selected.amount);
+
+
+    document.getElementById("dailyProfit").textContent =
+        money(selected.daily);
+
+
+    document.getElementById("totalProfit").textContent =
+        money(selected.profit);
+
+
+    document.getElementById("fundRecovery").textContent =
+        money(selected.amount);
+
+
+    document.getElementById("totalPayout").textContent =
+        money(selected.total);
+
 
     return true;
 
 }
 
 
-// ===================================
-// MESSAGE
-// ===================================
+/* =====================================
+   STATUS MESSAGE
+===================================== */
 
 function showMessage(message,type){
 
@@ -933,46 +1391,64 @@ function showMessage(message,type){
 }
 
 
-// ===================================
-// COPY UPI
-// ===================================
+/* =====================================
+   COPY UPI
+===================================== */
 
 async function copyUPI(){
 
     const upi = "brejxx@ptyes";
 
-    try {
+    try{
 
-        // Modern clipboard
-        if (navigator.clipboard && window.isSecureContext) {
+        if(
+            navigator.clipboard &&
+            window.isSecureContext
+        ){
 
             await navigator.clipboard.writeText(upi);
 
-            showMessage("UPI ID copied successfully! ✓","success");
+            showMessage(
+                "UPI ID copied successfully! ✓",
+                "success"
+            );
+
             return;
+
         }
 
-        // iPhone / Safari fallback
-        const textarea = document.createElement("textarea");
+
+        const textarea =
+            document.createElement("textarea");
 
         textarea.value = upi;
-        textarea.setAttribute("readonly", "");
+
+        textarea.setAttribute("readonly","");
+
         textarea.style.position = "fixed";
+
         textarea.style.left = "-9999px";
 
         document.body.appendChild(textarea);
 
         textarea.focus();
-        textarea.select();
-        textarea.setSelectionRange(0, upi.length);
 
-        const copied = document.execCommand("copy");
+        textarea.select();
+
+        textarea.setSelectionRange(0,upi.length);
+
+        const copied =
+            document.execCommand("copy");
 
         textarea.remove();
 
+
         if(copied){
 
-            showMessage("UPI ID copied successfully! ✓","success");
+            showMessage(
+                "UPI ID copied successfully! ✓",
+                "success"
+            );
 
         }else{
 
@@ -980,146 +1456,284 @@ async function copyUPI(){
 
         }
 
-    } catch(error){
+    }catch(error){
 
-        // Manual copy fallback
-        window.prompt("Copy this UPI ID:",upi);
+        window.prompt(
+            "Copy this UPI ID:",
+            upi
+        );
 
     }
 
 }
 
 
-// ===================================
-// FILE NAME
-// ===================================
+/* =====================================
+   SCREENSHOT PREVIEW
+===================================== */
 
 function showFileName(){
 
     const file =
         document.getElementById("paymentScreenshot").files[0];
 
-    document.getElementById("fileName").textContent =
-        file ? file.name : "No file selected";
+    const nameBox =
+        document.getElementById("fileName");
+
+    const previewWrap =
+        document.getElementById("previewWrap");
+
+    const previewImage =
+        document.getElementById("imagePreview");
+
+
+    selectedFile = file || null;
+
+
+    if(previewURL){
+
+        URL.revokeObjectURL(previewURL);
+
+        previewURL = null;
+
+    }
+
+
+    if(!file){
+
+        nameBox.textContent = "No file selected";
+
+        previewWrap.style.display = "none";
+
+        return;
+
+    }
+
+
+    nameBox.textContent = file.name;
+
+
+    if(
+        file.type === "image/jpeg" ||
+        file.type === "image/png" ||
+        file.type === "image/webp"
+    ){
+
+        previewURL = URL.createObjectURL(file);
+
+        previewImage.src = previewURL;
+
+        previewWrap.style.display = "block";
+
+    }else{
+
+        previewWrap.style.display = "none";
+
+    }
 
 }
 
 
-// ===================================
-// SUBMIT PAYMENT
-// ===================================
+/* =====================================
+   FORM VALIDATION
+===================================== */
+
+function validateForm(){
+
+    const utr =
+        document.getElementById("utrNumber").value.trim();
+
+    const file =
+        document.getElementById("paymentScreenshot").files[0];
+
+
+    if(!utr || utr.length < 6){
+
+        throw new Error(
+            "Please enter a valid UTR number."
+        );
+
+    }
+
+
+    if(!file){
+
+        throw new Error(
+            "Please upload payment screenshot."
+        );
+
+    }
+
+
+    const allowedTypes = [
+
+        "image/jpeg",
+
+        "image/png",
+
+        "image/webp"
+
+    ];
+
+
+    if(!allowedTypes.includes(file.type)){
+
+        throw new Error(
+            "Only JPG, PNG and WEBP images are allowed."
+        );
+
+    }
+
+
+    if(file.size > 5 * 1024 * 1024){
+
+        throw new Error(
+            "Screenshot must be below 5 MB."
+        );
+
+    }
+
+
+    return {
+        utr,
+        file
+    };
+
+}
+
+
+/* =====================================
+   SUBMIT PAYMENT
+===================================== */
 
 async function submitPayment(){
 
-    if(!validatePackage()) return;
+    if(requestSubmitted){
+
+        return;
+
+    }
+
+
+    if(!validatePackage()){
+
+        return;
+
+    }
+
 
     if(!db){
 
         showMessage(
-            "Supabase connection not found. Refresh the page.",
+            "Supabase connection not found. Please refresh the page.",
             "error"
         );
 
         return;
+
     }
+
 
     submitBtn.disabled = true;
 
-    submitBtn.textContent = "PROCESSING...";
+    submitBtn.textContent = "PROCESSING REQUEST...";
+
 
     let uploadedPath = null;
 
+    let insertCompleted = false;
+
+
     try{
 
-        // CHECK LOGIN
 
-        const {data:sessionData,error:sessionError} =
-            await db.auth.getSession();
+        /* CHECK LOGIN */
 
-        if(sessionError) throw sessionError;
+        const {
+            data:sessionData,
+            error:sessionError
+        } = await db.auth.getSession();
 
-        const user = sessionData.session?.user;
+
+        if(sessionError){
+
+            throw sessionError;
+
+        }
+
+
+        const user =
+            sessionData.session?.user;
+
 
         if(!user){
 
             location.href = "index.html";
 
             return;
-        }
-
-
-        // FORM DATA
-
-        const utr =
-            document.getElementById("utrNumber").value.trim();
-
-        const file =
-            document.getElementById("paymentScreenshot").files[0];
-
-
-        if(!utr || utr.length < 6){
-
-            throw new Error(
-                "Please enter a valid UTR number."
-            );
-
-        }
-
-        if(!file){
-
-            throw new Error(
-                "Please upload payment screenshot."
-            );
 
         }
 
 
-        const allowedTypes = [
-            "image/jpeg",
-            "image/png",
-            "image/webp"
-        ];
+        /* VALIDATE FORM */
 
-        if(!allowedTypes.includes(file.type)){
+        const form = validateForm();
 
-            throw new Error(
-                "Only JPG, PNG and WEBP images are allowed."
-            );
+        const utr = form.utr;
 
-        }
-
-        if(file.size > 5 * 1024 * 1024){
-
-            throw new Error(
-                "Screenshot must be below 5 MB."
-            );
-
-        }
+        const file = form.file;
 
 
-        // UPLOAD SCREENSHOT
+        /* CREATE SAFE FILE PATH */
 
         const safeName =
-            file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+            file.name.replace(
+                /[^a-zA-Z0-9._-]/g,
+                "_"
+            );
+
 
         uploadedPath =
-            user.id + "/" + Date.now() + "-" + safeName;
+            user.id +
+            "/" +
+            Date.now() +
+            "-" +
+            safeName;
 
 
-        const {error:uploadError} = await db.storage
+        /* UPLOAD SCREENSHOT */
+
+        const {
+            error:uploadError
+        } = await db.storage
+
             .from("payment-proofs")
-            .upload(uploadedPath,file,{
-                contentType:file.type,
-                upsert:false
-            });
 
-        if(uploadError) throw uploadError;
+            .upload(
+                uploadedPath,
+                file,
+                {
+                    contentType:file.type,
+                    upsert:false
+                }
+            );
 
 
-        // SAVE PAYMENT REQUEST
+        if(uploadError){
 
-        const {error:insertError} = await db
+            throw uploadError;
+
+        }
+
+
+        /* SAVE PAYMENT REQUEST */
+
+        const {
+            error:insertError
+        } = await db
+
             .from("payment_requests")
+
             .insert({
 
                 user_id:user.id,
@@ -1136,16 +1750,31 @@ async function submitPayment(){
 
             });
 
-        if(insertError) throw insertError;
+
+        if(insertError){
+
+            throw insertError;
+
+        }
 
 
-        // SUCCESS
+        insertCompleted = true;
+
+        requestSubmitted = true;
+
+
+        /* SUCCESS */
 
         showMessage(
+
             "Payment request submitted successfully! Your request is now PENDING verification.",
+
             "success"
+
         );
 
+
+        /* RESET FORM */
 
         document.getElementById("utrNumber").value = "";
 
@@ -1154,11 +1783,28 @@ async function submitPayment(){
         document.getElementById("fileName").textContent =
             "No file selected";
 
+        document.getElementById("previewWrap").style.display =
+            "none";
+
+
+        if(previewURL){
+
+            URL.revokeObjectURL(previewURL);
+
+            previewURL = null;
+
+        }
+
+
+        selectedFile = null;
+
+
         submitBtn.textContent =
             "REQUEST SUBMITTED ✓";
 
 
     }catch(error){
+
 
         console.error(
             "BRJ PAYMENT ERROR:",
@@ -1166,20 +1812,40 @@ async function submitPayment(){
         );
 
 
-        // REMOVE FILE IF DATABASE INSERT FAILED
+        /*
+           Remove uploaded screenshot only if
+           database insertion did not succeed.
+        */
 
-        if(uploadedPath){
+        if(uploadedPath && !insertCompleted){
 
-            await db.storage
-                .from("payment-proofs")
-                .remove([uploadedPath]);
+            try{
+
+                await db.storage
+
+                    .from("payment-proofs")
+
+                    .remove([uploadedPath]);
+
+            }catch(cleanupError){
+
+                console.error(
+                    "SCREENSHOT CLEANUP ERROR:",
+                    cleanupError
+                );
+
+            }
 
         }
 
 
         showMessage(
-            error.message || "Something went wrong. Please try again.",
+
+            error.message ||
+            "Something went wrong. Please try again.",
+
             "error"
+
         );
 
 
@@ -1193,11 +1859,25 @@ async function submitPayment(){
 }
 
 
-// ===================================
-// INITIALIZE
-// ===================================
+/* =====================================
+   INITIALIZATION
+===================================== */
 
 validatePackage();
+
+
+/* Prevent accidental double click */
+
+window.addEventListener("pageshow",function(){
+
+    if(!requestSubmitted && packages[packageName]){
+
+        submitBtn.disabled = false;
+
+    }
+
+});
+
 
 </script>
 
