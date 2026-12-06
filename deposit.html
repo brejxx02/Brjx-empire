@@ -1,430 +1,1035 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080a10">
-<title>BRJ EMPIRE | Packages</title>
+<title>BRJ EMPIRE | Exclusive Membership Packages</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+:root{
+--bg:#080a10;
+--card:#111925;
+--gold:#e6bb58;
+--gold2:#ffe29a;
+--muted:#929dad;
+--border:#303b4c;
+--green:#52dda1;
+--shadow:0 18px 45px rgba(0,0,0,.3);
 }
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+
+html{scroll-behavior:smooth}
 
 body{
-    background:#080a10;
-    color:#fff;
-    min-height:100vh;
+background:
+radial-gradient(ellipse at 50% 0%,rgba(190,143,53,.13),transparent 38%),
+#080a10;
+color:#fff;
+min-height:100vh;
+padding-bottom:40px;
 }
 
+button{-webkit-tap-highlight-color:transparent;cursor:pointer}
+
+/* HEADER */
+
 header{
-    height:68px;
-    padding:0 18px;
-    display:flex;
-    align-items:center;
-    gap:14px;
-    background:#0c1018;
-    border-bottom:1px solid #282f3b;
-    position:sticky;
-    top:0;
-    z-index:10;
+height:68px;
+padding:0 18px;
+display:flex;
+align-items:center;
+gap:14px;
+background:rgba(12,16,24,.94);
+border-bottom:1px solid rgba(230,187,88,.18);
+position:sticky;
+top:0;
+z-index:100;
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
 }
 
 .back{
-    width:39px;
-    height:39px;
-    border-radius:12px;
-    border:1px solid #394252;
-    background:#171e2a;
-    color:#f0c86b;
-    font-size:25px;
+width:40px;
+height:40px;
+border-radius:12px;
+border:1px solid #394252;
+background:#171e2a;
+color:#f0c86b;
+font-size:25px;
 }
 
 .logo{
-    font-size:19px;
-    font-weight:900;
-    letter-spacing:2px;
+font-size:19px;
+font-weight:950;
+letter-spacing:2px;
 }
 
-.logo span{
-    color:#e9bd5b;
+.logo span{color:var(--gold)}
+
+.header-right{
+margin-left:auto;
+font-size:10px;
+letter-spacing:1px;
+color:var(--gold);
+font-weight:800;
 }
+
+/* CONTAINER */
 
 .container{
-    max-width:650px;
-    margin:auto;
-    padding:25px 16px 45px;
+max-width:750px;
+margin:auto;
+padding:20px 15px 50px;
 }
 
+/* HERO */
+
 .hero{
-    text-align:center;
-    padding:25px 10px 30px;
+position:relative;
+overflow:hidden;
+text-align:center;
+padding:31px 15px;
+border:1px solid rgba(230,187,88,.3);
+border-radius:23px;
+background:
+radial-gradient(circle at 100% 0%,rgba(235,190,92,.17),transparent 45%),
+linear-gradient(145deg,#272216,#121821);
+box-shadow:var(--shadow);
+}
+
+.hero:after{
+content:"";
+position:absolute;
+width:160px;
+height:160px;
+right:-75px;
+bottom:-105px;
+border:1px solid rgba(230,187,88,.17);
+border-radius:50%;
+box-shadow:0 0 0 20px rgba(230,187,88,.025);
+pointer-events:none;
 }
 
 .hero-label{
-    display:inline-block;
-    padding:8px 15px;
-    border:1px solid #735b2d;
-    border-radius:30px;
-    color:#eac66f;
-    background:#201b11;
-    font-size:10px;
-    letter-spacing:2px;
-    font-weight:800;
+display:inline-block;
+padding:9px 15px;
+border:1px solid #735b2d;
+border-radius:30px;
+color:#eac66f;
+background:#201b11;
+font-size:10px;
+letter-spacing:2px;
+font-weight:900;
 }
 
 .hero h1{
-    font-size:29px;
-    margin-top:17px;
-    letter-spacing:.5px;
+font-size:29px;
+margin-top:18px;
+letter-spacing:.5px;
 }
 
-.hero h1 span{
-    color:#edc76d;
-}
+.hero h1 span{color:#edc76d}
 
 .hero p{
-    color:#929dad;
-    font-size:12px;
-    line-height:1.8;
-    margin-top:10px;
+color:#a2adbc;
+font-size:12px;
+line-height:1.9;
+margin-top:11px;
+}
+
+.hero-stats{
+display:flex;
+justify-content:center;
+gap:9px;
+flex-wrap:wrap;
+margin-top:19px;
+}
+
+.hero-stat{
+padding:9px 13px;
+border:1px solid rgba(230,187,88,.2);
+border-radius:10px;
+background:rgba(0,0,0,.18);
+color:#d9c38d;
+font-size:10px;
+font-weight:800;
+}
+
+/* SECTION */
+
+.section-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin:28px 2px 16px;
 }
 
 .section-title{
-    font-size:13px;
-    color:#e9c36b;
-    letter-spacing:1.5px;
-    margin:12px 0 17px;
-    font-weight:800;
+font-size:13px;
+color:#e9c36b;
+letter-spacing:1.5px;
+font-weight:900;
 }
 
+.package-count{
+font-size:9px;
+color:#929dad;
+letter-spacing:1px;
+}
+
+/* PACKAGES */
+
 .packages{
-    display:grid;
-    gap:17px;
+display:grid;
+grid-template-columns:1fr;
+gap:17px;
 }
 
 .card{
-    position:relative;
-    overflow:hidden;
-    padding:23px 21px;
-    border:1px solid #303b4c;
-    border-radius:21px;
-    background:linear-gradient(145deg,#192231,#10151e);
-    transition:.25s;
+position:relative;
+overflow:hidden;
+padding:23px 21px;
+border:1px solid #303b4c;
+border-radius:21px;
+background:linear-gradient(145deg,#192231,#10151e);
+transition:transform .2s,border-color .2s;
+box-shadow:0 9px 25px rgba(0,0,0,.18);
 }
 
 .card:before{
-    content:"";
-    position:absolute;
-    width:170px;
-    height:170px;
-    border-radius:50%;
-    background:rgba(225,181,83,.07);
-    right:-70px;
-    top:-90px;
-    filter:blur(5px);
+content:"";
+position:absolute;
+width:170px;
+height:170px;
+border-radius:50%;
+background:rgba(225,181,83,.07);
+right:-70px;
+top:-90px;
+filter:blur(5px);
+pointer-events:none;
 }
+
+.card:active{transform:scale(.99)}
 
 .card.featured{
-    border:1px solid #9b7837;
-    background:
-    radial-gradient(circle at 100% 0,rgba(235,190,92,.20),transparent 45%),
-    linear-gradient(145deg,#292419,#121821);
-    box-shadow:0 0 25px rgba(219,174,77,.08);
+border:1px solid #9b7837;
+background:
+radial-gradient(circle at 100% 0,rgba(235,190,92,.20),transparent 45%),
+linear-gradient(145deg,#292419,#121821);
+box-shadow:0 0 25px rgba(219,174,77,.08);
 }
 
+.card.vip{
+border-color:#8060b9;
+background:linear-gradient(145deg,#261f38,#111621);
+}
+
+.card.premium{
+border-color:#b18a45;
+background:
+radial-gradient(circle at 100% 0,rgba(235,190,92,.17),transparent 45%),
+linear-gradient(145deg,#302517,#171c27);
+}
+
+.card.elite{
+border-color:#d0a74e;
+background:
+radial-gradient(circle at 100% 0,rgba(255,226,154,.22),transparent 45%),
+linear-gradient(145deg,#352817,#171b26);
+box-shadow:0 12px 35px rgba(230,187,88,.12);
+}
+
+/* CARD HEADER */
+
 .card-top{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
 }
 
 .package-name{
-    font-size:12px;
-    font-weight:900;
-    letter-spacing:2px;
-    color:#eac66f;
+font-size:12px;
+font-weight:950;
+letter-spacing:2px;
+color:#eac66f;
 }
 
 .badge{
-    font-size:9px;
-    padding:7px 11px;
-    border-radius:20px;
-    color:#16120a;
-    background:#eac66f;
-    font-weight:900;
+font-size:9px;
+padding:7px 11px;
+border-radius:20px;
+color:#16120a;
+background:#eac66f;
+font-weight:950;
+letter-spacing:.5px;
+white-space:nowrap;
+}
+
+.vip .badge{
+background:#c6a3ff;
+}
+
+.package-badge{
+position:absolute;
+top:0;
+right:0;
+padding:7px 11px;
+border-radius:20px;
+background:rgba(230,187,88,.13);
+border:1px solid rgba(230,187,88,.3);
+color:var(--gold2);
+font-size:9px;
+font-weight:950;
+letter-spacing:.7px;
 }
 
 .card h2{
-    font-size:19px;
-    margin-top:17px;
+font-size:20px;
+margin-top:18px;
+position:relative;
 }
 
 .price{
-    font-size:39px;
-    font-weight:900;
-    color:#f3d68f;
-    margin-top:13px;
-    letter-spacing:-1px;
+font-size:39px;
+font-weight:950;
+color:#f3d68f;
+margin-top:13px;
+letter-spacing:-1px;
 }
 
 .price small{
-    font-size:12px;
-    color:#9da7b5;
-    font-weight:500;
-    letter-spacing:0;
+font-size:12px;
+color:#9da7b5;
+font-weight:500;
+letter-spacing:0;
 }
 
 .description{
-    color:#9ba7b8;
-    font-size:11px;
-    line-height:1.8;
-    margin-top:9px;
+color:#9ba7b8;
+font-size:11px;
+line-height:1.8;
+margin-top:9px;
+}
+
+.duration-tag{
+display:inline-flex;
+align-items:center;
+gap:6px;
+margin-top:12px;
+padding:7px 10px;
+border-radius:8px;
+background:rgba(230,187,88,.08);
+border:1px solid rgba(230,187,88,.18);
+color:#e8c875;
+font-size:10px;
+font-weight:800;
 }
 
 .divider{
-    height:1px;
-    background:#344052;
-    margin:19px 0;
+height:1px;
+background:#344052;
+margin:19px 0;
+}
+
+/* PACKAGE BREAKDOWN */
+
+.breakdown-title{
+font-size:10px;
+color:#d8c28f;
+letter-spacing:1px;
+font-weight:900;
+margin-bottom:12px;
+}
+
+.breakdown{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;
+}
+
+.break-item{
+padding:12px 10px;
+border:1px solid rgba(255,255,255,.07);
+border-radius:12px;
+background:rgba(0,0,0,.17);
+}
+
+.break-item small{
+display:block;
+color:#8995a8;
+font-size:9px;
+letter-spacing:.5px;
+font-weight:750;
+}
+
+.break-item strong{
+display:block;
+color:#f1f3f7;
+font-size:16px;
+margin-top:7px;
+}
+
+.break-item.profit{
+border-color:rgba(82,221,161,.2);
+}
+
+.break-item.profit strong{
+color:var(--green);
+}
+
+.break-item.total{
+grid-column:1/-1;
+border-color:rgba(230,187,88,.38);
+background:linear-gradient(135deg,rgba(230,187,88,.12),rgba(0,0,0,.17));
+padding:15px 12px;
+}
+
+.break-item.total strong{
+font-size:23px;
+color:var(--gold2);
+}
+
+.break-item.total small{
+color:#d6b969;
+}
+
+/* BENEFITS */
+
+.benefits{
+margin-top:18px;
+padding-top:15px;
+border-top:1px solid #303b4c;
 }
 
 .feature{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin:11px 0;
-    color:#d0d6df;
-    font-size:11px;
+display:flex;
+align-items:center;
+gap:10px;
+margin:11px 0;
+color:#c7cfda;
+font-size:11px;
 }
 
 .check{
-    width:19px;
-    height:19px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border-radius:50%;
-    background:#263c31;
-    color:#73e0a4;
-    font-size:11px;
+width:19px;
+height:19px;
+flex-shrink:0;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+background:#263c31;
+color:#73e0a4;
+font-size:11px;
 }
 
+/* BUY BUTTON */
+
 .buy-btn{
-    width:100%;
-    padding:15px;
-    margin-top:14px;
-    border:0;
-    border-radius:12px;
-    background:linear-gradient(135deg,#f4d68a,#d7a842);
-    color:#17130b;
-    font-size:12px;
-    font-weight:900;
-    letter-spacing:1px;
-    box-shadow:0 5px 20px rgba(218,173,75,.15);
+width:100%;
+padding:16px;
+margin-top:17px;
+border:0;
+border-radius:12px;
+background:linear-gradient(135deg,#f4d68a,#d7a842);
+color:#17130b;
+font-size:12px;
+font-weight:950;
+letter-spacing:1px;
+box-shadow:0 5px 20px rgba(218,173,75,.15);
+transition:.2s;
 }
 
 .buy-btn:active{
-    transform:scale(.98);
+transform:scale(.98);
 }
 
+.vip .buy-btn{
+background:linear-gradient(135deg,#c6a3ff,#8760c3);
+color:#170f23;
+}
+
+.elite .buy-btn{
+background:linear-gradient(135deg,#ffe29a,#d3a342);
+}
+
+/* PAYOUT NOTE */
+
+.payout-box{
+margin-top:24px;
+padding:18px;
+border:1px solid rgba(230,187,88,.28);
+border-radius:17px;
+background:
+radial-gradient(circle at 100% 0,rgba(230,187,88,.10),transparent 50%),
+#111925;
+}
+
+.payout-box h3{
+font-size:13px;
+color:var(--gold2);
+margin-bottom:10px;
+}
+
+.payout-box p{
+color:#a5b0bf;
+font-size:11px;
+line-height:1.9;
+}
+
+.payout-formula{
+margin-top:12px;
+padding:12px;
+background:#0b111a;
+border:1px solid #303b4c;
+border-radius:10px;
+color:#e8cc83;
+font-size:11px;
+font-weight:850;
+text-align:center;
+}
+
+/* FOOTER */
+
 .bottom-note{
-    margin-top:24px;
-    padding:15px;
-    border:1px solid #293748;
-    border-radius:14px;
-    background:#111925;
-    color:#929eae;
-    font-size:10px;
-    line-height:1.8;
-    text-align:center;
+margin-top:19px;
+padding:17px;
+border:1px solid #293748;
+border-radius:14px;
+background:#111925;
+color:#929eae;
+font-size:10px;
+line-height:1.9;
+text-align:center;
 }
 
 .bottom-note span{
-    color:#eac66f;
+color:#eac66f;
+font-weight:900;
 }
 
-</style>
+@media(min-width:650px){
 
+.container{
+padding-top:30px;
+}
+
+.packages{
+grid-template-columns:1fr 1fr;
+}
+
+.hero h1{
+font-size:35px;
+}
+
+.card.elite{
+grid-column:1/-1;
+}
+
+}
+
+@media(max-width:380px){
+
+.hero h1{font-size:25px}
+
+.card{padding:19px 16px}
+
+.price{font-size:34px}
+
+.break-item strong{font-size:14px}
+
+.break-item.total strong{font-size:21px}
+
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <button class="back" onclick="history.back()">‹</button>
-    <div class="logo">BRJ <span>EMPIRE</span></div>
+
+<button class="back" onclick="goBack()" aria-label="Go back">‹</button>
+
+<div class="logo">BRJ <span>EMPIRE</span></div>
+
+<div class="header-right">MEMBERSHIP</div>
+
 </header>
 
-<div class="container">
+<main class="container">
 
-```
-<div class="hero">
+<!-- HERO -->
 
-    <div class="hero-label">
-        ✦ EXCLUSIVE MEMBERSHIP ✦
-    </div>
+<section class="hero">
 
-    <h1>Choose Your <span>Package</span></h1>
+<div class="hero-label">
+✦ EXCLUSIVE MEMBERSHIP ✦
+</div>
 
-    <p>
-        Select your preferred membership package
-        and continue to the next step.
-    </p>
+<h1>Choose Your <span>Package</span></h1>
+
+<p>
+Explore the available BRJ EMPIRE membership packages
+and select your preferred option.
+</p>
+
+<div class="hero-stats">
+
+<div class="hero-stat">✦ 5 PACKAGES</div>
+
+<div class="hero-stat">◷ 25 DAYS</div>
+
+<div class="hero-stat">◆ PREMIUM ACCESS</div>
 
 </div>
 
-<div class="section-title">
-    AVAILABLE PACKAGES
+</section>
+
+<!-- PACKAGE SECTION -->
+
+<div class="section-head">
+
+<div class="section-title">AVAILABLE PACKAGES</div>
+
+<div class="package-count">01 — 05</div>
+
 </div>
 
 <div class="packages">
 
-    <!-- PACKAGE 200 -->
+<!-- STARTER -->
 
-    <div class="card">
+<div class="card">
 
-        <div class="card-top">
-            <div class="package-name">BRJ STARTER</div>
-            <div class="badge">BASIC</div>
-        </div>
+<div class="card-top">
 
-        <h2>Starter Package</h2>
+<div class="package-name">BRJ STARTER</div>
 
-        <div class="price">₹200 <small>/ Package</small></div>
-
-        <p class="description">
-            Your starting point with BRJ EMPIRE membership.
-        </p>
-
-        <div class="divider"></div>
-
-        <div class="feature">
-            <span class="check">✓</span>
-            Starter Membership
-        </div>
-
-        <div class="feature">
-            <span class="check">✓</span>
-            Member Dashboard Access
-        </div>
-
-        <div class="feature">
-            <span class="check">✓</span>
-            Account Support
-        </div>
-
-        <button class="buy-btn" onclick="buyPackage(200,'Starter')">
-            BUY PACKAGE →
-        </button>
-
-    </div>
-
-
-    <!-- PACKAGE 500 -->
-
-    <div class="card featured">
-
-        <div class="card-top">
-            <div class="package-name">BRJ PRO</div>
-            <div class="badge">POPULAR</div>
-        </div>
-
-        <h2>Pro Package</h2>
-
-        <div class="price">₹500 <small>/ Package</small></div>
-
-        <p class="description">
-            An upgraded membership option for BRJ EMPIRE members.
-        </p>
-
-        <div class="divider"></div>
-
-        <div class="feature">
-            <span class="check">✓</span>
-            Pro Membership
-        </div>
-
-        <div class="feature">
-            <span class="check">✓</span>
-            Member Dashboard Access
-        </div>
-
-        <div class="feature">
-            <span class="check">✓</span>
-            Account Support
-        </div>
-
-        <button class="buy-btn" onclick="buyPackage(500,'Pro')">
-            BUY PACKAGE →
-        </button>
-
-    </div>
-
-
-    <!-- PACKAGE 1000 -->
-
-    <div class="card">
-
-        <div class="card-top">
-            <div class="package-name">BRJ VIP</div>
-            <div class="badge">PREMIUM</div>
-        </div>
-
-        <h2>VIP Package</h2>
-
-        <div class="price">₹1,000 <small>/ Package</small></div>
-
-        <p class="description">
-            Premium membership option with applicable member services.
-        </p>
-
-        <div class="divider"></div>
-
-        <div class="feature">
-            <span class="check">✓</span>
-            VIP Membership
-        </div>
-
-        <div class="feature">
-            <span class="check">✓</span>
-            Member Dashboard Access
-        </div>
-
-        <div class="feature">
-            <span class="check">✓</span>
-            Account Support
-        </div>
-
-        <button class="buy-btn" onclick="buyPackage(1000,'VIP')">
-            BUY PACKAGE →
-        </button>
-
-    </div>
+<div class="badge">BASIC</div>
 
 </div>
+
+<h2>Starter Package</h2>
+
+<div class="price">₹200 <small>/ Package</small></div>
+
+<p class="description">
+Starter membership package with access to BRJ EMPIRE member services.
+</p>
+
+<div class="duration-tag">◷ 25 DAYS</div>
+
+<div class="divider"></div>
+
+<div class="breakdown-title">PACKAGE BREAKDOWN</div>
+
+<div class="breakdown">
+
+<div class="break-item">
+<small>DAILY PROFIT</small>
+<strong>₹2</strong>
+</div>
+
+<div class="break-item">
+<small>DURATION</small>
+<strong>25 Days</strong>
+</div>
+
+<div class="break-item">
+<small>FUND RECOVERY</small>
+<strong>₹200</strong>
+</div>
+
+<div class="break-item profit">
+<small>25-DAY PROFIT</small>
+<strong>₹50</strong>
+</div>
+
+<div class="break-item total">
+<small>TOTAL PAYOUT · FUND + PROFIT</small>
+<strong>₹250</strong>
+</div>
+
+</div>
+
+<div class="benefits">
+
+<div class="feature"><span class="check">✓</span>Starter Membership</div>
+<div class="feature"><span class="check">✓</span>Member Dashboard Access</div>
+<div class="feature"><span class="check">✓</span>Account Support</div>
+
+</div>
+
+<button class="buy-btn" onclick="buyPackage(200,'Starter')">
+SELECT STARTER →
+</button>
+
+</div>
+
+<!-- PRO -->
+
+<div class="card featured">
+
+<div class="card-top">
+
+<div class="package-name">BRJ PRO</div>
+
+<div class="badge">POPULAR</div>
+
+</div>
+
+<h2>Pro Package</h2>
+
+<div class="price">₹500 <small>/ Package</small></div>
+
+<p class="description">
+An upgraded membership option for BRJ EMPIRE members.
+</p>
+
+<div class="duration-tag">◷ 25 DAYS</div>
+
+<div class="divider"></div>
+
+<div class="breakdown-title">PACKAGE BREAKDOWN</div>
+
+<div class="breakdown">
+
+<div class="break-item">
+<small>DAILY PROFIT</small>
+<strong>₹5</strong>
+</div>
+
+<div class="break-item">
+<small>DURATION</small>
+<strong>25 Days</strong>
+</div>
+
+<div class="break-item">
+<small>FUND RECOVERY</small>
+<strong>₹500</strong>
+</div>
+
+<div class="break-item profit">
+<small>25-DAY PROFIT</small>
+<strong>₹125</strong>
+</div>
+
+<div class="break-item total">
+<small>TOTAL PAYOUT · FUND + PROFIT</small>
+<strong>₹625</strong>
+</div>
+
+</div>
+
+<div class="benefits">
+
+<div class="feature"><span class="check">✓</span>Pro Membership</div>
+<div class="feature"><span class="check">✓</span>Member Dashboard Access</div>
+<div class="feature"><span class="check">✓</span>Account Support</div>
+
+</div>
+
+<button class="buy-btn" onclick="buyPackage(500,'Pro')">
+SELECT PRO →
+</button>
+
+</div>
+
+<!-- VIP -->
+
+<div class="card vip">
+
+<div class="card-top">
+
+<div class="package-name">BRJ VIP</div>
+
+<div class="badge">VIP</div>
+
+</div>
+
+<h2>VIP Package</h2>
+
+<div class="price">₹1,000 <small>/ Package</small></div>
+
+<p class="description">
+VIP membership option with applicable member services.
+</p>
+
+<div class="duration-tag">◷ 25 DAYS</div>
+
+<div class="divider"></div>
+
+<div class="breakdown-title">PACKAGE BREAKDOWN</div>
+
+<div class="breakdown">
+
+<div class="break-item">
+<small>DAILY PROFIT</small>
+<strong>₹10</strong>
+</div>
+
+<div class="break-item">
+<small>DURATION</small>
+<strong>25 Days</strong>
+</div>
+
+<div class="break-item">
+<small>FUND RECOVERY</small>
+<strong>₹1,000</strong>
+</div>
+
+<div class="break-item profit">
+<small>25-DAY PROFIT</small>
+<strong>₹250</strong>
+</div>
+
+<div class="break-item total">
+<small>TOTAL PAYOUT · FUND + PROFIT</small>
+<strong>₹1,250</strong>
+</div>
+
+</div>
+
+<div class="benefits">
+
+<div class="feature"><span class="check">✓</span>VIP Membership</div>
+<div class="feature"><span class="check">✓</span>Member Dashboard Access</div>
+<div class="feature"><span class="check">✓</span>Account Support</div>
+
+</div>
+
+<button class="buy-btn" onclick="buyPackage(1000,'VIP')">
+SELECT VIP →
+</button>
+
+</div>
+
+<!-- PREMIUM -->
+
+<div class="card premium">
+
+<div class="card-top">
+
+<div class="package-name">BRJ PREMIUM</div>
+
+<div class="badge">PREMIUM</div>
+
+</div>
+
+<h2>Premium Package</h2>
+
+<div class="price">₹5,000 <small>/ Package</small></div>
+
+<p class="description">
+Premium membership package with the complete 25-day package breakdown.
+</p>
+
+<div class="duration-tag">◷ 25 DAYS</div>
+
+<div class="divider"></div>
+
+<div class="breakdown-title">PACKAGE BREAKDOWN</div>
+
+<div class="breakdown">
+
+<div class="break-item">
+<small>DAILY PROFIT</small>
+<strong>₹50</strong>
+</div>
+
+<div class="break-item">
+<small>DURATION</small>
+<strong>25 Days</strong>
+</div>
+
+<div class="break-item">
+<small>FUND RECOVERY</small>
+<strong>₹5,000</strong>
+</div>
+
+<div class="break-item profit">
+<small>25-DAY PROFIT</small>
+<strong>₹1,250</strong>
+</div>
+
+<div class="break-item total">
+<small>TOTAL PAYOUT · FUND + PROFIT</small>
+<strong>₹6,250</strong>
+</div>
+
+</div>
+
+<div class="benefits">
+
+<div class="feature"><span class="check">✓</span>Premium Membership</div>
+<div class="feature"><span class="check">✓</span>Member Dashboard Access</div>
+<div class="feature"><span class="check">✓</span>Account Support</div>
+
+</div>
+
+<button class="buy-btn" onclick="buyPackage(5000,'Premium')">
+SELECT PREMIUM →
+</button>
+
+</div>
+
+<!-- ELITE -->
+
+<div class="card elite">
+
+<div class="card-top">
+
+<div class="package-name">BRJ ELITE</div>
+
+<div class="badge">ELITE</div>
+
+</div>
+
+<h2>Elite Package</h2>
+
+<div class="price">₹10,000 <small>/ Package</small></div>
+
+<p class="description">
+Elite membership package with the complete 25-day package breakdown.
+</p>
+
+<div class="duration-tag">◷ 25 DAYS</div>
+
+<div class="divider"></div>
+
+<div class="breakdown-title">PACKAGE BREAKDOWN</div>
+
+<div class="breakdown">
+
+<div class="break-item">
+<small>DAILY PROFIT</small>
+<strong>₹100</strong>
+</div>
+
+<div class="break-item">
+<small>DURATION</small>
+<strong>25 Days</strong>
+</div>
+
+<div class="break-item">
+<small>FUND RECOVERY</small>
+<strong>₹10,000</strong>
+</div>
+
+<div class="break-item profit">
+<small>25-DAY PROFIT</small>
+<strong>₹2,500</strong>
+</div>
+
+<div class="break-item total">
+<small>TOTAL PAYOUT · FUND + PROFIT</small>
+<strong>₹12,500</strong>
+</div>
+
+</div>
+
+<div class="benefits">
+
+<div class="feature"><span class="check">✓</span>Elite Membership</div>
+<div class="feature"><span class="check">✓</span>Member Dashboard Access</div>
+<div class="feature"><span class="check">✓</span>Account Support</div>
+
+</div>
+
+<button class="buy-btn" onclick="buyPackage(10000,'Elite')">
+SELECT ELITE →
+</button>
+
+</div>
+
+</div>
+
+<!-- PAYOUT EXPLANATION -->
+
+<section class="payout-box">
+
+<h3>✦ PACKAGE PAYOUT BREAKDOWN</h3>
+
+<p>
+Every package has two separate components: original fund recovery and package profit. The total is calculated by adding these two amounts only once.
+</p>
+
+<div class="payout-formula">
+FUND RECOVERY + PROFIT = TOTAL PAYOUT
+</div>
+
+</section>
+
+<!-- FOOTER -->
 
 <div class="bottom-note">
-    🔒 <span>SECURE MEMBERSHIP PROCESS</span><br>
-    Package selection is the first step. Membership activation
-    requires successful payment verification.
-</div>
-```
+
+🔒 <span>SECURE MEMBERSHIP PROCESS</span><br>
+
+Package selection is the first step. Membership activation requires successful payment verification.
+
+<br><br>
+
+BRJ EMPIRE · OFFICIAL MEMBER PORTAL
 
 </div>
+
+</main>
 
 <script>
 
+/* BACK NAVIGATION */
+
+function goBack(){
+
+if(document.referrer && document.referrer.startsWith(location.origin)){
+
+history.back();
+
+}else{
+
+location.href="dashboard.html";
+
+}
+
+}
+
+/* PACKAGE NAVIGATION */
+
 function buyPackage(amount,name){
 
-    const params=new URLSearchParams();
+const allowedPackages={
+Starter:200,
+Pro:500,
+VIP:1000,
+Premium:5000,
+Elite:10000
+};
 
-    params.set("amount",amount);
-    params.set("package",name);
+if(allowedPackages[name]!==amount){
 
-    location.href="payment.html?"+params.toString();
+alert("Invalid package selection.");
+
+return;
+
+}
+
+const params=new URLSearchParams();
+
+params.set("amount",String(amount));
+params.set("package",name);
+
+location.href="payment.html?"+params.toString();
 
 }
 
