@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRJ EMPIRE | Notification Center</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg:#080a10;
+    --card:#111722;
+    --card2:#151d29;
+    --gold:#e6bb58;
+    --gold2:#ffe29a;
+    --text:#f4f5f7;
+    --muted:#8993a4;
+    --border:rgba(230,187,88,.18);
+    --green:#32d69a;
+    --red:#ff6474;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,Arial,sans-serif;
+    min-height:100vh;
+}
+
+button,input,textarea,select {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+}
+
+.topbar {
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:rgba(8,10,16,.96);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border);
+    padding:15px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+
+.brand {
+    color:var(--gold2);
+    font-size:19px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.brand span {
+    display:block;
+    color:var(--muted);
+    font-size:9px;
+    letter-spacing:3px;
+    margin-top:4px;
+}
+
+.top-actions {
+    display:flex;
+    gap:8px;
+}
+
+.small-btn {
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--gold2);
+    padding:9px 12px;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.container {
+    max-width:1100px;
+    margin:auto;
+    padding:22px 15px 50px;
+}
+
+.page-heading {
+    margin-bottom:22px;
+}
+
+.page-heading h1 {
+    font-size:25px;
+    font-weight:900;
+}
+
+.page-heading p {
+    color:var(--muted);
+    font-size:12px;
+    margin-top:7px;
+    line-height:1.6;
+}
+
+.status {
+    display:none;
+    padding:13px;
+    margin-bottom:16px;
+    border-radius:12px;
+    font-size:12px;
+    line-height:1.6;
+    overflow-wrap:anywhere;
+}
+
+.status.success {
+    display:block;
+    background:rgba(50,214,154,.1);
+    border:1px solid rgba(50,214,154,.3);
+    color:var(--green);
+}
+
+.status.error {
+    display:block;
+    background:rgba(255,100,116,.1);
+    border:1px solid rgba(255,100,116,.3);
+    color:#ff8794;
+}
+
+.status.info {
+    display:block;
+    background:rgba(230,187,88,.08);
+    border:1px solid var(--border);
+    color:var(--gold2);
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.stat {
+    background:linear-gradient(145deg,var(--card2),var(--card));
+    border:1px solid var(--border);
+    padding:17px 13px;
+    border-radius:15px;
+}
+
+.stat small {
+    color:var(--muted);
+    font-size:10px;
+    font-weight:700;
+    text-transform:uppercase;
+}
+
+.stat strong {
+    display:block;
+    font-size:25px;
+    margin-top:9px;
+    color:var(--gold2);
+}
+
+.panel {
+    background:linear-gradient(145deg,#121a26,#0e141e);
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:19px;
+    margin-bottom:20px;
+    box-shadow:0 12px 35px rgba(0,0,0,.2);
+}
+
+.panel-title {
+    font-size:16px;
+    font-weight:800;
+    margin-bottom:17px;
+    color:var(--gold2);
+}
+
+.field {
+    margin-bottom:15px;
+}
+
+.field label {
+    display:block;
+    font-size:11px;
+    font-weight:700;
+    color:#c4cbd5;
+    margin-bottom:8px;
+}
+
+.field input,
+.field textarea,
+.field select {
+    width:100%;
+    background:#080e17;
+    border:1px solid #283446;
+    color:white;
+    border-radius:11px;
+    padding:13px;
+    outline:none;
+    font-size:13px;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    border-color:var(--gold);
+}
+
+.field textarea {
+    resize:vertical;
+    min-height:125px;
+    line-height:1.6;
+}
+
+.field select option {
+    background:#111722;
+}
+
+.recipient-options {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.recipient-option {
+    background:#0b111b;
+    border:1px solid #293548;
+    border-radius:12px;
+    padding:13px;
+    font-size:12px;
+    font-weight:700;
+    color:#c8cfda;
+    text-align:center;
+}
+
+.recipient-option.active {
+    border-color:var(--gold);
+    color:var(--gold2);
+    background:rgba(230,187,88,.08);
+}
+
+.member-box {
+    display:none;
+}
+
+.primary-btn {
+    width:100%;
+    padding:14px;
+    background:linear-gradient(110deg,#bd8d2c,#ffe29a,#d5a53e);
+    color:#17120a;
+    border:0;
+    border-radius:12px;
+    font-size:13px;
+    font-weight:900;
+    box-shadow:0 5px 18px rgba(230,187,88,.15);
+}
+
+.primary-btn:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.secondary-btn {
+    background:#1b2737;
+    border:1px solid #344258;
+    color:#dce3ed;
+    border-radius:9px;
+    padding:9px 12px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.danger-btn {
+    background:rgba(255,100,116,.1);
+    border:1px solid rgba(255,100,116,.3);
+    color:#ff8794;
+    border-radius:9px;
+    padding:9px 12px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.history-tools {
+    display:grid;
+    grid-template-columns:1fr 170px;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.history-tools input,
+.history-tools select {
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    background:#080e17;
+    border:1px solid #283446;
+    color:white;
+    outline:none;
+    font-size:12px;
+}
+
+.history-list {
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+}
+
+.notification-card {
+    background:#0b121d;
+    border:1px solid #263346;
+    border-radius:13px;
+    padding:14px;
+}
+
+.notification-top {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:flex-start;
+}
+
+.notification-top h3 {
+    font-size:13px;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+}
+
+.badge {
+    flex-shrink:0;
+    padding:5px 8px;
+    border-radius:7px;
+    font-size:9px;
+    font-weight:800;
+    background:rgba(230,187,88,.1);
+    color:var(--gold2);
+}
+
+.notification-message {
+    font-size:12px;
+    color:#aeb8c7;
+    line-height:1.7;
+    margin:10px 0;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.meta {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    font-size:10px;
+    color:var(--muted);
+    padding-top:10px;
+    border-top:1px solid #202c3b;
+}
+
+.card-actions {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-top:12px;
+}
+
+.read-state {
+    font-size:10px;
+    font-weight:800;
+}
+
+.read-state.read {
+    color:var(--green);
+}
+
+.read-state.unread {
+    color:var(--gold2);
+}
+
+.empty {
+    padding:30px 15px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    border:1px dashed #344258;
+    border-radius:12px;
+}
+
+.pagination {
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    margin-top:17px;
+}
+
+.footer-note {
+    text-align:center;
+    color:#667184;
+    font-size:10px;
+    margin-top:25px;
+    line-height:1.7;
+}
+
+@media(min-width:700px) {
+    .container {
+        padding-top:30px;
+    }
+
+    .panel {
+        padding:23px;
+    }
+
+    .send-grid {
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:15px;
+    }
+}
+
+@media(max-width:450px) {
+    .stats {
+        gap:7px;
+    }
+
+    .stat {
+        padding:13px 9px;
+    }
+
+    .stat strong {
+        font-size:20px;
+    }
+
+    .history-tools {
+        grid-template-columns:1fr;
+    }
+
+    .page-heading h1 {
+        font-size:22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        BRJ EMPIRE
+        <span>ADMIN NOTIFICATION CENTER</span>
+    </div>
+
+    <div class="top-actions">
+        <button class="small-btn" onclick="location.href='admin-dashboard.html'">
+            ← Dashboard
+        </button>
+        <button class="small-btn" onclick="logoutAdmin()">
+            Logout
+        </button>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+        <h1>Notification Center</h1>
+        <p>Send announcements and important updates to your BRJ EMPIRE members.</p>
+    </section>
+
+    <div id="statusBox" class="status"></div>
+
+    <section class="stats">
+        <div class="stat">
+            <small>Loaded Notifications</small>
+            <strong id="totalCount">0</strong>
+        </div>
+
+        <div class="stat">
+            <small>Read</small>
+            <strong id="readCount">0</strong>
+        </div>
+
+        <div class="stat">
+            <small>Unread</small>
+            <strong id="unreadCount">0</strong>
+        </div>
+    </section>
+
+    <!-- SEND NOTIFICATION -->
+
+    <section class="panel">
+        <h2 class="panel-title">✦ Send New Notification</h2>
+
+        <div class="field">
+            <label>RECIPIENT</label>
+
+            <div class="recipient-options">
+                <button type="button"
+                    class="recipient-option active"
+                    id="allOption"
+                    onclick="setRecipient('all')">
+                    All Members
+                </button>
+
+                <button type="button"
+                    class="recipient-option"
+                    id="singleOption"
+                    onclick="setRecipient('single')">
+                    Individual Member
+                </button>
+            </div>
+        </div>
+
+        <div class="field member-box" id="memberBox">
+            <label>OFFICIAL MEMBER ID</label>
+            <input
+                type="number"
+                id="memberId"
+                placeholder="Example: 100001"
+                min="100001"
+            >
+        </div>
+
+        <div class="send-grid">
+
+            <div class="field">
+                <label>NOTIFICATION TYPE</label>
+                <select id="notificationType">
+                    <option value="GENERAL">General</option>
+                    <option value="ANNOUNCEMENT">Announcement</option>
+                    <option value="DEPOSIT">Deposit</option>
+                    <option value="WITHDRAWAL">Withdrawal</option>
+                    <option value="TEAM">Team</option>
+                    <option value="SECURITY">Security</option>
+                    <option value="SUPPORT">Support</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>NOTIFICATION TITLE</label>
+                <input
+                    type="text"
+                    id="notificationTitle"
+                    maxlength="150"
+                    placeholder="Enter notification title"
+                >
+            </div>
+
+        </div>
+
+        <div class="field">
+            <label>MESSAGE</label>
+            <textarea
+                id="notificationMessage"
+                maxlength="5000"
+                placeholder="Write your notification message..."
+            ></textarea>
+        </div>
+
+        <button class="primary-btn" id="sendBtn" onclick="sendNotification()">
+            SEND NOTIFICATION
+        </button>
+    </section>
+
+    <!-- HISTORY -->
+
+    <section class="panel">
+        <h2 class="panel-title">◈ Notification History</h2>
+
+        <div class="history-tools">
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search title, message or Member ID..."
+                oninput="renderHistory()"
+            >
+
+            <select id="typeFilter" onchange="renderHistory()">
+                <option value="">All Types</option>
+                <option value="GENERAL">General</option>
+                <option value="ANNOUNCEMENT">Announcement</option>
+                <option value="DEPOSIT">Deposit</option>
+                <option value="WITHDRAWAL">Withdrawal</option>
+                <option value="TEAM">Team</option>
+                <option value="SECURITY">Security</option>
+                <option value="SUPPORT">Support</option>
+            </select>
+        </div>
+
+        <div class="history-list" id="historyList">
+            <div class="empty">Loading notifications...</div>
+        </div>
+
+        <div class="pagination">
+            <button class="secondary-btn" id="prevBtn" onclick="changePage(-1)" disabled>
+                ← Previous
+            </button>
+
+            <button class="secondary-btn" id="nextBtn" onclick="changePage(1)" disabled>
+                Next →
+            </button>
+        </div>
+    </section>
+
+    <div class="footer-note">
+        BRJ EMPIRE • SECURE ADMIN NOTIFICATION CENTER<br>
+        All administrative actions are verified by Supabase backend permissions.
+    </div>
+
+</main>
+
+<script>
+"use strict";
+
+let db = null;
+let currentUser = null;
+let recipientMode = "all";
+let currentPage = 0;
+const PAGE_SIZE = 100;
+let notifications = [];
+let totalLoaded = 0;
+
+function showStatus(message, type = "info") {
+    const box = document.getElementById("statusBox");
+    box.className = "status " + type;
+    box.textContent = message;
+    box.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function clearStatus() {
+    const box = document.getElementById("statusBox");
+    box.className = "status";
+    box.textContent = "";
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+function formatDate(value) {
+    if (!value) return "Date unavailable";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Date unavailable";
+    }
+
+    return date.toLocaleString("en-IN", {
+        dateStyle:"medium",
+        timeStyle:"short"
+    });
+}
+
+function setRecipient(mode) {
+    recipientMode = mode;
+
+    document.getElementById("allOption").classList.toggle(
+        "active", mode === "all"
+    );
+
+    document.getElementById("singleOption").classList.toggle(
+        "active", mode === "single"
+    );
+
+    document.getElementById("memberBox").style.display =
+        mode === "single" ? "block" : "none";
+}
+
+async function initializePage() {
+    try {
+        db = window.brjSupabase || window.supabaseClient;
+
+        if (!db) {
+            throw new Error(
+                "Supabase client not found. Check supabase.js."
+            );
+        }
+
+        const {data, error} = await db.auth.getUser();
+
+        if (error) throw error;
+
+        currentUser = data?.user;
+
+        if (!currentUser) {
+            location.href = "login.html";
+            return;
+        }
+
+        // Backend authorization is enforced by the history RPC.
+        await loadHistory();
+
+    } catch (error) {
+        console.error(error);
+        showStatus(
+            error.message || "Unable to initialize admin page.",
+            "error"
+        );
+    }
+}
+
+async function sendNotification() {
+    clearStatus();
+
+    const title = document.getElementById("notificationTitle").value.trim();
+    const message = document.getElementById("notificationMessage").value.trim();
+    const type = document.getElementById("notificationType").value;
+
+    let memberId = null;
+
+    if (recipientMode === "single") {
+        const rawId = document.getElementById("memberId").value.trim();
+
+        if (!rawId || !/^\d+$/.test(rawId)) {
+            showStatus("Valid Official Member ID enter karo.", "error");
+            return;
+        }
+
+        memberId = Number(rawId);
+
+        if (!Number.isSafeInteger(memberId) || memberId < 100001) {
+            showStatus("Member ID valid nahi hai.", "error");
+            return;
+        }
+    }
+
+    if (title.length < 2 || title.length > 150) {
+        showStatus("Title 2 se 150 characters ka hona chahiye.", "error");
+        return;
+    }
+
+    if (message.length < 2 || message.length > 5000) {
+        showStatus("Message 2 se 5000 characters ka hona chahiye.", "error");
+        return;
+    }
+
+    const confirmation = recipientMode === "all"
+        ? "Kya aap sabhi officially assigned members ko ye notification bhejna chahte hain?"
+        : "Kya aap Member ID " + memberId + " ko notification bhejna chahte hain?";
+
+    if (!confirm(confirmation)) return;
+
+    const button = document.getElementById("sendBtn");
+    button.disabled = true;
+    button.textContent = "SENDING...";
+
+    try {
+        const {data, error} = await db.rpc(
+            "brj_admin_send_notification",
+            {
+                p_title: title,
+                p_message: message,
+                p_notification_type: type,
+                p_member_id: memberId
+            }
+        );
+
+        if (error) throw error;
+
+        if (!data || data.success !== true) {
+            throw new Error("Notification send confirm nahi hua.");
+        }
+
+        showStatus(
+            "Success! Notification sent to " +
+            Number(data.sent_count || 0) + " member(s).",
+            "success"
+        );
+
+        document.getElementById("notificationTitle").value = "";
+        document.getElementById("notificationMessage").value = "";
+        document.getElementById("memberId").value = "";
+
+        currentPage = 0;
+        await loadHistory();
+
+    } catch (error) {
+        console.error(error);
+        showStatus(
+            error.message || "Notification send nahi ho paya.",
+            "error"
+        );
+    } finally {
+        button.disabled = false;
+        button.textContent = "SEND NOTIFICATION";
+    }
+}
+
+async function loadHistory() {
+    const list = document.getElementById("historyList");
+    list.innerHTML = '<div class="empty">Loading...</div>';
+
+    try {
+        const {data, error} = await db.rpc(
+            "brj_admin_notification_history",
+            {
+                p_limit: PAGE_SIZE,
+                p_offset: currentPage * PAGE_SIZE
+            }
+        );
+
+        if (error) throw error;
+
+        notifications = Array.isArray(data) ? data : [];
+        totalLoaded = notifications.length;
+
+        updateStats();
+        renderHistory();
+
+        document.getElementById("prevBtn").disabled =
+            currentPage === 0;
+
+        document.getElementById("nextBtn").disabled =
+            totalLoaded < PAGE_SIZE;
+
+    } catch (error) {
+        console.error(error);
+
+        list.innerHTML =
+            '<div class="empty">Unable to load history.</div>';
+
+        showStatus(
+            error.message || "History load nahi hui. Admin permission check karo.",
+            "error"
+        );
+    }
+}
+
+function updateStats() {
+    const read = notifications.filter(n => n.is_read === true).length;
+    const unread = notifications.filter(n => n.is_read !== true).length;
+
+    document.getElementById("totalCount").textContent =
+        notifications.length;
+
+    document.getElementById("readCount").textContent = read;
+    document.getElementById("unreadCount").textContent = unread;
+}
+
+function renderHistory() {
+    const list = document.getElementById("historyList");
+    const search = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    const type = document.getElementById("typeFilter").value;
+
+    const filtered = notifications.filter(n => {
+        const searchable = [
+            n.title,
+            n.message,
+            n.member_id,
+            n.notification_type
+        ].join(" ").toLowerCase();
+
+        const matchesSearch = !search || searchable.includes(search);
+        const matchesType = !type || n.notification_type === type;
+
+        return matchesSearch && matchesType;
+    });
+
+    if (!filtered.length) {
+        list.innerHTML =
+            '<div class="empty">No notifications found.</div>';
+        return;
+    }
+
+    list.innerHTML = filtered.map(n => {
+        const id = escapeHTML(n.id);
+        const title = escapeHTML(n.title);
+        const message = escapeHTML(n.message);
+        const typeName = escapeHTML(n.notification_type || "GENERAL");
+        const member = n.member_id
+            ? escapeHTML(n.member_id)
+            : "Not assigned";
+        const read = n.is_read === true;
+
+        return `
+        <article class="notification-card">
+
+            <div class="notification-top">
+                <h3>${title}</h3>
+                <span class="badge">${typeName}</span>
+            </div>
+
+            <div class="notification-message">${message}</div>
+
+            <div class="meta">
+                <span>Member ID: ${member}</span>
+                <span>${formatDate(n.created_at)}</span>
+            </div>
+
+            <div class="card-actions">
+                <span class="read-state ${read ? "read" : "unread"}">
+                    ${read ? "✓ READ" : "● UNREAD"}
+                </span>
+
+                <button
+                    class="danger-btn"
+                    onclick="deleteNotification('${id}')">
+                    Delete
+                </button>
+            </div>
+
+        </article>
+        `;
+    }).join("");
+}
+
+async function deleteNotification(id) {
+    if (!confirm("Is notification ko permanently delete karna hai?")) {
+        return;
+    }
+
+    try {
+        const {data, error} = await db.rpc(
+            "brj_admin_delete_notification",
+            {
+                p_notification_id: id
+            }
+        );
+
+        if (error) throw error;
+
+        if (!data || data.success !== true) {
+            throw new Error("Notification delete nahi hui.");
+        }
+
+        showStatus("Notification successfully deleted.", "success");
+        await loadHistory();
+
+    } catch (error) {
+        console.error(error);
+        showStatus(
+            error.message || "Delete failed.",
+            "error"
+        );
+    }
+}
+
+async function changePage(direction) {
+    currentPage = Math.max(0, currentPage + direction);
+    await loadHistory();
+}
+
+async function logoutAdmin() {
+    if (!confirm("Logout karna hai?")) return;
+
+    try {
+        if (db) {
+            await db.auth.signOut();
+        }
+    } catch (error) {
+        console.error(error);
+    }
+
+    location.href = "login.html";
+}
+
+document.addEventListener("DOMContentLoaded", initializePage);
+</script>
+
+</body>
+</html>
