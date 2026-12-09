@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRJ EMPIRE | Support Center</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+--bg:#080a10;
+--card:#111722;
+--gold:#e6bb58;
+--gold2:#ffe29a;
+--text:#f5f5f5;
+--muted:#8d96a5;
+--border:rgba(230,187,88,.17);
+--green:#32d69a;
+--red:#ff6474;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Inter,sans-serif;
+min-height:100vh;
+}
+
+button,input,textarea,select{font-family:inherit}
+
+.header{
+height:70px;
+padding:0 18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--border);
+background:#0c1018;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.logo{
+font-size:19px;
+font-weight:800;
+color:var(--gold2);
+letter-spacing:1px;
+}
+
+.logo span{color:white}
+
+.back{
+color:var(--gold);
+text-decoration:none;
+font-size:12px;
+font-weight:700;
+}
+
+.container{
+max-width:1050px;
+margin:auto;
+padding:24px 15px 60px;
+}
+
+.hero{
+background:linear-gradient(130deg,#171c28,#10141d);
+border:1px solid var(--border);
+border-radius:18px;
+padding:25px 20px;
+margin-bottom:22px;
+position:relative;
+overflow:hidden;
+}
+
+.hero:after{
+content:"";
+position:absolute;
+width:180px;
+height:180px;
+border-radius:50%;
+background:rgba(230,187,88,.07);
+right:-65px;
+top:-70px;
+}
+
+.hero h1{
+font-size:25px;
+color:var(--gold2);
+margin-bottom:9px;
+}
+
+.hero p{
+font-size:12px;
+color:var(--muted);
+line-height:1.7;
+}
+
+.user-info{
+display:flex;
+gap:10px;
+margin-top:18px;
+flex-wrap:wrap;
+}
+
+.info-pill{
+background:#090d14;
+border:1px solid var(--border);
+border-radius:8px;
+padding:9px 13px;
+font-size:11px;
+color:var(--gold2);
+}
+
+.tabs{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+.tab{
+flex:1;
+padding:13px;
+border-radius:10px;
+border:1px solid var(--border);
+background:var(--card);
+color:var(--muted);
+font-weight:700;
+font-size:12px;
+cursor:pointer;
+}
+
+.tab.active{
+background:linear-gradient(120deg,#e6bb58,#ffe29a);
+color:#17120a;
+border-color:transparent;
+}
+
+.panel{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:15px;
+padding:20px;
+margin-bottom:20px;
+}
+
+.panel-title{
+font-size:17px;
+font-weight:800;
+margin-bottom:18px;
+color:var(--gold2);
+}
+
+.field{margin-bottom:16px}
+
+.field label{
+display:block;
+font-size:11px;
+font-weight:700;
+color:#c6ccd5;
+margin-bottom:8px;
+}
+
+.field input,
+.field textarea,
+.field select{
+width:100%;
+padding:13px;
+border-radius:9px;
+background:#090d14;
+border:1px solid #29313e;
+color:white;
+outline:none;
+font-size:13px;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus{
+border-color:var(--gold);
+}
+
+.field textarea{
+min-height:115px;
+resize:vertical;
+line-height:1.6;
+}
+
+.field select option{background:#111722}
+
+.upload-box{
+border:1px dashed var(--gold);
+background:#0b1018;
+border-radius:10px;
+padding:17px;
+text-align:center;
+cursor:pointer;
+}
+
+.upload-box input{display:none}
+
+.upload-box p{
+font-size:12px;
+color:var(--gold2);
+}
+
+.upload-box small{
+display:block;
+color:var(--muted);
+font-size:10px;
+margin-top:7px;
+}
+
+.file-name{
+font-size:11px;
+color:var(--green);
+margin-top:10px;
+word-break:break-all;
+}
+
+.btn{
+width:100%;
+border:0;
+border-radius:9px;
+padding:14px;
+font-weight:800;
+font-size:12px;
+cursor:pointer;
+}
+
+.btn-gold{
+background:linear-gradient(120deg,#d9a93f,#ffe29a);
+color:#17120a;
+}
+
+.btn-dark{
+background:#1a2230;
+border:1px solid var(--border);
+color:var(--gold2);
+}
+
+.btn:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+.ticket-list{
+display:grid;
+gap:12px;
+}
+
+.ticket{
+background:#0b1018;
+border:1px solid var(--border);
+padding:15px;
+border-radius:11px;
+cursor:pointer;
+transition:.2s;
+}
+
+.ticket:hover{border-color:var(--gold)}
+
+.ticket-top{
+display:flex;
+justify-content:space-between;
+gap:10px;
+margin-bottom:10px;
+}
+
+.ticket-number{
+color:var(--gold2);
+font-size:12px;
+font-weight:800;
+}
+
+.badge{
+font-size:9px;
+font-weight:800;
+padding:6px 9px;
+border-radius:20px;
+background:#1d2734;
+color:#b8c2d2;
+}
+
+.badge.OPEN{color:#5fc7ff}
+.badge.IN_PROGRESS{color:var(--gold2)}
+.badge.RESOLVED{color:var(--green)}
+.badge.CLOSED{color:var(--red)}
+
+.ticket h3{
+font-size:13px;
+margin-bottom:7px;
+}
+
+.ticket-meta{
+font-size:10px;
+color:var(--muted);
+}
+
+.empty{
+text-align:center;
+padding:35px 10px;
+color:var(--muted);
+font-size:12px;
+}
+
+.chat-header{
+display:flex;
+justify-content:space-between;
+gap:10px;
+align-items:center;
+flex-wrap:wrap;
+margin-bottom:17px;
+}
+
+.chat-header h2{
+font-size:15px;
+color:var(--gold2);
+}
+
+.chat-box{
+background:#090d14;
+border:1px solid var(--border);
+border-radius:12px;
+padding:14px;
+height:350px;
+overflow-y:auto;
+display:flex;
+flex-direction:column;
+gap:12px;
+margin-bottom:15px;
+}
+
+.msg{
+max-width:85%;
+padding:12px;
+border-radius:11px;
+font-size:12px;
+line-height:1.6;
+word-break:break-word;
+}
+
+.msg.member{
+align-self:flex-end;
+background:#4a3920;
+border:1px solid rgba(230,187,88,.25);
+}
+
+.msg.admin{
+align-self:flex-start;
+background:#1a2635;
+border:1px solid #293d53;
+}
+
+.msg strong{
+display:block;
+font-size:10px;
+margin-bottom:5px;
+color:var(--gold2);
+}
+
+.msg small{
+display:block;
+font-size:9px;
+color:#a9b1bd;
+margin-top:7px;
+}
+
+.attachment{
+display:inline-block;
+margin-top:9px;
+color:var(--gold2);
+text-decoration:underline;
+font-size:11px;
+}
+
+.reply-area{
+display:flex;
+gap:10px;
+align-items:flex-end;
+}
+
+.reply-area textarea{
+flex:1;
+min-height:75px;
+background:#090d14;
+border:1px solid #29313e;
+color:white;
+border-radius:9px;
+padding:12px;
+outline:none;
+resize:vertical;
+font-size:12px;
+}
+
+.reply-area button{
+width:85px;
+min-height:45px;
+}
+
+.chat-upload{
+margin:12px 0;
+font-size:11px;
+color:var(--gold2);
+}
+
+.chat-upload input{max-width:100%;font-size:10px}
+
+.chat-closed{
+padding:14px;
+border-radius:9px;
+background:#241b1b;
+color:#ffb0b0;
+font-size:11px;
+text-align:center;
+}
+
+.hidden{display:none!important}
+
+.loading{
+text-align:center;
+padding:25px;
+font-size:12px;
+color:var(--gold2);
+}
+
+.toast{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+background:#1d2938;
+border:1px solid var(--gold);
+padding:13px 18px;
+border-radius:9px;
+font-size:11px;
+z-index:100;
+display:none;
+max-width:90%;
+text-align:center;
+}
+
+footer{
+text-align:center;
+color:#697383;
+font-size:10px;
+padding:25px;
+}
+
+@media(max-width:550px){
+.hero h1{font-size:22px}
+.panel{padding:15px}
+.chat-box{height:320px}
+.msg{max-width:94%}
+.ticket-top{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+<div class="logo">BRJ <span>EMPIRE</span></div>
+<a class="back" href="dashboard.html">← DASHBOARD</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<h1>Support Center</h1>
+<p>Welcome to BRJ EMPIRE Support. Create a support ticket and our team will assist you. You can track your requests and communicate securely.</p>
+
+<div class="user-info">
+<div class="info-pill" id="userName">MEMBER</div>
+<div class="info-pill" id="memberId">MEMBER ID: Loading...</div>
+</div>
+</section>
+
+<div class="tabs">
+<button class="tab active" id="newTab" onclick="showTab('new')">＋ NEW TICKET</button>
+<button class="tab" id="historyTab" onclick="showTab('history')">▤ MY TICKETS</button>
+</div>
+
+<!-- NEW TICKET -->
+
+<section id="newSection" class="panel">
+
+<div class="panel-title">Create Support Ticket</div>
+
+<form id="ticketForm">
+
+<div class="field">
+<label>SUPPORT CATEGORY</label>
+<select id="category" required>
+<option value="">Select Category</option>
+<option value="PAYMENT">Payment Issue</option>
+<option value="DEPOSIT">Deposit Issue</option>
+<option value="WITHDRAWAL">Withdrawal Issue</option>
+<option value="ACCOUNT">Account Issue</option>
+<option value="ROI">ROI Issue</option>
+<option value="OTHER">Other</option>
+</select>
+</div>
+
+<div class="field">
+<label>SUBJECT</label>
+<input id="subject" type="text" minlength="3" maxlength="150" placeholder="Enter issue subject" required>
+</div>
+
+<div class="field">
+<label>DESCRIPTION</label>
+<textarea id="description" minlength="5" maxlength="5000" placeholder="Describe your issue in detail..." required></textarea>
+</div>
+
+<div class="field">
+<label>SCREENSHOT (OPTIONAL)</label>
+
+<label class="upload-box">
+<input type="file" id="ticketFile" accept="image/jpeg,image/png,image/webp">
+<p>＋ Upload Screenshot</p>
+<small>JPG, PNG, WEBP | Maximum 5 MB</small>
+<div class="file-name" id="ticketFileName"></div>
+</label>
+</div>
+
+<button type="submit" class="btn btn-gold" id="createBtn">
+SUBMIT SUPPORT TICKET
+</button>
+
+</form>
+</section>
+
+<!-- HISTORY -->
+
+<section id="historySection" class="panel hidden">
+
+<div class="panel-title">My Support Tickets</div>
+
+<div id="ticketList" class="ticket-list">
+<div class="loading">Loading tickets...</div>
+</div>
+
+</section>
+
+<!-- CHAT -->
+
+<section id="chatSection" class="panel hidden">
+
+<div class="chat-header">
+<h2 id="chatTitle">Ticket Conversation</h2>
+<button class="btn btn-dark" style="width:auto;padding:9px 13px" onclick="closeChat()">← BACK</button>
+</div>
+
+<div id="chatStatus"></div>
+
+<div id="chatMessages" class="chat-box">
+<div class="loading">Loading conversation...</div>
+</div>
+
+<div id="replyContainer">
+
+<div class="chat-upload">
+<label>ATTACH SCREENSHOT (OPTIONAL)</label><br><br>
+<input type="file" id="replyFile" accept="image/jpeg,image/png,image/webp">
+<div id="replyFileName" class="file-name"></div>
+</div>
+
+<div class="reply-area">
+<textarea id="replyText" maxlength="5000" placeholder="Write your message..."></textarea>
+<button class="btn btn-gold" id="replyBtn" onclick="sendReply()">SEND</button>
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+BRJ EMPIRE © 2026 | SUPPORT CENTER
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="supabase.js"></script>
+
+<script>
+
+const BUCKET = "support-attachments";
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+let db = window.supabaseClient || window.brjSupabase;
+let currentUser = null;
+let currentTicket = null;
+let memberOfficialId = null;
+
+function toast(message){
+const el=document.getElementById("toast");
+el.textContent=message;
+el.style.display="block";
+setTimeout(()=>el.style.display="none",3500);
+}
+
+function showTab(tab){
+
+document.getElementById("newSection").classList.toggle("hidden",tab!=="new");
+document.getElementById("historySection").classList.toggle("hidden",tab!=="history");
+document.getElementById("chatSection").classList.add("hidden");
+
+document.getElementById("newTab").classList.toggle("active",tab==="new");
+document.getElementById("historyTab").classList.toggle("active",tab==="history");
+
+if(tab==="history") loadTickets();
+}
+
+function closeChat(){
+currentTicket=null;
+showTab("history");
+}
+
+function formatDate(date){
+if(!date)return "";
+return new Date(date).toLocaleString("en-IN",{
+day:"2-digit",
+month:"short",
+year:"numeric",
+hour:"2-digit",
+minute:"2-digit"
+});
+}
+
+function safeText(value){
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+})[char]);
+}
+
+function getStatus(status){
+return safeText(status||"OPEN");
+}
+
+function validateFile(file){
+
+if(!file)return true;
+
+const allowed=[
+"image/jpeg",
+"image/png",
+"image/webp"
+];
+
+if(!allowed.includes(file.type)){
+toast("Only JPG, PNG and WEBP images allowed.");
+return false;
+}
+
+if(file.size>MAX_FILE_SIZE){
+toast("Screenshot maximum size is 5 MB.");
+return false;
+}
+
+return true;
+}
+
+async function uploadAttachment(file,ticketId){
+
+if(!file)return null;
+
+if(!validateFile(file)){
+throw new Error("Invalid attachment");
+}
+
+const extension=file.name.split(".").pop().toLowerCase();
+
+const safeExtension=["jpg","jpeg","png","webp"].includes(extension)
+?extension:"jpg";
+
+const path=
+currentUser.id+
+"/"+
+ticketId+
+"/"+
+Date.now()+"-"+crypto.randomUUID()+"."+safeExtension;
+
+const {error}=await db.storage
+.from(BUCKET)
+.upload(path,file,{
+contentType:file.type,
+upsert:false
+});
+
+if(error)throw error;
+
+return path;
+}
+
+async function openAttachment(path){
+
+if(!path)return;
+
+try{
+
+const {data,error}=await db.storage
+.from(BUCKET)
+.createSignedUrl(path,300);
+
+if(error)throw error;
+
+if(data?.signedUrl){
+window.open(data.signedUrl,"_blank","noopener,noreferrer");
+}else{
+throw new Error("Unable to create secure link");
+}
+
+}catch(error){
+console.error(error);
+toast("Attachment access denied or unavailable.");
+}
+
+}
+
+async function initialize(){
+
+if(!db){
+document.body.innerHTML=
+"<div style='padding:40px;color:white;text-align:center'>Supabase client not found. Check supabase.js</div>";
+return;
+}
+
+try{
+
+const {data,error}=await db.auth.getUser();
+
+if(error||!data.user){
+toast("Please login first.");
+setTimeout(()=>location.href="login.html",1500);
+return;
+}
+
+currentUser=data.user;
+
+document.getElementById("userName").textContent=
+(currentUser.user_metadata?.full_name||
+currentUser.user_metadata?.name||
+"MEMBER").toUpperCase();
+
+const {data:memberData,error:memberError}=await db
+.from("brj_member_ids")
+.select("member_id")
+.eq("user_id",currentUser.id)
+.maybeSingle();
+
+if(memberError)throw memberError;
+
+memberOfficialId=memberData?.member_id||null;
+
+document.getElementById("memberId").textContent=
+"MEMBER ID: "+(memberOfficialId||"NOT ASSIGNED");
+
+loadTickets();
+
+}catch(error){
+console.error(error);
+toast("Unable to initialize support.");
+}
+
+}
+
+async function loadTickets(){
+
+if(!currentUser)return;
+
+const list=document.getElementById("ticketList");
+list.innerHTML='<div class="loading">Loading tickets...</div>';
+
+try{
+
+const {data,error}=await db.rpc(
+"brj_member_support_tickets"
+);
+
+if(error)throw error;
+
+const tickets=Array.isArray(data)?data:[];
+
+if(!tickets.length){
+list.innerHTML='<div class="empty">No support tickets found.<br><br>Create your first support ticket.</div>';
+return;
+}
+
+list.innerHTML="";
+
+tickets.forEach(ticket=>{
+
+const div=document.createElement("div");
+div.className="ticket";
+
+div.innerHTML=`
+<div class="ticket-top">
+<div class="ticket-number">#${safeText(ticket.ticket_number)}</div>
+<div class="badge ${getStatus(ticket.status)}">${getStatus(ticket.status)}</div>
+</div>
+
+<h3>${safeText(ticket.subject)}</h3>
+
+<div class="ticket-meta">
+${safeText(ticket.category)} · ${formatDate(ticket.created_at)}
+</div>
+`;
+
+div.onclick=()=>openTicket(ticket);
+
+list.appendChild(div);
+
+});
+
+}catch(error){
+console.error(error);
+list.innerHTML='<div class="empty">Unable to load tickets. Please try again.</div>';
+}
+
+}
+
+document.getElementById("ticketFile").addEventListener("change",function(){
+
+const file=this.files[0];
+
+document.getElementById("ticketFileName").textContent=
+file?file.name:"";
+
+if(file&&!validateFile(file))this.value="";
+
+});
+
+document.getElementById("ticketForm").addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+if(!currentUser)return;
+
+const category=document.getElementById("category").value;
+const subject=document.getElementById("subject").value.trim();
+const description=document.getElementById("description").value.trim();
+const file=document.getElementById("ticketFile").files[0];
+
+if(!validateFile(file))return;
+
+const button=document.getElementById("createBtn");
+button.disabled=true;
+button.textContent="CREATING TICKET...";
+
+try{
+
+const {data,error}=await db.rpc(
+"brj_member_create_support_ticket",
+{
+p_category:category,
+p_subject:subject,
+p_description:description
+}
+);
+
+if(error)throw error;
+
+if(!data?.success||!data?.ticket_id){
+throw new Error(data?.message||"Ticket creation failed");
+}
+
+const ticketId=data.ticket_id;
+
+if(file){
+
+const path=await uploadAttachment(file,ticketId);
+
+const {error:messageError}=await db.rpc(
+"brj_member_send_support_message",
+{
+p_ticket_id:ticketId,
+p_message:"Screenshot attached.",
+p_attachment_path:path
+}
+);
+
+if(messageError)throw messageError;
+
+}
+
+toast("Ticket created successfully! #"+data.ticket_number);
+
+this.reset();
+
+document.getElementById("ticketFileName").textContent="";
+
+showTab("history");
+
+}catch(error){
+
+console.error(error);
+toast(error.message||"Unable to create ticket.");
+
+}finally{
+
+button.disabled=false;
+button.textContent="SUBMIT SUPPORT TICKET";
+
+}
+
+});
+
+async function openTicket(ticket){
+
+currentTicket=ticket;
+
+document.getElementById("newSection").classList.add("hidden");
+document.getElementById("historySection").classList.add("hidden");
+document.getElementById("chatSection").classList.remove("hidden");
+
+document.getElementById("newTab").classList.remove("active");
+document.getElementById("historyTab").classList.add("active");
+
+document.getElementById("chatTitle").textContent=
+"Ticket #"+ticket.ticket_number;
+
+const status=getStatus(ticket.status);
+
+document.getElementById("chatStatus").innerHTML=`
+<div style="margin-bottom:15px">
+<span class="badge ${status}">${status}</span>
+<span style="font-size:11px;color:#929bab;margin-left:8px">
+${safeText(ticket.subject)}
+</span>
+</div>
+`;
+
+const closed=["RESOLVED","CLOSED"].includes(ticket.status);
+
+document.getElementById("replyContainer").classList.toggle("hidden",closed);
+
+document.getElementById("chatMessages").innerHTML=
+'<div class="loading">Loading conversation...</div>';
+
+await loadMessages(ticket.id);
+
+}
+
+async function loadMessages(ticketId){
+
+try{
+
+const {data,error}=await db.rpc(
+"brj_member_support_messages",
+{
+p_ticket_id:ticketId
+}
+);
+
+if(error)throw error;
+
+const messages=Array.isArray(data)?data:[];
+
+const box=document.getElementById("chatMessages");
+
+if(!messages.length){
+box.innerHTML='<div class="empty">No messages yet.</div>';
+return;
+}
+
+box.innerHTML="";
+
+for(const message of messages){
+
+const type=message.sender_type==="ADMIN"?"admin":"member";
+
+const div=document.createElement("div");
+div.className="msg "+type;
+
+const sender=type==="admin"?"BRJ SUPPORT TEAM":"YOU";
+
+div.innerHTML=`
+<strong>${sender}</strong>
+<div>${safeText(message.message).replace(/\n/g,"<br>")}</div>
+<small>${formatDate(message.created_at)}</small>
+`;
+
+if(message.attachment_path){
+
+const link=document.createElement("a");
+link.href="#";
+link.className="attachment";
+link.textContent="📎 View Attachment";
+
+link.onclick=(e)=>{
+e.preventDefault();
+openAttachment(message.attachment_path);
+};
+
+div.appendChild(link);
+
+}
+
+box.appendChild(div);
+
+}
+
+box.scrollTop=box.scrollHeight;
+
+}catch(error){
+
+console.error(error);
+
+document.getElementById("chatMessages").innerHTML=
+'<div class="empty">Unable to load conversation.</div>';
+
+}
+
+}
+
+document.getElementById("replyFile").addEventListener("change",function(){
+
+const file=this.files[0];
+
+document.getElementById("replyFileName").textContent=
+file?file.name:"";
+
+if(file&&!validateFile(file))this.value="";
+
+});
+
+async function sendReply(){
+
+if(!currentTicket||!currentUser)return;
+
+const input=document.getElementById("replyText");
+const fileInput=document.getElementById("replyFile");
+
+const message=input.value.trim();
+const file=fileInput.files[0];
+
+if(!message&&!file){
+toast("Write a message or attach a screenshot.");
+return;
+}
+
+if(!validateFile(file))return;
+
+const button=document.getElementById("replyBtn");
+
+button.disabled=true;
+button.textContent="...";
+
+try{
+
+let path=null;
+
+if(file){
+path=await uploadAttachment(file,currentTicket.id);
+}
+
+const {data,error}=await db.rpc(
+"brj_member_send_support_message",
+{
+p_ticket_id:currentTicket.id,
+p_message:message||"Screenshot attached.",
+p_attachment_path:path
+}
+);
+
+if(error)throw error;
+
+if(!data?.success){
+throw new Error(data?.message||"Reply failed");
+}
+
+input.value="";
+fileInput.value="";
+document.getElementById("replyFileName").textContent="";
+
+toast("Message sent successfully.");
+
+await loadMessages(currentTicket.id);
+
+}catch(error){
+
+console.error(error);
+toast(error.message||"Unable to send message.");
+
+}finally{
+
+button.disabled=false;
+button.textContent="SEND";
+
+}
+
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
