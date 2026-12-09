@@ -357,8 +357,6 @@ box-shadow:0 9px 25px #0002;
 transition:transform .2s,border-color .2s;
 }
 
-.package:active{transform:scale(.985)}
-
 .package:before{
 content:"";
 position:absolute;
@@ -370,6 +368,8 @@ border-radius:50%;
 background:rgba(230,187,88,.07);
 pointer-events:none;
 }
+
+.package:active{transform:scale(.985)}
 
 .package.pro{
 border-color:#8b713e;
@@ -940,7 +940,11 @@ font-size:12px;
 <a class="sidebar-link" href="notifications.html"><span class="side-icon">🔔</span>Notifications</a>
 <a class="sidebar-link" href="settings.html"><span class="side-icon">⚙️</span>Settings</a>
 <a class="sidebar-link" href="settings.html"><span class="side-icon">🔐</span>Security</a>
-<a class="sidebar-link" href="https://t.me/LEON_DIWAPAY" target="_blank" rel="noopener"><span class="side-icon">🎧</span>Support Center</a>
+
+<!-- SUPPORT CENTER CONNECTED -->
+<a class="sidebar-link" href="support.html">
+<span class="side-icon">🎧</span>Support Center
+</a>
 
 <button class="sidebar-link" onclick="logout()"><span class="side-icon">🚪</span>Logout</button>
 
@@ -1440,13 +1444,11 @@ Settings
 
 </div>
 
-<!-- SUPPORT -->
+<!-- SUPPORT BUTTON CONNECTED -->
 
 <a class="support-float"
-href="https://t.me/LEON_DIWAPAY"
-target="_blank"
-rel="noopener"
-aria-label="Support">➤</a>
+href="support.html"
+aria-label="Support Center">➤</a>
 
 <div class="toast" id="toast"></div>
 
