@@ -484,8 +484,6 @@ padding:25px;
 <button class="tab" id="historyTab" onclick="showTab('history')">▤ MY TICKETS</button>
 </div>
 
-<!-- NEW TICKET -->
-
 <section id="newSection" class="panel">
 
 <div class="panel-title">Create Support Ticket</div>
@@ -533,8 +531,6 @@ SUBMIT SUPPORT TICKET
 </form>
 </section>
 
-<!-- HISTORY -->
-
 <section id="historySection" class="panel hidden">
 
 <div class="panel-title">My Support Tickets</div>
@@ -544,8 +540,6 @@ SUBMIT SUPPORT TICKET
 </div>
 
 </section>
-
-<!-- CHAT -->
 
 <section id="chatSection" class="panel hidden">
 
@@ -585,14 +579,42 @@ BRJ EMPIRE © 2026 | SUPPORT CENTER
 
 <div class="toast" id="toast"></div>
 
-<script src="supabase.js"></script>
+<!-- SUPABASE CLIENT DIRECT INITIALIZATION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+
+// BRJ EMPIRE SUPABASE CONFIGURATION
+const SUPABASE_URL = "https://yjnyeyvrnytbvcmzxolq.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_GNZINkAOvLVp_6RIXEzenQ_3r5w5qHH";
+
+// Initialize Supabase
+if (!window.supabase || !window.supabase.createClient) {
+    document.body.innerHTML =
+    "<div style='padding:40px;color:white;text-align:center'>Supabase library failed to load. Please refresh the page.</div>";
+    throw new Error("Supabase library not loaded");
+}
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY,
+    {
+        auth: {
+            autoRefreshToken: true,
+            persistSession: true,
+            detectSessionInUrl: true
+        }
+    }
+);
+
+// Keep global compatibility
+window.supabaseClient = db;
+window.brjSupabase = db;
 
 const BUCKET = "support-attachments";
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
-let db = window.supabaseClient || window.brjSupabase;
 let currentUser = null;
 let currentTicket = null;
 let memberOfficialId = null;
@@ -728,12 +750,6 @@ toast("Attachment access denied or unavailable.");
 
 async function initialize(){
 
-if(!db){
-document.body.innerHTML=
-"<div style='padding:40px;color:white;text-align:center'>Supabase client not found. Check supabase.js</div>";
-return;
-}
-
 try{
 
 const {data,error}=await db.auth.getUser();
@@ -768,7 +784,7 @@ loadTickets();
 
 }catch(error){
 console.error(error);
-toast("Unable to initialize support.");
+toast(error.message||"Unable to initialize support.");
 }
 
 }
